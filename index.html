@@ -283,6 +283,7 @@ body.nohints .hint{display:none!important}#hintbtn.off{opacity:.45}
 .prhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}.prhead h1{font-size:22px;margin:0}
 @media print{body.printing>*:not(#printarea){display:none!important}body.printing #printarea{display:block!important;color:#000;background:#fff}body.printing{background:#fff!important}.prbreak{break-before:page}@page{size:landscape;margin:12mm}}
 .zmbox{position:relative;overflow:hidden;border-radius:12px}.zmbox.zmon{cursor:grab}.zmbar{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:4}.zmbar button{width:40px;height:40px;border-radius:10px;border:none;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.25);font:800 20px system-ui;color:#173a5e;cursor:pointer}.zmwrap{position:relative}.zmlupa{position:absolute;right:4px;top:8px;width:36px;height:36px;border-radius:10px;border:1px solid var(--cardline);background:var(--card);font-size:17px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}#zmov{position:fixed;inset:0;z-index:9999;background:rgba(10,20,30,.92);display:none;flex-direction:column}#zmov .zmhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;color:#fff;font-weight:700}#zmov .zmfull{flex:1;margin:0 8px 8px;background:#fff;border-radius:12px;display:block}#zmov .zmcl{width:100%;height:100%;display:block;background:#fff}
+.zmbar button{min-height:0!important;height:40px!important}.zmhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(23,58,94,.88);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;pointer-events:none;z-index:4;white-space:nowrap}@media (max-width:820px) and (orientation:portrait){#acview .acwrap{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:6px}#acview .zmbox{flex:1;min-height:0}#acview .zmbox .acsvg{height:100%;width:auto;max-width:none;border-radius:0}#acview .acnote{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -4657,8 +4658,9 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropi
 
 // ===== Zoom universal (dibuixos i gràfics, també al mòbil) =====
 function zoomable(box,el){if(el._zm)return;const S={k:1,x:0,y:0};el._zm=S;el.style.transformOrigin="0 0";el.style.touchAction="none";box.style.overflow="hidden";box.style.position=box.style.position||"relative";
-  const ap=()=>{const W=box.clientWidth,H=box.clientHeight,w=W*S.k,h=H*S.k;
-    if(S.k<=1){S.k=1;S.x=0;S.y=0;}else{S.x=Math.min(0,Math.max(Math.min(0,W-w),S.x));S.y=Math.min(0,Math.max(Math.min(0,H-h),S.y));}
+  const base=()=>{const r=el.getBoundingClientRect();return [r.width/S.k,r.height/S.k];};
+  const ap=()=>{const W=box.clientWidth,H=box.clientHeight;if(S.k<1)S.k=1;const [cw,ch]=base(),w=cw*S.k,h=ch*S.k;
+    S.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,S.x));S.y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,S.y));
     el.style.transform=`translate(${S.x}px,${S.y}px) scale(${S.k})`;box.classList.toggle("zmon",S.k>1);};
   const at=(k,cx,cy)=>{k=Math.max(1,Math.min(8,k));const r=box.getBoundingClientRect();const px=cx-r.left,py=cy-r.top;S.x=px-(px-S.x)*k/S.k;S.y=py-(py-S.y)*k/S.k;S.k=k;ap();};
   const P=new Map();let st=null,moved=0,lastTap=0;
@@ -4666,7 +4668,7 @@ function zoomable(box,el){if(el._zm)return;const S={k:1,x:0,y:0};el._zm=S;el.sty
     if(P.size===2){const [a,b]=[...P.values()];st={d:Math.hypot(a.x-b.x,a.y-b.y),k:S.k};}else st=null;});
   el.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),n={x:e.clientX,y:e.clientY};P.set(e.pointerId,n);
     if(P.size===2&&st){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);at(st.k*d/st.d,(a.x+b.x)/2,(a.y+b.y)/2);moved=9;}
-    else if(P.size===1&&S.k>1){S.x+=n.x-o.x;S.y+=n.y-o.y;moved+=Math.abs(n.x-o.x)+Math.abs(n.y-o.y);ap();}});
+    else if(P.size===1){S.x+=n.x-o.x;S.y+=n.y-o.y;moved+=Math.abs(n.x-o.x)+Math.abs(n.y-o.y);ap();}});
   const up=e=>{P.delete(e.pointerId);if(P.size<2)st=null;};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
   el.addEventListener("click",e=>{if(moved>6){e.stopPropagation();e.preventDefault();}},true);
   el.addEventListener("pointerup",e=>{if(e.pointerType!=="touch"||moved>6)return;const t=Date.now();if(t-lastTap<300){at(S.k>1.5?1:2.5,e.clientX,e.clientY);lastTap=0;}else lastTap=t;});
@@ -4674,8 +4676,10 @@ function zoomable(box,el){if(el._zm)return;const S={k:1,x:0,y:0};el._zm=S;el.sty
   el.addEventListener("dblclick",e=>{if(e.pointerType==="touch")return;at(S.k>1.5?1:2.5,e.clientX,e.clientY);});
   const bar=document.createElement("div");bar.className="zmbar";bar.innerHTML='<button title="Amplia">+</button><button title="Redueix">−</button><button title="Mida original">⟲</button>';
   const [bi,bo,br]=bar.children;const c=()=>{const r=box.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};
-  bi.onclick=e=>{e.stopPropagation();at(S.k*1.5,...c());};bo.onclick=e=>{e.stopPropagation();at(S.k/1.5,...c());};br.onclick=e=>{e.stopPropagation();S.k=1;ap();};
-  box.appendChild(bar);S.reset=()=>{S.k=1;ap();};}
+  bi.onclick=e=>{e.stopPropagation();at(S.k*1.5,...c());};bo.onclick=e=>{e.stopPropagation();at(S.k/1.5,...c());};br.onclick=e=>{e.stopPropagation();S.reset();};
+  box.appendChild(bar);S.reset=()=>{S.k=1;S.x=-1e6;ap();const [cw]=base();S.x=(box.clientWidth-cw)/2;ap();};
+  requestAnimationFrame(()=>S.reset());if(window.ResizeObserver)new ResizeObserver(()=>ap()).observe(box);
+  const [cw0]=base();if(cw0>box.clientWidth+20){const h=document.createElement("div");h.className="zmhint";h.textContent="↔ Arrossega per vore tot el dibuix";box.appendChild(h);setTimeout(()=>h.remove(),3500);}}
 // Dibuixos d'accidents geogràfics, volcans i terratrèmols
 new MutationObserver(()=>{document.querySelectorAll("#acview .acsvg").forEach(s=>{if(s._zm)return;let b=s.parentElement;if(!b.classList.contains("zmbox")){b=document.createElement("div");b.className="zmbox";s.parentNode.insertBefore(b,s);b.appendChild(s);}zoomable(b,s);});}).observe(document.body,{childList:true,subtree:true});
 // Gràfics del panell: botó 🔍 que els obri en gran
