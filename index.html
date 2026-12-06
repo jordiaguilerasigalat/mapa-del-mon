@@ -285,6 +285,13 @@ body.nohints .hint{display:none!important}#hintbtn.off{opacity:.45}
 .zmbox{position:relative;overflow:hidden;border-radius:12px}.zmbox.zmon{cursor:grab}.zmbar{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:4}.zmbar button{width:40px;height:40px;border-radius:10px;border:none;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.25);font:800 20px system-ui;color:#173a5e;cursor:pointer}.zmwrap{position:relative}.zmlupa{position:absolute;right:4px;top:8px;width:36px;height:36px;border-radius:10px;border:1px solid var(--cardline);background:var(--card);font-size:17px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}#zmov{position:fixed;inset:0;z-index:9999;background:rgba(10,20,30,.92);display:none;flex-direction:column}#zmov .zmhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;color:#fff;font-weight:700}#zmov .zmfull{flex:1;margin:0 8px 8px;background:#fff;border-radius:12px;display:block}#zmov .zmcl{width:100%;height:100%;display:block;background:#fff}
 .zmbar button{min-height:0!important;height:40px!important}.zmhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(23,58,94,.88);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;pointer-events:none;z-index:4;white-space:nowrap}@media (max-width:820px) and (orientation:portrait){#acview .acwrap{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:6px}#acview .zmbox{flex:1;min-height:0}#acview .zmbox .acsvg{height:100%;width:auto;max-width:none;border-radius:0}#acview .acnote{display:none}}
 .hrtl.wide:before{left:84px}.hrtl.wide .hrfy{width:72px;font-size:12px}.hrtl.wide .hrfite:before{left:73px}.hrfy small{display:block;font-size:10px;opacity:.75}
+body.proj #side{font-size:118%}body.proj #side h2{font-size:28px}body.proj #side .small{font-size:14px}body.proj .hxlegend,body.proj #hrlegend{font-size:14px;max-width:340px}body.proj .hxlegend span,body.proj #hrlegend span{width:15px;height:15px}body.proj .hxyear,body.proj #hryear{font-size:48px}body.proj .lbl,body.proj text{paint-order:stroke}#projbtn.on,#cbbtn.on{background:#f4d03f}#keyhelp{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.5);display:flex;align-items:center;padding:12px}#keyhelp td:first-child{font-weight:800;color:var(--accent);white-space:nowrap}
+body.cb svg#map,body.cb #agview svg,body.cb #cfview svg,body.cb .hxview svg,body.cb #hrview svg,body.cb #acview .acsvg,body.cb .ggpyr,body.cb .ggclim,body.cb .hrdot,body.cb .hxlegend span,body.cb #hrlegend span,body.cb .hrbt span{filter:url(#cbf)}
+body.cb .hropt.ok,body.cb .hsorow.ok,body.cb .acrb.ok{border-color:#1f6fb4!important;background:#dbe9f7!important;color:#0d2c4a!important}body.cb .hropt.bad,body.cb .hsorow.bad,body.cb .acrb.bad{border-color:#d35400!important;background:#fde3cf!important;color:#4a2100!important}body.cb .achs.ok .acpill{fill:#dbe9f7;stroke:#1f6fb4}body.cb .achs.bad .acpill{fill:#fde3cf;stroke:#d35400}
+@media (max-width:820px){#projbtn{display:none}}
+body.dark .hxview,body.dark #hrview,body.dark #cfview,body.dark #agview{background:#14283c}body.dark #acview{background:#16202b}body.dark #acview .acnote{color:#aab}
+body.dark :is(.hxview,#hrview,#cfview,#agview) path:is([fill="#dcdcdc"],[fill="#ececec"],[fill="#f4f1e8"],[fill="#eee"],[fill="#eeeeee"],[fill="#e8e8e8"],[fill="#f0f0f0"]){fill:#3b4b5c}body.dark :is(.hxview,#hrview,#cfview,#agview) path[fill="#d7e9f5"]{fill:#14283c}body.dark :is(.hxview,#hrview,#cfview) .hxlegend,body.dark #hrlegend{background:rgba(22,32,43,.92);color:#e6e9ee}body.dark .hxyear,body.dark #hryear{background:rgba(22,32,43,.85);color:#f4d03f}
+body.dark #zmov .zmfull,body.dark #zmov .zmcl{background:#fff}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -4937,6 +4944,40 @@ function renderLog(){const L=store.get("mapa_log",[]);const fd=t=>new Date(t).to
 // ===== Data d'actualització de cada secció =====
 const UPD={conflicts:"Situació revisada el novembre de 2026",rights:"Dades revisades el novembre de 2026 (fonts de 2025–2026)",geo:"Dades: Gapminder i ONU (World Population Prospects 2024) · clima: mitjanes 1991–2020"};
 new MutationObserver(()=>{const u=UPD[tab];if(!u||side.lastElementChild&&side.lastElementChild.classList.contains("updst"))return;const old=side.querySelector(".updst");if(old)old.remove();side.insertAdjacentHTML("beforeend",`<p class="small updst" style="opacity:.7;margin-top:14px;border-top:1px solid var(--cardline);padding-top:6px">🕒 ${esc(u)}</p>`);}).observe(side,{childList:true});
+
+// ===== Mode projector, dreceres de teclat i daltonisme =====
+const vis=el=>el&&el.offsetParent!==null&&getComputedStyle(el).visibility!=="hidden";
+const firstVis=ids=>ids.split(",").map(s=>document.querySelector(s)).find(vis);
+function projToggle(on){on=on==null?!document.body.classList.contains("proj"):on;document.body.classList.toggle("proj",on);store.set("mapa_proj",on);
+  try{if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}
+  const b=$("#projbtn");if(b)b.classList.toggle("on",on);setTimeout(()=>{try{layout();recolor();}catch(_){}},300);}
+function fsToggle(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(_){}}
+function keyHelp(){let ov=$("#keyhelp");if(ov){ov.remove();return;}ov=document.createElement("div");ov.id="keyhelp";
+  ov.innerHTML=`<div class="card" style="max-width:420px;margin:auto"><h3 style="margin:0 0 6px">⌨️ Dreceres de teclat</h3><table class="actab">
+  <tr><td>P</td><td>Mode projector (pantalla completa i lletra gran)</td></tr><tr><td>F</td><td>Pantalla completa</td></tr>
+  <tr><td>← →</td><td>Canviar l'any (en les vistes amb línia del temps)</td></tr><tr><td>Maj + ← →</td><td>Saltar 10 anys</td></tr>
+  <tr><td>Espai</td><td>Reproduir / pausar l'animació</td></tr><tr><td>+ −</td><td>Ampliar / reduir el mapa</td></tr><tr><td>0</td><td>Tornar a la vista inicial</td></tr>
+  <tr><td>D</td><td>Colors per a daltonisme</td></tr><tr><td>?</td><td>Mostrar o amagar aquesta ajuda</td></tr><tr><td>Esc</td><td>Eixir del mode projector</td></tr></table>
+  <button class="btn" style="margin-top:8px" onclick="this.closest('#keyhelp').remove()">D'acord</button></div>`;document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.remove();};}
+function cbToggle(on){on=on==null?!document.body.classList.contains("cb"):on;document.body.classList.toggle("cb",on);store.set("mapa_cb",on);const b=$("#cbbtn");if(b)b.classList.toggle("on",on);}
+addEventListener("keydown",e=>{const t=e.target;if(t&&(t.tagName==="INPUT"&&t.type!=="range"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==="p"||k==="P"){projToggle();e.preventDefault();}
+  else if(k==="f"||k==="F"){fsToggle();e.preventDefault();}
+  else if(k==="d"||k==="D"){cbToggle();e.preventDefault();}
+  else if(k==="?"){keyHelp();e.preventDefault();}
+  else if(k==="Escape"){const h=$("#keyhelp");if(h)h.remove();else if(document.body.classList.contains("proj"))projToggle(false);}
+  else if(k==="ArrowLeft"||k==="ArrowRight"){const r=firstVis("#hrslider,#hsslider,#cfslider,#ggslider,#gghslider,#tzy");if(!r)return;e.preventDefault();const st=(+r.step||1)*(e.shiftKey?10:1)*(k==="ArrowLeft"?-1:1);r.value=Math.max(+r.min,Math.min(+r.max,+r.value+st));r.dispatchEvent(new Event("input",{bubbles:true}));r.dispatchEvent(new Event("change",{bubbles:true}));}
+  else if(k===" "){const b=firstVis("#hrplay,#hsplay,#hsrplay,#cfplay,#ggplay,#gghplay");if(b){e.preventDefault();b.click();}}
+  else if(k==="+"||k==="="){const b=firstVis("#agin,#cfin,#hrin,#hsin,#ggin,#cvin,#zin");if(b){e.preventDefault();b.click();}}
+  else if(k==="-"){const b=firstVis("#agout,#cfout,#hrout,#hsout,#ggout,#cvout,#zout");if(b){e.preventDefault();b.click();}}
+  else if(k==="0"){const b=firstVis("#agfit,#cffit,#hrfit,#ggfit,#cvfit,#zreset");if(b){e.preventDefault();b.click();}}});
+(function(){const pb=$("#prnbtn");if(!pb)return;
+  pb.insertAdjacentHTML("beforebegin",`<button class="iconbtn" id="projbtn" title="Mode projector (P) · Dreceres: ?">📽️</button><button class="iconbtn" id="cbbtn" title="Colors per a daltonisme (D)">👁️</button>`);
+  $("#projbtn").onclick=()=>projToggle();$("#cbbtn").onclick=()=>cbToggle();
+  document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute"><filter id="cbf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.1628 0.7250 0.1122 0 0  0.4547 -0.6454 1.1907 0 0  0 0 0 1 0"/></filter></svg>`);
+  if(store.get("mapa_cb",false))cbToggle(true);
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("proj"))projToggle(false);});})();
 
 // ================= init =================
 wrap.classList.toggle("globe",isGlobe());makeProj();renderLayersBar();renderConts();bindInteraction();layout();recolor();renderLegend();renderWelcome();
