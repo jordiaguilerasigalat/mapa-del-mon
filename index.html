@@ -284,6 +284,7 @@ body.nohints .hint{display:none!important}#hintbtn.off{opacity:.45}
 @media print{body.printing>*:not(#printarea){display:none!important}body.printing #printarea{display:block!important;color:#000;background:#fff}body.printing{background:#fff!important}.prbreak{break-before:page}@page{size:landscape;margin:12mm}}
 .zmbox{position:relative;overflow:hidden;border-radius:12px}.zmbox.zmon{cursor:grab}.zmbar{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:4}.zmbar button{width:40px;height:40px;border-radius:10px;border:none;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.25);font:800 20px system-ui;color:#173a5e;cursor:pointer}.zmwrap{position:relative}.zmlupa{position:absolute;right:4px;top:8px;width:36px;height:36px;border-radius:10px;border:1px solid var(--cardline);background:var(--card);font-size:17px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}#zmov{position:fixed;inset:0;z-index:9999;background:rgba(10,20,30,.92);display:none;flex-direction:column}#zmov .zmhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;color:#fff;font-weight:700}#zmov .zmfull{flex:1;margin:0 8px 8px;background:#fff;border-radius:12px;display:block}#zmov .zmcl{width:100%;height:100%;display:block;background:#fff}
 .zmbar button{min-height:0!important;height:40px!important}.zmhint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(23,58,94,.88);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;pointer-events:none;z-index:4;white-space:nowrap}@media (max-width:820px) and (orientation:portrait){#acview .acwrap{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:6px}#acview .zmbox{flex:1;min-height:0}#acview .zmbox .acsvg{height:100%;width:auto;max-width:none;border-radius:0}#acview .acnote{display:none}}
+.hrtl.wide:before{left:84px}.hrtl.wide .hrfy{width:72px;font-size:12px}.hrtl.wide .hrfite:before{left:73px}.hrfy small{display:block;font-size:10px;opacity:.75}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -3854,7 +3855,70 @@ const HS_RUT=[
  p:[[-3.0,53.4,"Europa (Liverpool, Nantes, Lisboa…)","Eixen vaixells amb teles, armes, alcohol i objectes de metall."],[-15,30],[2.4,6.3,"Golf de Benín (Àfrica occidental)","Els productes es canvien per persones esclavitzades."],[-30,5],[-38.5,-12.97,"Brasil","Treball forçat en plantacions de sucre, cafè i mines."],[-50,10],[-77.0,18.0,"Carib i Amèrica del Nord","Plantacions de sucre, cotó i tabac."],[-45,35],[-3.0,53.4,"Europa","Els vaixells tornen carregats de sucre, cotó, tabac i cafè."]]},
 {k:"manila",ic:"🚢",t:"Galió de Manila",d:"1565 – 1815",c:"#2471a3",tx:"Ruta comercial espanyola entre Manila (Filipines) i Acapulco (Nova Espanya). La plata americana anava cap a l'Àsia i tornava seda, porcellana i espècies. Va ser una de les primeres rutes comercials globals.",
  p:[[-99.9,16.85,"Acapulco","Eixida amb plata de Mèxic i del Perú."],[-120,13],[-160,13],[160,13],[120.98,14.6,"Manila","Intercanvi per productes xinesos i asiàtics."],[130,30],[160,40],[-150,40],[-125,36,"Costa de Califòrnia","Tornada pel nord, aprofitant el corrent i els vents."],[-99.9,16.85,"Acapulco","El viatge de tornada podia durar de 4 a 6 mesos."]]}];
+const hsYr=y=>y<0?(-y).toLocaleString('ca-ES')+' aC':''+y;
 const HS_TL={
+pre:{ic:"🦴",t:"Prehistòria i Antiguitat (fins al 476)",it:[
+[-1200000,"Primers humans a la península","A la Sima del Elefante (Atapuerca, Burgos) s'han trobat les restes humanes més antigues d'Europa occidental, d'uns 1,2 milions d'anys."],
+[-850000,"Homo antecessor","A la Gran Dolina d'Atapuerca viu l'Homo antecessor, una espècie humana descoberta en 1994. És el Paleolític inferior."],
+[-100000,"Neandertals a la Cova Negra","A la Cova Negra de Xàtiva vivien grups de neandertals: caçadors i recol·lectors nòmades del Paleolític mitjà."],
+[-40000,"Arriba l'Homo sapiens","La nostra espècie arriba a la península. Durant uns milers d'anys conviu amb els últims neandertals."],
+[-15000,"Pintures d'Altamira","Cap al 15.000 aC es pinten els bisons policroms de la cova d'Altamira (Cantàbria). És art del Paleolític superior."],
+[-7000,"Art rupestre llevantí","Escenes de caça i de la vida diària pintades en abrics de roca, com la Valltorta (Castelló). Són Patrimoni de la Humanitat."],
+[-5500,"Neolític: agricultura i ramaderia","Arriben l'agricultura, la ramaderia i la ceràmica. La Cova de l'Or (Beniarrés) és un dels jaciments neolítics més antics de la península."],
+[-3200,"Calcolític i megalits","Es comença a treballar el coure. Poblats fortificats com Los Millares (Almeria) i grans tombes de pedra (dòlmens)."],
+[-2200,"Edat del Bronze: el Argar","La cultura d'El Argar (sud-est) fa armes i eines de bronze i té poblats en llocs alts i defensats."],
+[-1100,"Els fenicis funden Gadir","Segons la tradició, els fenicis funden Gadir (Cadis) per a comerciar amb metalls. Porten l'alfabet i el torn de terrissaire."],
+[-575,"Els grecs funden Empòrion","Colònia grega a Empúries (Girona). Els grecs comercien amb els pobles de la costa i difonen l'oli i el vi."],
+[-500,"Els ibers","Pobles ibers a la costa mediterrània, amb ciutats, moneda i escriptura pròpia. La Dama d'Elx és dels segles V–IV aC."],
+[-219,"Setge de Sagunt","Anníbal (Cartago) assetja Sagunt, aliada de Roma. És la causa de la Segona Guerra Púnica."],
+[-218,"Els romans arriben a Empúries","Desembarcament romà a Empúries: comença la conquesta i la romanització d'Hispània."],
+[-138,"Fundació de Valentia","El cònsol Dècim Juni Brut funda Valentia (València) per a soldats veterans."],
+[-19,"Hispània, tota romana","Amb la fi de les guerres càntabres, tota la península forma part de l'Imperi romà. S'estenen el llatí, el dret romà i les ciutats."],
+[98,"Trajà, emperador","Trajà, nascut a Itàlica (Sevilla), és el primer emperador romà nascut fora d'Itàlia."],
+[409,"Arriben els pobles germànics","Sueus, vàndals i alans entren a Hispània. L'Imperi romà ja no pot defendre les fronteres."],
+[476,"Fi de l'Imperi romà d'Occident","Cau l'últim emperador d'Occident. Convencionalment, acaba l'Edat Antiga i comença l'Edat Mitjana."]]},
+med:{ic:"🏰",t:"Edat Mitjana (476 – 1492)",it:[
+[507,"Regne visigot de Toledo","Després de perdre la Gàl·lia, els visigots fan de Toledo la capital del seu regne a Hispània."],
+[589,"Recared es fa catòlic","Al III Concili de Toledo el rei Recared abandona l'arrianisme. Visigots i hispanoromans comparteixen religió."],
+[711,"Batalla de Guadalete","Un exèrcit musulmà de Tàriq venç el rei Roderic. En pocs anys conquereix quasi tota la península: naix Al-Àndalus."],
+[722,"Batalla de Covadonga","Pelai venç els musulmans a les muntanyes d'Astúries. És l'origen del regne d'Astúries."],
+[756,"Emirat de Còrdova","Abd al-Rahman I, de la família omeia, crea un emirat independent del califa de Bagdad."],
+[801,"Conquesta de Barcelona","Els francs prenen Barcelona. Naix la Marca Hispànica, origen dels comtats catalans."],
+[929,"Califat de Còrdova","Abd al-Rahman III es proclama califa. Còrdova és la ciutat més gran i culta d'Europa occidental."],
+[1031,"Regnes de taifes","El califat es divideix en regnes menuts i febles, les taifes, com la de València o la de Dénia."],
+[1085,"Conquesta de Toledo","Alfons VI de Castella i Lleó conquereix Toledo, l'antiga capital visigoda."],
+[1094,"El Cid a València","Rodrigo Díaz de Vivar conquereix València. La ciutat torna a mans musulmanes en 1102."],
+[1137,"Naix la Corona d'Aragó","El compromís de Peronella d'Aragó amb Ramon Berenguer IV, comte de Barcelona, unix el regne d'Aragó i els comtats catalans."],
+[1212,"Les Navas de Tolosa","Castella, Aragó i Navarra vencen els almohades. Els regnes cristians avancen ràpidament cap al sud."],
+[1229,"Jaume I conquereix Mallorca","Comença l'expansió de la Corona d'Aragó per la Mediterrània. Naix el Regne de Mallorca."],
+[1238,"Naix el Regne de València","El 9 d'octubre Jaume I entra a la ciutat de València. Es crea el Regne de València, dins de la Corona d'Aragó."],
+[1244,"Tractat d'Almirra","Jaume I i el futur Alfons X de Castella fixen la frontera del sud del Regne de València."],
+[1261,"Els Furs de València","Jaume I jura a les Corts els Furs, les lleis pròpies del Regne de València."],
+[1282,"Sicília per a la Corona d'Aragó","Després de les Vespres Sicilianes, Pere el Gran es fa rei de Sicília. Comença l'expansió per la Mediterrània."],
+[1348,"La pesta negra","Una epidèmia de pesta mata una gran part de la població d'Europa. Crisi demogràfica i econòmica."],
+[1412,"Compromís de Casp","Mor sense fills Martí l'Humà. Nou compromissaris trien rei Ferran d'Antequera, de la dinastia castellana dels Trastàmara."],
+[1469,"Matrimoni dels Reis Catòlics","Isabel de Castella i Ferran d'Aragó es casen. Les dues corones tindran els mateixos reis, però cada una manté les seues lleis."],
+[1490,"Tirant lo Blanc","S'imprimix a València la novel·la de Joanot Martorell. És el Segle d'Or de les lletres valencianes."],
+[1492,"Conquesta de Granada","Els Reis Catòlics conquereixen el regne nassarita de Granada, l'últim d'Al-Àndalus."]]},
+mod:{ic:"⚓",t:"Edat Moderna (1492 – 1789)",it:[
+[1492,"Colom arriba a Amèrica","Cristòfor Colom arriba a les Antilles el 12 d'octubre. Aquest any també s'expulsa els jueus que no es converteixen."],
+[1516,"Carles I, primer Habsburg","El nét dels Reis Catòlics hereta els regnes hispànics. En 1519 serà també emperador (Carles V)."],
+[1519,"Les Germanies","Revolta dels gremis de València i Mallorca contra la noblesa (1519–1523). Acaba amb la victòria dels nobles."],
+[1521,"Fi dels Comuners","Els comuners de Castella, revoltats contra Carles I, són vençuts a Villalar."],
+[1522,"Primera volta al món","Juan Sebastián Elcano torna a Espanya: acaba la primera volta al món, començada per Magalhães en 1519."],
+[1556,"Felip II","Felip II hereta els regnes hispànics i les Índies. En el seu regnat la monarquia hispànica és la més poderosa d'Europa."],
+[1571,"Batalla de Lepant","Una flota de la Santa Lliga, amb Espanya, Venècia i el papa, venç l'Imperi otomà a la Mediterrània."],
+[1588,"L'Armada Invencible","La gran flota que Felip II envia contra Anglaterra fracassa per les tempestes i la marina anglesa."],
+[1609,"Expulsió dels moriscos","Felip III expulsa els moriscos, començant pel Regne de València. Es perd més o menys un terç de la població valenciana."],
+[1640,"Crisi de 1640","Revolta de Catalunya (Guerra dels Segadors) i revolta de Portugal, que recupera la independència."],
+[1648,"Pau de Westfàlia","Fi de la Guerra dels Trenta Anys. Espanya reconeix la independència de les Províncies Unides (Països Baixos)."],
+[1700,"Felip V, primer Borbó","Mor Carles II sense fills i deixa el tron a Felip d'Anjou. Comença la Guerra de Successió."],
+[1707,"Almansa i Nova Planta","Després de la batalla d'Almansa, Felip V abolix els Furs i les institucions del Regne de València."],
+[1713,"Tractat d'Utrecht","Acaba la guerra a Europa. Espanya perd els territoris d'Europa, i Gibraltar i Menorca passen a la Gran Bretanya."],
+[1714,"Caiguda de Barcelona","L'11 de setembre Barcelona es rendix a les tropes de Felip V. Després, s'imposa la Nova Planta a Catalunya i a Mallorca."],
+[1759,"Carles III i la Il·lustració","Rei il·lustrat: reformes en l'economia, obres públiques i noves idees. És el despotisme il·lustrat."],
+[1767,"Expulsió dels jesuïtes","Carles III expulsa la Companyia de Jesús de tots els seus regnes."],
+[1789,"Revolució francesa","Comença la Revolució a França. És el final convencional de l'Edat Moderna."]]},
 s19:{ic:"👑",t:"Segle XIX (1808 – 1902)",it:[
 [1808,"Guerra del Francès","Invasió de les tropes de Napoleó. El 2 de maig hi ha un alçament a Madrid. Comença una guerra que durarà fins al 1814."],
 [1812,"Constitució de Cadis","Primera constitució espanyola, coneguda com «la Pepa». Diu que la sobirania resideix en la nació i estableix la divisió de poders."],
@@ -4008,14 +4072,14 @@ function hsSide(keep){const st=keep?side.scrollTop:0;const m=HSV.mode;
     <div class="seg" id="hstsub" style="margin-top:8px"><button data-v="list" class="${!HSV.q&&!HSV.o?"on":""}">🕰️ Cronologia</button><button data-v="pair" class="${HSV.q?"on":""}">🎯 Quina va ser abans?</button><button data-v="ord" class="${HSV.o?"on":""}">🔢 Ordena-les</button></div>`;
     if(HSV.q){const q=HSV.q;if(q.i>=q.pairs.length)body+=`<div class="card" style="margin-top:8px;border:2px solid #2e9e5b"><h3>${q.ok>=7?"🎉 Molt bé!":"👍 Fet!"}</h3><p>Has encertat <b>${q.ok} de ${q.pairs.length}</b>.</p><button class="btn" id="hsqagain">🔄 Tornar a jugar</button></div>`;
       else{const its=T.it;const [a,b]=q.pairs[q.i];const first=its[a][0]<its[b][0]?a:b;body+=`<div class="row" style="justify-content:space-between;margin-top:8px"><b>Pregunta ${q.i+1} / ${q.pairs.length}</b><span>✅ ${q.ok}</span></div><p style="margin:6px 0"><b>Quin d'aquests fets va passar abans?</b></p>
-        <div class="hropts">${q.pairs[q.i].map(i=>{const cls=q.ans==null?"":i===first?"ok":i===q.ans?"bad":"dim";return `<button class="hropt ${cls}" data-qi="${i}" ${q.ans!=null?"disabled":""}>${esc(its[i][1])}${q.ans!=null?` <span class="small" style="margin-left:auto">${its[i][0]}</span>`:""}</button>`;}).join("")}</div>
+        <div class="hropts">${q.pairs[q.i].map(i=>{const cls=q.ans==null?"":i===first?"ok":i===q.ans?"bad":"dim";return `<button class="hropt ${cls}" data-qi="${i}" ${q.ans!=null?"disabled":""}>${esc(its[i][1])}${q.ans!=null?` <span class="small" style="margin-left:auto">${hsYr(its[i][0])}</span>`:""}</button>`;}).join("")}</div>
         ${q.ans!=null?`<button class="btn" id="hsqnext" style="margin-top:6px">${q.i+1<q.pairs.length?"Següent ▶":"Vore el resultat"}</button>`:""}`;}}
     else if(HSV.o){const o=HSV.o,its=T.it;const okOrd=o.pick.slice().sort((a,b)=>its[a][0]-its[b][0]||a-b);
       body+=`<p class="small" style="margin:8px 0">Posa aquests fets en ordre cronològic, del més antic (dalt) al més recent (baix). Usa les fletxes ⬆️⬇️.</p>
-      <div class="hsord">${o.order.map((i,p)=>{const good=o.done&&(its[i][0]===its[okOrd[p]][0]);return `<div class="hsorow ${o.done?(good?"ok":"bad"):""}"><span class="agnum">${p+1}</span><span style="flex:1">${esc(its[i][1])}${o.done?` <b class="small">(${its[i][0]})</b>`:""}</span>${o.done?(good?"✅":"❌"):`<button class="btn sec small hsup" data-p="${p}" ${p===0?"disabled":""}>⬆️</button><button class="btn sec small hsdn" data-p="${p}" ${p===o.order.length-1?"disabled":""}>⬇️</button>`}</div>`;}).join("")}</div>
+      <div class="hsord">${o.order.map((i,p)=>{const good=o.done&&(its[i][0]===its[okOrd[p]][0]);return `<div class="hsorow ${o.done?(good?"ok":"bad"):""}"><span class="agnum">${p+1}</span><span style="flex:1">${esc(its[i][1])}${o.done?` <b class="small">(${hsYr(its[i][0])})</b>`:""}</span>${o.done?(good?"✅":"❌"):`<button class="btn sec small hsup" data-p="${p}" ${p===0?"disabled":""}>⬆️</button><button class="btn sec small hsdn" data-p="${p}" ${p===o.order.length-1?"disabled":""}>⬇️</button>`}</div>`;}).join("")}</div>
       <div class="row" style="gap:6px;margin-top:8px">${o.done?`<button class="btn" id="hsoagain">🔄 Altres fets</button>`:`<button class="btn" id="hsocheck">✔️ Comprovar</button>`}</div>
-      ${o.done?`<p class="small" style="margin-top:6px">Ordre correcte: ${okOrd.map(i=>`${its[i][0]} ${esc(its[i][1])}`).join(" → ")}</p>`:""}`;}
-    else body+=`<div class="hrtl">${T.it.map((f,i)=>{const op=HSV.tli===i;return `<div class="hrfite ${op?"on":""} hstli" data-i="${i}" style="--fc:#b9770e"><div class="hrfy">${f[0]}</div><div class="hrfb"><b>${esc(f[1])}</b>${op?`<p class="small" style="margin:4px 0 0">${esc(f[2])}</p>`:""}</div></div>`;}).join("")}</div>`;}
+      ${o.done?`<p class="small" style="margin-top:6px">Ordre correcte: ${okOrd.map(i=>`${hsYr(its[i][0])} ${esc(its[i][1])}`).join(" → ")}</p>`:""}`;}
+    else body+=`<div class="hrtl ${T.it[0][0]<0?"wide":""}">${T.it.map((f,i)=>{const op=HSV.tli===i;return `<div class="hrfite ${op?"on":""} hstli" data-i="${i}" style="--fc:#b9770e"><div class="hrfy">${f[0]<0?(-f[0]).toLocaleString("ca-ES")+"<small>aC</small>":f[0]}</div><div class="hrfb"><b>${esc(f[1])}</b>${op?`<p class="small" style="margin:4px 0 0">${esc(f[2])}</p>`:""}</div></div>`;}).join("")}</div>`;}
   side.innerHTML=`<h2>🏛️ Història</h2>${modes}${body}`;side.scrollTop=st;
   side.querySelectorAll("#hsmode button").forEach(b=>b.onclick=()=>{hsPause();HSV.mode=b.dataset.v;HSV.sel=null;HSV.q=null;HSV.o=null;const r=hsYR();if(r&&(HSV.year<r[0]||HSV.year>r[1]))HSV.year=r[0];if(HSV.mode==="decol"&&HSV.year<1770)HSV.year=1770;
     hsPaint();hsRDraw(true);if(HSV.mode==="tl")hsZoomTo("ESP");else hsReset();hsSide();});
@@ -4347,7 +4411,8 @@ const tzFmtO=o=>{const s=o<0?"−":"+";const a=Math.abs(o),h=Math.floor(a),m=Mat
 const tzCol=o=>o==null?"#e6e6e6":d3.interpolateRgb(d3.interpolateRainbow(((o+12)%26)/26*0.92),"#ffffff")(0.38);
 const tzTime=(tz,opt)=>new Intl.DateTimeFormat("ca-ES",Object.assign({timeZone:tz,hour:"2-digit",minute:"2-digit"},opt||{})).format(new Date());
 const tzTimeO=o=>{const d=new Date(Date.now()+o*3600e3);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0");};
-const tzCity=z=>z.split("/").pop().replace(/_/g," ");
+const TZ_CA={"Addis Ababa": "Addis Abeba", "Algiers": "Alger", "Ashgabat": "Aixkabad", "Asuncion": "Asunción", "Athens": "Atenes", "Azores": "Açores", "Baghdad": "Bagdad", "Belem": "Belém", "Belgrade": "Belgrad", "Berlin": "Berlín", "Bishkek": "Bixkek", "Bogota": "Bogotà", "Brussels": "Brussel·les", "Bucharest": "Bucarest", "Cairo": "el Caire", "Canary": "Canàries", "Cape Verde": "Cap Verd", "Chisinau": "Chişinău", "Ciudad Juarez": "Ciudad Juárez", "Comoro": "Comores", "Copenhagen": "Copenhaguen", "Damascus": "Damasc", "Dhaka": "Dacca", "Dublin": "Dublín", "Dushanbe": "Duixanbe", "Easter": "Illa de Pasqua", "Galapagos": "Galápagos", "Havana": "l'Havana", "Helsinki": "Hèlsinki", "Ho Chi Minh": "Ciutat Ho Chi Minh", "Kathmandu": "Katmandú", "Kolkata": "Calcuta", "Lisbon": "Lisboa", "Lome": "Lomé", "London": "Londres", "Luxembourg": "Luxemburg", "Mauritius": "Maurici", "Mexico City": "Ciutat de Mèxic", "Moscow": "Moscou", "Muscat": "Masqat", "Ndjamena": "N'Djamena", "New York": "Nova York", "Nicosia": "Nicòsia", "Noronha": "Fernando de Noronha", "Prague": "Praga", "Reykjavik": "Reykjavík", "Riyadh": "Riad", "Rome": "Roma", "Samarkand": "Samarcanda", "Sao Paulo": "São Paulo", "Sao Tome": "São Tomé", "Seoul": "Seül", "Shanghai": "Xangai", "Singapore": "Singapur", "St Johns": "Saint John's", "St Kitts": "Saint Kitts", "St Lucia": "Santa Llúcia", "St Vincent": "Saint Vincent", "Stockholm": "Estocolm", "Tbilisi": "Tbilissi", "Tehran": "Teheran", "Tirane": "Tirana", "Tokyo": "Tòquio", "Tripoli": "Trípoli", "Ulaanbaatar": "Ulan Bator", "Vatican": "Vaticà", "Vienna": "Viena", "Vilnius": "Vílnius", "Warsaw": "Varsòvia", "Yerevan": "Erevan", "Zurich": "Zúric", "Khartoum": "Khartum", "Mogadishu": "Mogadiscio", "Panama": "Panamà", "Monaco": "Mònaco", "Paris": "París", "Yekaterinburg": "Iekaterinburg", "Kamchatka": "Kamtxatka", "Sakhalin": "Sakhalín", "Yakutsk": "Iakutsk", "Krasnoyarsk": "Krasnoiarsk", "Simferopol": "Simferòpol", "Hovd": "Khovd", "Almaty": "Almati", "Baku": "Bakú", "Thimphu": "Thimbu", "Chatham": "Illes Chatham", "Lord Howe": "Illa Lord Howe", "Santiago": "Santiago de Xile"};
+const tzCity=z=>{const c=z.split("/").pop().replace(/_/g," ");return TZ_CA[c]||c;};
 GGV.tzm="std";GGV.tzlines=true;GGV.tzq=null;
 const ggTz=()=>GGV.mode==="tz";
 {const _f=ggFill;ggFill=function(id){if(!ggTz())return _f(id);if(id==="RUS")return tzCol(GGV.tzm==="now"?11:11);return tzCol(tzVal(id));};}
@@ -4687,6 +4752,191 @@ function zmOpen(src){let ov=$("#zmov");if(!ov){ov=document.createElement("div");
     ov.querySelector("#zmx").onclick=()=>{ov.style.display="none";ov.querySelector(".zmfull").innerHTML="";};addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.style.display==="flex")ov.querySelector("#zmx").click();});}
   const b=ov.querySelector(".zmfull");b.innerHTML="";b.dataset.zw=1;const cl=src.cloneNode(true);cl.classList.add("zmcl");cl.removeAttribute("width");cl.removeAttribute("height");b.appendChild(cl);ov.style.display="flex";zoomable(b,cl);}
 new MutationObserver(()=>{document.querySelectorAll("#side svg.ggpyr,#side svg.ggclim,#side .zmok").forEach(s=>{if(s._zb)return;s._zb=1;const w=document.createElement("div");w.className="zmwrap";s.parentNode.insertBefore(w,s);w.appendChild(s);const bt=document.createElement("button");bt.className="zmlupa";bt.title="Obri en gran";bt.textContent="🔍";bt.onclick=e=>{e.stopPropagation();zmOpen(s);};w.appendChild(bt);s.style.cursor="zoom-in";s.addEventListener("click",()=>zmOpen(s));});}).observe(document.body,{childList:true,subtree:true});
+
+// ===== Vocabulari, centre d'activitats, mode examen i registre =====
+const VOC={
+pau:{ic:"🇪🇸",t:"Geografia d'Espanya (PAU)",cur:["2b"],it:[
+["Meseta","Gran altiplà del centre de la península, d'origen antic (hercinià), amb una altitud mitjana de 600–800 m i inclinat cap a l'oest."],
+["Sòcol","Plataforma de materials molt antics (paleozoics) arrasada per l'erosió, que forma una superfície plana i rígida."],
+["Plegament","Deformació dels estrats en forma d'ondulacions (anticlinals i sinclinals) per pressions laterals de l'escorça."],
+["Falla","Fractura de l'escorça terrestre amb desplaçament d'un bloc respecte a l'altre."],
+["Depressió terciària","Zona enfonsada omplida de sediments del Terciari, com les depressions de l'Ebre i del Guadalquivir."],
+["Relleu càrstic","Modelat de les roques calcàries per dissolució de l'aigua: dolines, coves, avencs i congostos."],
+["Clima mediterrani","Clima d'estius calorosos i secs, hiverns suaus i pluges irregulars, amb màxims a la tardor i la primavera."],
+["Gota freda (DANA)","Depressió aïllada en nivells alts de l'atmosfera que pot provocar pluges torrencials, sobretot a la tardor a la costa mediterrània."],
+["Anticicló de les Açores","Centre d'altes pressions de l'Atlàntic que a l'estiu porta temps estable, sec i calorós a la península."],
+["Isoterma","Línia d'un mapa que unix els punts amb la mateixa temperatura."],
+["Isohieta","Línia d'un mapa que unix els punts amb la mateixa precipitació."],
+["Aridesa","Falta d'aigua que es produïx quan l'evapotranspiració és més gran que la precipitació."],
+["Règim fluvial","Variació del cabal d'un riu al llarg de l'any segons d'on li ve l'aigua (pluja, neu…)."],
+["Estiatge","Període en què un riu porta el cabal més baix, normalment a l'estiu."],
+["Conca hidrogràfica","Territori les aigües del qual van a parar a un mateix riu i als seus afluents."],
+["Vertent hidrogràfica","Conjunt de conques els rius de les quals desemboquen en el mateix mar."],
+["Màquia","Formació arbustiva densa i alta, típica del clima mediterrani, que apareix quan es degrada el bosc."],
+["Garriga","Matoll baix i obert d'arbustos aromàtics (romer, timó, coscoll) sobre sòls pobres."],
+["Taxa de natalitat","Nombre de naixements per cada 1.000 habitants en un any."],
+["Creixement natural","Diferència entre els naixements i les defuncions d'una població en un any."],
+["Envelliment demogràfic","Augment del percentatge de persones de 65 anys o més dins de la població."],
+["Èxode rural","Emigració massiva de la població del camp cap a les ciutats."],
+["Població activa","Persones en edat de treballar (16 anys o més) que tenen feina o en busquen."],
+["Terciarització","Augment del pes del sector serveis en l'ocupació i en la riquesa d'un territori."],
+["Regadiu","Conreu que rep aigua de manera artificial (sèquies, goteig…), a més de la pluja."],
+["Secà","Conreu que només rep l'aigua de la pluja."],
+["Deslocalització industrial","Trasllat de fàbriques a altres països on els costos de producció són més baixos."],
+["Àrea metropolitana","Gran ciutat i els municipis del voltant, molt units per la feina, el transport i els serveis."],
+["Pla urbanístic (PGOU)","Document que ordena els usos del sòl d'un municipi: on es pot construir i què."],
+["Eixample","Barri planificat del segle XIX, fora de les antigues muralles, amb carrers amples en quadrícula."],
+["Turisme de sol i platja","Turisme massiu de costa que creix a Espanya des dels anys 60 i que és clau en l'economia."]]},
+eco:{ic:"💶",t:"Economia (3r ESO)",cur:["3e"],it:[
+["Sector primari","Activitats que obtenen recursos directament de la natura: agricultura, ramaderia, pesca, silvicultura."],
+["Sector secundari","Activitats que transformen les matèries primeres en productes: indústria, construcció i energia."],
+["Sector terciari","Activitats que oferixen serveis: comerç, transport, turisme, educació, sanitat…"],
+["Matèries primeres","Recursos naturals que s'utilitzen per a fabricar productes: fusta, minerals, petroli, cotó…"],
+["PIB","Producte Interior Brut: valor de tots els béns i serveis produïts en un país durant un any."],
+["Inflació","Pujada general i continuada dels preus, que fa que els diners perden valor."],
+["Taxa d'atur","Percentatge de la població activa que vol treballar però no troba feina."],
+["Oferta i demanda","Quantitat d'un producte que es vol vendre i quantitat que es vol comprar; juntes fixen el preu en el mercat."],
+["Empresa","Organització que combina treball i capital per a produir béns o serveis i obtenir beneficis."],
+["Cooperativa","Empresa que pertany als seus treballadors o socis, que prenen les decisions de manera democràtica."],
+["Multinacional","Gran empresa amb fàbriques, oficines o botigues en molts països."],
+["Globalització","Procés pel qual les economies i les societats del món estan cada vegada més connectades."],
+["Importació","Compra de béns o serveis a un altre país."],
+["Exportació","Venda de béns o serveis a un altre país."],
+["Balança comercial","Diferència entre el valor de les exportacions i el de les importacions d'un país."],
+["Impost","Diners que la ciutadania i les empreses paguen obligatòriament a l'Estat per a finançar els serveis públics."],
+["Estat del benestar","Model en què l'Estat garantix serveis bàsics a tothom: sanitat, educació, pensions, atur…"],
+["Economia de mercat","Sistema en què l'oferta i la demanda decidixen què es produïx i a quin preu."],
+["Economia planificada","Sistema en què l'Estat decidix què es produïx, quant i a quin preu."],
+["Energia renovable","Energia que ve de fonts que no s'esgoten: sol, vent, aigua, biomassa."],
+["Desenvolupament sostenible","Creixement que cobrix les necessitats actuals sense posar en perill les de les generacions futures."],
+["Comerç just","Comerç que garantix preus i condicions de treball dignes als productors de països empobrits."],
+["I+D+i","Investigació, desenvolupament i innovació: treball per a crear coneixements i productes nous."]]},
+ue:{ic:"🇪🇺",t:"Unió Europea",cur:["4e","2b"],it:[
+["Unió Europea","Associació econòmica i política de 27 estats europeus que compartixen institucions i lleis comunes."],
+["Tractats de Roma (1957)","Tractats que creen la Comunitat Econòmica Europea (CEE), origen de la Unió Europea, amb sis estats fundadors."],
+["Tractat de Maastricht (1992)","Tractat que crea la Unió Europea, la ciutadania europea i el camí cap a l'euro."],
+["Adhesió d'Espanya (1986)","Any en què Espanya i Portugal entren a la Comunitat Econòmica Europea."],
+["Euro","Moneda comuna de molts estats de la UE, en circulació des de 2002."],
+["Zona euro","Conjunt d'estats de la UE que utilitzen l'euro com a moneda."],
+["Espai Schengen","Zona d'Europa on s'han eliminat els controls a les fronteres interiors i es pot viatjar lliurement."],
+["Mercat únic","Espai sense fronteres interiors on circulen lliurement les persones, les mercaderies, els serveis i els capitals."],
+["Parlament Europeu","Institució triada pels ciutadans cada cinc anys que aprova les lleis i el pressupost de la UE."],
+["Comissió Europea","Institució que proposa les lleis, vigila que es complisquen i gestiona el dia a dia de la UE."],
+["Consell de la UE","Institució on els ministres dels estats aproven les lleis junt amb el Parlament."],
+["Consell Europeu","Reunió dels caps d'Estat o de Govern que marca les grans línies polítiques de la UE."],
+["Tribunal de Justícia de la UE","Institució que vigila que el dret de la UE s'aplique igual a tots els estats."],
+["Banc Central Europeu","Institució que gestiona l'euro i vigila l'estabilitat dels preus a la zona euro."],
+["Fons de cohesió","Diners de la UE per a reduir les diferències de riquesa entre regions i estats."],
+["PAC","Política Agrària Comuna: ajudes i normes de la UE per a l'agricultura i la ramaderia."],
+["Ciutadania europea","Drets que tenen tots els ciutadans dels estats de la UE: viure, treballar i votar a les eleccions europees en qualsevol estat."],
+["Erasmus+","Programa de la UE que permet estudiar o fer pràctiques en un altre país europeu."],
+["Brexit","Eixida del Regne Unit de la Unió Europea, efectiva el 31 de gener de 2020."]]}};
+const CURS=[["1e","1r ESO"],["2e","2n ESO"],["3e","3r ESO"],["4e","4t ESO"],["1b","1r Batx"],["2b","2n Batx"]];
+const curNm=k=>(CURS.find(c=>c[0]===k)||[,""])[1];
+const PLV={cur:store.get("mapa_curs",""),view:"menu"};
+function plLog(a,s,n){try{const L=store.get("mapa_log",[]);L.unshift({d:Date.now(),a,s,n});store.set("mapa_log",L.slice(0,300));}catch(_){}}
+function plGo(t,sels){setTab(t);let i=0;const nx=()=>{if(i>=sels.length)return;const el=document.querySelector(sels[i]);if(el){el.click();i++;setTimeout(nx,80);}else setTimeout(nx,120);};setTimeout(nx,80);}
+const ACTS=[
+["⛰️","Accidents geogràfics (relleu i costes)",["1e"],()=>plGo("geo",["#ggmode [data-v=acc]","#actema [data-v=rel]"])],
+["🌋","Volcans i les seues parts",["1e"],()=>plGo("geo",["#ggmode [data-v=acc]","#actema [data-v=vol]"])],
+["🫨","Terratrèmols i tsunamis",["1e"],()=>plGo("geo",["#ggmode [data-v=acc]","#actema [data-v=ter]"])],
+["🌦️","Climogrames i climes",["1e","2b"],()=>plGo("geo",["#ggmode [data-v=clima]"])],
+["🕐","Usos horaris",["1e"],()=>plGo("geo",["#ggmode [data-v=tz]"])],
+["🏔️","Relleu i rius d'Espanya",["1e","2b"],()=>plGo("games",["#agcard button"])],
+["🇪🇸","Comunitats, províncies i comarques",["1e","2e","2b"],()=>plGo("spain",[])],
+["🌍","Test de països, capitals i banderes",["1e","2e","3e"],()=>plGo("quiz",[])],
+["🎮","Jocs del món (Globle, siluetes…)",["1e","2e"],()=>plGo("games",[])],
+["👥","Piràmides de població",["2e","3e","2b"],()=>plGo("geo",["#ggmode [data-v=pir]"])],
+["🧳","Migracions",["2e","3e","4e","2b"],()=>plGo("geo",["#ggmode [data-v=mig]"])],
+["📊","Dades del món (riquesa, vida, CO₂…)",["3e","4e","2b"],()=>plGo("geo",["#ggmode [data-v=dades]"])],
+["🦴","Línia del temps: Prehistòria i Antiguitat",["1e"],()=>plGo("history",["#hsmode [data-v=tl]",".hstl[data-k=pre]"])],
+["🏰","Línia del temps: Edat Mitjana",["2e"],()=>plGo("history",["#hsmode [data-v=tl]",".hstl[data-k=med]"])],
+["⚓","Línia del temps: Edat Moderna",["2e","4e"],()=>plGo("history",["#hsmode [data-v=tl]",".hstl[data-k=mod]"])],
+["🧭","Rutes de descobriment",["2e"],()=>plGo("history",["#hsmode [data-v=rutes]"])],
+["👑","Línies del temps: segles XIX i XX d'Espanya",["4e","2b"],()=>plGo("history",["#hsmode [data-v=tl]",".hstl[data-k=s19]"])],
+["🌍","Descolonització",["4e","1b"],()=>plGo("history",["#hsmode [data-v=decol]"])],
+["🤝","Blocs i aliances (Guerra Freda, UE)",["4e","1b"],()=>plGo("history",["#hsmode [data-v=blocs]"])],
+["⚔️","Conflictes del món",["4e","1b"],()=>plGo("conflicts",[])],
+["⚖️","Drets humans",["4e","1b"],()=>plGo("rights",[])],
+["📖","Vocabulari: Economia",["3e"],()=>{PLV.view="voc";PLV.th="eco";PLV.vm="learn";renderPlay();}],
+["📖","Vocabulari: Unió Europea",["4e","2b"],()=>{PLV.view="voc";PLV.th="ue";PLV.vm="learn";renderPlay();}],
+["📖","Vocabulari: Geografia d'Espanya (PAU)",["2b"],()=>{PLV.view="voc";PLV.th="pau";PLV.vm="learn";renderPlay();}]];
+// --- Preguntes per a l'examen
+function exQ(cur){const gens=[];const sh=a=>d3.shuffle(a.slice());
+  const vocT=Object.keys(VOC).filter(k=>!cur||VOC[k].cur.includes(cur));
+  if(vocT.length)gens.push(()=>{const T=VOC[sh(vocT)[0]],it=sh(T.it),a=it[0];const o=sh([a[0],it[1][0],it[2][0],it[3][0]]);return {t:`<b>${esc(T.t)}.</b> ${esc(a[1])}`,o,a:a[0]};});
+  const tlK={"1e":["pre"],"2e":["med","mod"],"4e":["mod","s19","rep","fra","tra"],"2b":["s19","rep","fra","tra"]}[cur]||(cur?[]:Object.keys(HS_TL));
+  if(tlK.length)gens.push(()=>{const T=HS_TL[sh(tlK)[0]],it=sh(T.it);let a=it[0],b=it.find(x=>x[0]!==a[0]);const o=[a[1],b[1]];return {t:"Quin d'aquests fets va ser <b>abans</b>?",o,a:a[0]<b[0]?a[1]:b[1],x:`${a[1]}: ${hsYr(a[0])} · ${b[1]}: ${hsYr(b[0])}`};});
+  if((!cur||cur==="1e")&&typeof AC!=="undefined")gens.push(()=>{const it=sh(AC.filter(a=>a[3])),a=it[0];return {t:`Quin accident geogràfic és? <i>${esc(a[3])}</i>`,o:sh([a[1],it[1][1],it[2][1],it[3][1]]),a:a[1]};});
+  if((!cur||cur==="1e"||cur==="2b")&&typeof GG_C!=="undefined")gens.push(()=>{const cs=sh(Object.values(GG_C)),c=cs[0],ok=GG_CT[c[3]][0];const wr=sh(Object.values(GG_CT).map(v=>v[0]).filter(v=>v!==ok)).slice(0,3);return {t:`Quin tipus de clima té <b>${esc(c[0])}</b>?`,o:sh([ok,...wr]),a:ok};});
+  if(!cur||["1e","2e","3e"].includes(cur))gens.push(()=>{const cs=sh(Object.values(byId).filter(c=>c.cap&&c.nm)),c=cs[0];return {t:`Quina és la capital de <b>${c.f||""} ${esc(c.nm)}</b>?`,o:sh([c.cap,cs[1].cap,cs[2].cap,cs[3].cap]),a:c.cap};});
+  const qs=[];let g=0,tries=0;while(qs.length<10&&tries++<200){try{const q=gens[g%gens.length]();g++;if(q&&!qs.some(x=>x.t===q.t)&&new Set(q.o).size===q.o.length)qs.push(q);}catch(_){g++;}}
+  return qs;}
+// --- Vocabulari
+function vocNew(){const T=VOC[PLV.th];const sh=a=>d3.shuffle(a.slice());
+  if(PLV.vm==="rel"){const it=sh(T.it).slice(0,5);PLV.vg={it,defs:sh(it.map((_,i)=>i)),sel:null,ok:[],bad:null,err:0};return;}
+  const pool=sh(T.it.map((_,i)=>i)).slice(0,10);PLV.vg={pool,i:0,ok:0,ans:null};vocOpts();}
+function vocOpts(){const G=PLV.vg,T=VOC[PLV.th];if(G.i>=G.pool.length)return;const a=G.pool[G.i];const others=d3.shuffle(T.it.map((_,i)=>i).filter(i=>i!==a)).slice(0,3);G.o=d3.shuffle([a,...others]);G.ans=null;}
+function renderVoc(){const T=VOC[PLV.th],m=PLV.vm;let h=`<button class="btn" id="plback">← Tornar</button><h2 style="margin:8px 0 4px">📖 Vocabulari</h2>
+  <div style="margin:4px 0">${Object.entries(VOC).map(([k,v])=>`<span class="chip go plth ${k===PLV.th?"on":""}" data-k="${k}">${v.ic} ${esc(v.t)}</span>`).join("")}</div>
+  <div class="seg" id="plvm" style="margin:6px 0">${[["learn","📚 Aprén"],["def","🎯 Quin terme és?"],["term","🔎 Què vol dir?"],["rel","🔗 Relaciona"]].map(([v,t])=>`<button data-v="${v}" class="${m===v?"on":""}">${t}</button>`).join("")}</div>`;
+  if(m==="learn")h+=T.it.map(([w,d])=>`<div class="card" style="margin:5px 0;padding:7px 9px"><b>${esc(w)}</b><div class="small" style="margin-top:2px">${esc(d)}</div></div>`).join("");
+  else if(m==="rel"){const G=PLV.vg;const done=G.ok.length===G.it.length;
+    h+=`<p class="small">Toca un terme i després la definició que li correspon.</p><div class="acrel"><div>${G.it.map((x,i)=>`<button class="acrb plrt ${G.ok.includes(i)?"ok":""} ${G.sel===i?"sel":""}" data-i="${i}">${esc(x[0])}</button>`).join("")}</div><div>${G.defs.map(i=>`<button class="acrb plrd ${G.ok.includes(i)?"ok":""} ${G.bad===i?"bad":""}" data-i="${i}"><span class="acrd">${esc(G.it[i][1])}</span></button>`).join("")}</div></div>`;
+    if(done)h+=`<div class="card" style="margin-top:8px">👏 Fet! Errors: <b>${G.err}</b>.<br><button class="btn" id="plagain" style="margin-top:6px">🔄 Altres termes</button></div>`;}
+  else{const G=PLV.vg;if(G.i>=G.pool.length)h+=`<div class="card" style="margin-top:8px"><h3 style="margin:0">Has encertat ${G.ok} de ${G.pool.length}</h3><p class="small">Nota: <b>${(G.ok/G.pool.length*10).toFixed(1).replace(".",",")}</b></p><button class="btn" id="plagain">🔄 Tornar a jugar</button></div>`;
+    else{const a=G.pool[G.i];const q=m==="def"?`<div class="card hrsit">${esc(T.it[a][1])}</div>`:`<div class="card hrsit"><b>${esc(T.it[a][0])}</b></div>`;
+      h+=`<p class="small">Pregunta ${G.i+1} de ${G.pool.length} · Encerts: ${G.ok}</p>${q}<div class="hropts">${G.o.map(i=>{const cl=G.ans==null?"":i===a?"ok":i===G.ans?"bad":"dim";return `<button class="hropt plopt ${cl}" data-i="${i}">${esc(m==="def"?T.it[i][0]:T.it[i][1])}</button>`;}).join("")}</div>${G.ans!=null?`<button class="btn" id="plnext" style="margin-top:8px">Següent ▶</button>`:""}`;}}
+  side.innerHTML=h;
+  $("#plback").onclick=()=>{PLV.view="menu";renderPlay();};
+  side.querySelectorAll(".plth").forEach(b=>b.onclick=()=>{PLV.th=b.dataset.k;vocNew();renderVoc();});
+  side.querySelectorAll("#plvm button").forEach(b=>b.onclick=()=>{PLV.vm=b.dataset.v;vocNew();renderVoc();});
+  const ag=$("#plagain");if(ag)ag.onclick=()=>{vocNew();renderVoc();};
+  const nx=$("#plnext");if(nx)nx.onclick=()=>{const G=PLV.vg;G.i++;vocOpts();if(G.i>=G.pool.length)plLog(`Vocabulari · ${T.t}`,G.ok,G.pool.length);renderVoc();};
+  side.querySelectorAll(".plopt").forEach(b=>b.onclick=()=>{const G=PLV.vg;if(G.ans!=null)return;G.ans=+b.dataset.i;if(G.ans===G.pool[G.i])G.ok++;renderVoc();});
+  side.querySelectorAll(".plrt").forEach(b=>b.onclick=()=>{const G=PLV.vg,i=+b.dataset.i;if(G.ok.includes(i))return;G.sel=i;G.bad=null;renderVoc();});
+  side.querySelectorAll(".plrd").forEach(b=>b.onclick=()=>{const G=PLV.vg,i=+b.dataset.i;if(G.sel==null||G.ok.includes(i))return;if(i===G.sel){G.ok.push(i);G.sel=null;G.bad=null;if(G.ok.length===G.it.length)plLog(`Relaciona · ${T.t}`,G.it.length,G.it.length+G.err);}else{G.bad=i;G.err++;}renderVoc();});}
+// --- Examen
+function renderExam(){const E=PLV.ex;let h=`<button class="btn" id="plback">← Tornar</button><h2 style="margin:8px 0 4px">📝 Mode examen</h2>`;
+  if(!E.qs.length)h+=`<p>No hi ha preguntes per a aquest curs.</p>`;
+  else if(E.i>=E.qs.length){const n=E.ok/E.qs.length*10;h+=`<div class="card" style="text-align:center"><div class="small">${E.cur?esc(curNm(E.cur)):"Tots els cursos"}</div><div style="font:800 54px system-ui;color:${n>=5?"#1e8449":"#c0392b"}">${n.toFixed(1).replace(".",",")}</div><div>${E.ok} encerts de ${E.qs.length}</div><button class="btn" id="plexa" style="margin-top:8px">🔄 Un altre examen</button></div>
+    <h3>Repàs</h3>${E.qs.map((q,i)=>`<div class="card" style="margin:5px 0;padding:7px 9px;border-left:5px solid ${E.r[i]?"#2e9e5b":"#c0392b"}"><div class="small">${q.t}</div><div style="margin-top:3px">${E.r[i]?"✅":"❌"} <b>${esc(q.a)}</b>${q.x?`<div class="small">${esc(q.x)}</div>`:""}</div></div>`).join("")}`;}
+  else{const q=E.qs[E.i];h+=`<p class="small">Pregunta ${E.i+1} de ${E.qs.length}${E.cur?" · "+esc(curNm(E.cur)):""}</p><div style="height:6px;background:var(--chip);border-radius:3px;overflow:hidden"><div style="height:100%;width:${E.i/E.qs.length*100}%;background:var(--accent)"></div></div>
+    <div class="card hrsit">${q.t}</div><div class="hropts">${q.o.map((o,j)=>`<button class="hropt plex" data-j="${j}">${esc(o)}</button>`).join("")}</div><p class="small" style="margin-top:8px">ℹ️ En mode examen no es mostra si encertes fins al final.</p>`;}
+  side.innerHTML=h;$("#plback").onclick=()=>{PLV.view="menu";renderPlay();};
+  const a=$("#plexa");if(a)a.onclick=()=>{plExam();};
+  side.querySelectorAll(".plex").forEach(b=>b.onclick=()=>{const q=E.qs[E.i];const ok=q.o[+b.dataset.j]===q.a;E.r.push(ok);if(ok)E.ok++;E.i++;if(E.i>=E.qs.length)plLog(`Examen${E.cur?" · "+curNm(E.cur):""}`,E.ok,E.qs.length);renderExam();});}
+function plExam(){PLV.view="exam";PLV.ex={cur:PLV.cur,qs:exQ(PLV.cur),i:0,ok:0,r:[]};renderExam();}
+// --- Registre
+function renderLog(){const L=store.get("mapa_log",[]);const fd=t=>new Date(t).toLocaleString("ca-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  side.innerHTML=`<button class="btn" id="plback">← Tornar</button><h2 style="margin:8px 0 4px">📒 Registre de puntuacions</h2><p class="small">Es guarda només en aquest aparell i en aquest navegador.</p>
+  ${L.length?`<table class="actab"><tr><td><b>Quan</b></td><td><b>Activitat</b></td><td><b>Nota</b></td></tr>${L.map(r=>`<tr><td>${fd(r.d)}</td><td>${esc(r.a)}</td><td><b>${r.s}/${r.n}</b> (${(r.s/r.n*10).toFixed(1).replace(".",",")})</td></tr>`).join("")}</table><button class="btn" id="pllogdl" style="margin-top:8px">⬇️ Descarregar (CSV)</button> <button class="btn" id="pllogclr" style="margin-top:8px">🗑️ Esborrar</button>`:`<p>Encara no hi ha cap resultat. Fes un examen, un joc de vocabulari o una línia del temps.</p>`}`;
+  $("#plback").onclick=()=>{PLV.view="menu";renderPlay();};
+  const dl=$("#pllogdl");if(dl)dl.onclick=()=>{const csv="Data;Activitat;Encerts;Total;Nota\n"+L.map(r=>[new Date(r.d).toLocaleString("ca-ES"),r.a,r.s,r.n,(r.s/r.n*10).toFixed(1).replace(".",",")].join(";")).join("\n");const b=new Blob(["﻿"+csv],{type:"text/csv"});const u=URL.createObjectURL(b);const x=document.createElement("a");x.href=u;x.download="registre-mapa-del-mon.csv";x.click();setTimeout(()=>URL.revokeObjectURL(u),2000);};
+  const cl=$("#pllogclr");if(cl)cl.onclick=()=>{if(confirm("Vols esborrar tot el registre?")){store.set("mapa_log",[]);renderLog();}};}
+// --- Menú de «Jocs i test» amb el centre d'activitats
+{const _rp=renderPlay;renderPlay=function(){
+  if(PLV.view==="voc"){if(!PLV.vg||PLV.vgTh!==PLV.th+PLV.vm){vocNew();PLV.vgTh=PLV.th+PLV.vm;}return renderVoc();}
+  if(PLV.view==="exam")return renderExam();if(PLV.view==="log")return renderLog();
+  _rp.apply(this,arguments);const c=PLV.cur;const acts=ACTS.filter(a=>!c||a[2].includes(c));
+  side.insertAdjacentHTML("beforeend",`
+  <div class="card playcard" id="playv" style="border-left:6px solid #7d3c98;margin-top:10px"><h3 style="margin:0 0 4px">📖 Vocabulari</h3><p class="small" style="margin:0">Geografia d'Espanya (PAU), Economia i Unió Europea: fitxes i jocs.</p></div>
+  <div class="card playcard" id="playx" style="border-left:6px solid #c0392b;margin-top:10px"><h3 style="margin:0 0 4px">📝 Mode examen</h3><p class="small" style="margin:0">10 preguntes barrejades i nota sobre 10${c?` (preguntes de ${esc(curNm(c))})`:""}.</p></div>
+  <div class="card playcard" id="playl" style="border-left:6px solid #7f8c8d;margin-top:10px"><h3 style="margin:0 0 4px">📒 Registre de puntuacions</h3><p class="small" style="margin:0">Les notes dels exàmens i jocs fets en aquest aparell.</p></div>
+  <h3 style="margin:16px 0 4px">🎒 Centre d'activitats</h3><p class="small" style="margin:0 0 4px">Sóc de… <span class="small" style="opacity:.7">(orientatiu)</span></p>
+  <div id="plcur">${[["","Tots"],...CURS].map(([k,t])=>`<span class="chip go ${c===k?"on":""}" data-k="${k}">${t}</span>`).join("")}</div>
+  <div style="margin-top:6px">${acts.map((a,i)=>`<div class="hrbar go plact" data-i="${ACTS.indexOf(a)}" style="border-bottom:1px solid var(--cardline);padding:7px 4px"><span style="font-size:18px">${a[0]}</span><span class="hrbl"><b>${esc(a[1])}</b><br><span class="small">${a[2].map(curNm).join(" · ")}</span></span><span>▶</span></div>`).join("")}</div>`);
+  $("#playv").onclick=()=>{PLV.view="voc";PLV.th=PLV.th||(c==="3e"?"eco":c==="4e"?"ue":"pau");PLV.vm="learn";renderPlay();};
+  $("#playx").onclick=()=>plExam();$("#playl").onclick=()=>{PLV.view="log";renderPlay();};
+  side.querySelectorAll("#plcur .chip").forEach(b=>b.onclick=()=>{PLV.cur=b.dataset.k;store.set("mapa_curs",PLV.cur);renderPlay();});
+  side.querySelectorAll(".plact").forEach(b=>b.onclick=()=>ACTS[+b.dataset.i][3]());};}
+{const _st6=setTab;setTab=function(t){if(t==="play")PLV.view="menu";return _st6.apply(this,arguments);};}
+// Registre de les línies del temps
+{const _hs=hsSide;hsSide=function(){const r=_hs.apply(this,arguments);try{const T=HS_TL[HSV.tl];const q=HSV.q;if(q&&q.i>=q.pairs.length&&!q._lg){q._lg=1;plLog(`Quina va ser abans? · ${T.t}`,q.ok,q.pairs.length);}const o=HSV.o;if(o&&o.done&&!o._lg){o._lg=1;const its=T.it,ok=o.pick.slice().sort((a,b)=>its[a][0]-its[b][0]||a-b);plLog(`Ordena-les · ${T.t}`,o.order.filter((x,i)=>its[x][0]===its[ok[i]][0]).length,o.order.length);}}catch(_){}return r;};}
+
+// ===== Data d'actualització de cada secció =====
+const UPD={conflicts:"Situació revisada el novembre de 2026",rights:"Dades revisades el novembre de 2026 (fonts de 2025–2026)",geo:"Dades: Gapminder i ONU (World Population Prospects 2024) · clima: mitjanes 1991–2020"};
+new MutationObserver(()=>{const u=UPD[tab];if(!u||side.lastElementChild&&side.lastElementChild.classList.contains("updst"))return;const old=side.querySelector(".updst");if(old)old.remove();side.insertAdjacentHTML("beforeend",`<p class="small updst" style="opacity:.7;margin-top:14px;border-top:1px solid var(--cardline);padding-top:6px">🕒 ${esc(u)}</p>`);}).observe(side,{childList:true});
 
 // ================= init =================
 wrap.classList.toggle("globe",isGlobe());makeProj();renderLayersBar();renderConts();bindInteraction();layout();recolor();renderLegend();renderWelcome();
