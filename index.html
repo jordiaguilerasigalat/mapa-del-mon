@@ -2245,7 +2245,7 @@ async function relRender(){
   const c=document.createElement("canvas");c.width=cw;c.height=ch;const x=c.getContext("2d");const img=x.createImageData(cw,ch);const D=img.data;
   const glob=isGlobe();const ctr=glob?[-proj.rotate()[0],-proj.rotate()[1]]:null;
   const G=8,gw=Math.ceil(cw/G)+1,gh=Math.ceil(ch/G)+1;const GL=new Float64Array(gw*gh*2);const GV=new Uint8Array(gw*gh);
-  const inv=(i,j)=>{const sx=i/q,sy=j/q;const ll=pj.invert([(sx-t.x)/t.k,(sy-t.y)/t.k]);if(!ll||!isFinite(ll[0])||!isFinite(ll[1])||Math.abs(ll[1])>90)return null;if(glob&&d3.geoDistance(ll,ctr)>1.55)return null;return ll;};
+  const inv=(i,j)=>{const sx=i/q,sy=j/q;const mx=(sx-t.x)/t.k,my=(sy-t.y)/t.k;const ll=pj.invert([mx,my]);if(ll&&!glob&&!es){const bk=pj(ll);if(!bk||Math.abs(bk[0]-mx)>2||Math.abs(bk[1]-my)>2)return null;}if(!ll||!isFinite(ll[0])||!isFinite(ll[1])||Math.abs(ll[1])>90||(!glob&&Math.abs(ll[0])>180.001))return null;if(glob&&d3.geoDistance(ll,ctr)>1.55)return null;return ll;};
   for(let gj=0;gj<gh;gj++)for(let gi=0;gi<gw;gi++){const ll=inv(gi*G,gj*G);const o=gj*gw+gi;if(ll){GV[o]=1;GL[o*2]=ll[0];GL[o*2+1]=ll[1];}}
   const samp=(lon,lat)=>{let v=-1;if(Rs)v=relSample(Rs,lon,lat);if(v<0)v=relSample(Rw,((lon+540)%360)-180,lat);return v;};
   const put=(i,j,v)=>{const o=(j*cw+i)*4;if(v<0){D[o+3]=0;}else if(v<128){D[o]=D[o+1]=D[o+2]=20;D[o+3]=Math.min(255,(128-v)*1.25);}else{D[o]=D[o+1]=D[o+2]=255;D[o+3]=Math.min(255,(v-128)*1.0);}};
