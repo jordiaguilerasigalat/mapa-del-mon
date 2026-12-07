@@ -293,6 +293,22 @@ body.dark .hxview,body.dark #hrview,body.dark #cfview,body.dark #agview{backgrou
 body.dark :is(.hxview,#hrview,#cfview,#agview) path:is([fill="#dcdcdc"],[fill="#ececec"],[fill="#f4f1e8"],[fill="#eee"],[fill="#eeeeee"],[fill="#e8e8e8"],[fill="#f0f0f0"]){fill:#3b4b5c}body.dark :is(.hxview,#hrview,#cfview,#agview) path[fill="#d7e9f5"]{fill:#14283c}body.dark :is(.hxview,#hrview,#cfview) .hxlegend,body.dark #hrlegend{background:rgba(22,32,43,.92);color:#e6e9ee}body.dark .hxyear,body.dark #hryear{background:rgba(22,32,43,.85);color:#f4d03f}
 body.dark #zmov .zmfull,body.dark #zmov .zmcl{background:#fff}
 .acsealbl text{font:800 26px system-ui,sans-serif;fill:#1b2631;paint-order:stroke;stroke:#fff;stroke-width:5px}.acsealbl .acsmall{font:700 19px system-ui,sans-serif;fill:#173a5e}
+@media (pointer:coarse){body #views button,body #layers button,body #conts button,body #conts .chip,body #sph{min-height:40px;padding-top:6px;padding-bottom:6px}}
+.saybtn{border:none;background:transparent;font-size:16px;cursor:pointer;padding:2px 4px;vertical-align:middle;min-height:0!important}.stars{color:#e0a800;letter-spacing:1px;font-size:14px}.pbar{height:7px;background:var(--chip);border-radius:4px;overflow:hidden;margin-top:3px}.pbar>div{height:100%;background:linear-gradient(90deg,#27ae60,#2e86c1);border-radius:4px;transition:width .4s}
+.fccard{perspective:900px;height:190px;cursor:pointer;user-select:none}.fcin{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fccard.flip .fcin{transform:rotateY(180deg)}.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}.fcf{background:linear-gradient(135deg,#2e86c1,#1b4f72);color:#fff}.fcf b{font-size:22px}.fcb{background:var(--card);border:2px solid #2e86c1;transform:rotateY(180deg);font-size:15px;line-height:1.35}
+.sheet .sheetcols{columns:2;column-gap:22px;font-size:11.5pt;line-height:1.35}.sheet .sheetit{break-inside:avoid;margin:0 0 6px}.sheet .sheetfig svg{max-height:85mm;width:100%}.sheet .sheetq{break-before:page}.sheet .sheetq li{margin:6mm 0}.sheet .lines{border-bottom:1px solid #999;height:9mm}.sheet .lines:after{content:"";display:block;border-bottom:1px solid #999;height:9mm}
+#lsview{position:absolute;inset:0;z-index:33;background:#f6f1e4;display:none;overflow:auto}#lsview .lsmap{width:100%;height:100%;display:block;background:#f6f1e4;touch-action:none}#lsview .lsax{font:600 10px system-ui;fill:#566573}#lsview .lslinelbl{font:800 12px system-ui;paint-order:stroke;stroke:#fff;stroke-width:3px}#lsview .lsline{cursor:pointer}#lsview .lsline.on path:last-of-type{stroke-width:5!important}#lsview .lsline.on text{font-size:15px}
+#lsview .lsread{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:10px;padding:5px 10px;font:700 14px system-ui;color:#173a5e;box-shadow:0 1px 4px rgba(0,0,0,.2)}#lsview .lsptu{fill:#2e86c1;stroke:#fff;stroke-width:2}#lsview .lspta{fill:#c0392b;stroke:#fff;stroke-width:2}#lsview text.lsptu,#lsview text.lspta{font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:3px;fill:#17202a}
+#lsview .lslg{position:absolute;right:10px;bottom:10px;max-width:260px}#lsview .lshs.on .acpill{fill:#f4d03f;stroke:#b7950b}#lsview [data-k].on{filter:drop-shadow(0 0 4px #f1c40f)}.lscard{cursor:pointer;transition:background .3s}.lscard.on,.lscard.flash{background:#fff7d6;border-color:#f1c40f}body.dark .lscard.on,body.dark .lscard.flash{background:#4a3f10}
+body.dark #lsview,body.dark #lsview .lsmap{background:#16202b}body.dark #lsview .lsread{background:rgba(22,32,43,.92);color:#f4d03f}
+@media (max-width:820px) and (orientation:portrait){#lsview .acwrap{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:6px}#lsview .zmbox{flex:1;min-height:0}#lsview .zmbox .acsvg{height:100%;width:auto;max-width:none;border-radius:0}#lsview .acnote{display:none}}
+.tgsvg .tgt{font:800 15px system-ui;fill:#f8f9f9}.tgsvg .tgs{font:600 12.5px system-ui;fill:#d6eaf8}.tgsvg .tgn{font:800 11px system-ui;fill:#f4d03f}#lsview [data-k]{cursor:pointer}#lsview g[data-k].on>*{filter:drop-shadow(0 0 6px #f1c40f)}
+.tgctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px auto;max-width:900px}.tgctl input{flex:1;min-width:180px}.tgctl #tginfo{width:100%;text-align:center;font-size:14px}
+.mpt{font:800 24px Georgia,serif;fill:#17202a}.mpl{font:800 14px system-ui;fill:#17202a}.mps{font:600 13px system-ui;fill:#17202a}.mpr{font:700 12px system-ui;fill:#1b2631}.mpr.big{font-size:16px;font-weight:800}
+.biopop{position:absolute;left:10px;top:10px;max-width:340px;z-index:5;padding:8px}.biopop svg{width:100%}#lsview .biodot.on{stroke:#111!important;stroke-width:2.5px}.rsk{font:800 22px system-ui;fill:#c0392b}
+#lsview .civl{font:800 14px system-ui;fill:#17202a;paint-order:stroke;stroke:#fff;stroke-width:3.5px;pointer-events:none}#lsview .civc{font:600 11px system-ui;fill:#4a235a;paint-order:stroke;stroke:#fff;stroke-width:3px}#lsview .civr{font:italic 700 11px system-ui;fill:#1b4f72;paint-order:stroke;stroke:#fff;stroke-width:3px}#lsview .civg{cursor:pointer}#lsview .civg.on path{fill-opacity:.85!important;stroke-width:3px}
+.hxlegend span{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.mdt{font:800 18px Georgia,serif;fill:#4a3c31}.mdp{font:800 22px system-ui;fill:#17202a}.mds{font:600 14px system-ui;fill:#4a3c31}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -798,7 +814,7 @@ const LOCT={cim:"Muntanya",serra:"Serra",natural:"Paratge natural",monument:"Mon
 const munNear=(c,coms)=>{let best=null,bd=1e9;for(const [id,m] of Object.entries(SPAIN.mun)){if(coms&&!coms.includes(m.com))continue;const d=hav(c,m.c);if(d<bd){bd=d;best=id;}}return best;};
 const CVCOMS=Object.keys(SPAIN.com).filter(k=>k.startsWith("cv:"));
 const munAt=c=>{const f=esMun.find(f=>/^(03|12|46)/.test(f.id)&&d3.geoContains(f,c));return f?f.id:munNear(c,CVCOMS);};
-LOCAL.pois.forEach(p=>{p.mun=p.mun||munAt(p.c);p.com=SPAIN.mun[p.mun].com;p.k=KF[p.com]||"";});
+const POIMUN={"-0.243,38.845":"46255","-0.228,38.862":"46255","-0.27,38.866":"46255","-0.32,39.02":"46046","-0.205,39.035":"46143","-0.075,38.872":"03102","-0.182,38.967":"46131","-0.249,38.931":"46023","-0.181,38.969":"46131","-0.147,38.999":"46113","-0.203,39.05":"46143","-0.135,38.96":"46048","-0.185,38.998":"46131","-0.24,38.973":"46131","-0.31,39.046":"46231","-0.13,38.905":"46181","-0.155,38.997":"46113","-0.075,38.92":"46181","-0.205,39.085":"46238","0.197,38.803":"03082","0.233,38.733":"03042","0.075,38.634":"03047","-0.06,38.665":"03048","-0.11,38.778":"03137","-0.035,38.84":"03040","-0.15,38.81":"03135","0.106,38.842":"03063","0.112,38.845":"03063","0.19,38.806":"03082","-0.03,38.79":"03030","0.185,38.775":"03082","0.2,38.733":"03082","0.052,38.647":"03047","-0.15,38.632":"03107","-0.25,38.71":"03057","-0.09,38.555":"03031","-0.13,38.503":"03031","-0.106,38.666":"03045","-0.165,38.676":"03075","-0.2,38.68":"03075","-0.262,38.535":"03139","-0.128,38.537":"03031","-0.05,38.599":"03018","-0.233,38.506":"03139"};LOCAL.pois.forEach(p=>{p.mun=p.mun||POIMUN[p.c[0]+","+p.c[1]]||munAt(p.c);p.com=SPAIN.mun[p.mun].com;p.k=KF[p.com]||"";});
 const RDESC={
  "Riu Serpis":"També anomenat riu d'Alcoi. Naix a les serres de l'Alcoià i, entre l'Orxa i Vilallonga, travessa la serra de la Safor per unes gorges estretes (el Racó del Duc). És el riu més important de la Safor i desemboca al Grau de Gandia.",
  "Riu Vaca":"També anomenat riu de Xeraco. Naix a la Font Gran de Simat, sota el Mondúver, travessa la Valldigna i desemboca a la platja de Xeraco. El seu afluent principal és el Vadell.",
@@ -1937,7 +1953,7 @@ new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){if(FRX
 swapFlags(document.body);
 
 // ================= mòbil: mida del panell =================
-{const sizes=["sp-s","","sp-l"];let si=+store.get("mapa_sp",1)||1;const ap=()=>{document.body.classList.remove("sp-s","sp-l");if(sizes[si])document.body.classList.add(sizes[si]);$("#sph").textContent=si===0?"⇧ Panell":si===2?"⇩ Panell":"⇕ Panell";setTimeout(()=>{layout();recolor();},60);};
+{const sizes=["sp-s","","sp-l"];let si=+store.get("mapa_sp",1)||1;const ap=()=>{document.body.classList.remove("sp-s","sp-l");if(sizes[si])document.body.classList.add(sizes[si]);$("#sph").textContent=si===0?"⇧ Panell":si===2?"⇩ Panell":"⇕ Panell";if(!ap.init){ap.init=1;if(!sizes[si])return;}setTimeout(()=>{layout();recolor();},60);};
  $("#sph").onclick=()=>{si=(si+1)%3;store.set("mapa_sp",si);ap();};ap();
  if(window.innerWidth<=820&&store.get("mapa_esbarmin",null)===null)esBarMin=true;}
 
@@ -2219,13 +2235,13 @@ function relSample(R,lon,lat){const [x0,y0,x1,y1]=R.box;if(lon<x0||lon>=x1||lat>
 const gRel=root.insert("g",()=>gPhys.node()).attr("class","relief").style("pointer-events","none");
 const esRel=esRoot.insert("g",()=>eg.border.node()).attr("class","relief").style("pointer-events","none");
 let relT=null;
-function relSchedule(){clearTimeout(relT);relT=setTimeout(relRender,160);if(typeof tzDraw==="function")tzDraw();}
+let relFirst=true;function relSchedule(){clearTimeout(relT);relT=setTimeout(()=>{relFirst=false;(window.requestIdleCallback||setTimeout)(()=>relRender(),{timeout:600});},relFirst?1400:160);if(typeof tzDraw==="function")tzDraw();}
 async function relRender(){
   const es=scene==="es";const g=es?esRel:gRel;const on=!(game&&game.kind==="fill")&&(es?esLayers.rel:layersOn.rel);
   gRel.style("display",!es&&on?null:"none");esRel.style("display",es&&on?null:"none");if(!on)return;
   const Rw=await relW();const Rs=es?await relS():null;if(!Rw)return;
   const pj=es?projES:proj;if(!pj)return;const t=isGlobe()?d3.zoomIdentity:d3.zoomTransform(svg.node());
-  const q=Math.min(1,900/Math.max(W,H))*Math.min(2,window.devicePixelRatio||1);const cw=Math.round(W*q),ch=Math.round(H*q);
+  const q=Math.min(Math.min(1,900/Math.max(W,H))*Math.min(2,window.devicePixelRatio||1),Math.sqrt(420000/(W*H)));const cw=Math.round(W*q),ch=Math.round(H*q);
   const c=document.createElement("canvas");c.width=cw;c.height=ch;const x=c.getContext("2d");const img=x.createImageData(cw,ch);const D=img.data;
   const glob=isGlobe();const ctr=glob?[-proj.rotate()[0],-proj.rotate()[1]]:null;
   const G=8,gw=Math.ceil(cw/G)+1,gh=Math.ceil(ch/G)+1;const GL=new Float64Array(gw*gh*2);const GV=new Uint8Array(gw*gh);
@@ -4911,7 +4927,7 @@ function renderExam(){const E=PLV.ex;let h=`<button class="btn" id="plback">← 
     <div class="card hrsit">${q.t}</div><div class="hropts">${q.o.map((o,j)=>`<button class="hropt plex" data-j="${j}">${esc(o)}</button>`).join("")}</div><p class="small" style="margin-top:8px">ℹ️ En mode examen no es mostra si encertes fins al final.</p>`;}
   side.innerHTML=h;$("#plback").onclick=()=>{PLV.view="menu";renderPlay();};
   const a=$("#plexa");if(a)a.onclick=()=>{plExam();};
-  side.querySelectorAll(".plex").forEach(b=>b.onclick=()=>{const q=E.qs[E.i];const ok=q.o[+b.dataset.j]===q.a;E.r.push(ok);if(ok)E.ok++;E.i++;if(E.i>=E.qs.length)plLog(`Examen${E.cur?" · "+curNm(E.cur):""}`,E.ok,E.qs.length);renderExam();});}
+  side.querySelectorAll(".plex").forEach(b=>b.onclick=()=>{const q=E.qs[E.i];const ok=q.o[+b.dataset.j]===q.a;E.r.push(ok);if(ok)errOk(q);else errAdd(q,"Examen");if(ok)E.ok++;E.i++;if(E.i>=E.qs.length)plLog(`Examen${E.cur?" · "+curNm(E.cur):""}`,E.ok,E.qs.length);renderExam();});}
 function plExam(){PLV.view="exam";PLV.ex={cur:PLV.cur,qs:exQ(PLV.cur),i:0,ok:0,r:[]};renderExam();}
 // --- Registre
 function renderLog(){const L=store.get("mapa_log",[]);const fd=t=>new Date(t).toLocaleString("ca-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
@@ -4926,7 +4942,7 @@ function renderLog(){const L=store.get("mapa_log",[]);const fd=t=>new Date(t).to
   if(PLV.view==="exam")return renderExam();if(PLV.view==="log")return renderLog();
   _rp.apply(this,arguments);const c=PLV.cur;const acts=ACTS.filter(a=>!c||a[2].includes(c));
   side.insertAdjacentHTML("beforeend",`
-  <div class="card playcard" id="playv" style="border-left:6px solid #7d3c98;margin-top:10px"><h3 style="margin:0 0 4px">📖 Vocabulari</h3><p class="small" style="margin:0">Geografia d'Espanya (PAU), Economia i Unió Europea: fitxes i jocs.</p></div>
+  <div class="card playcard" id="playv" style="border-left:6px solid #7d3c98;margin-top:10px"><h3 style="margin:0 0 4px">📖 Vocabulari</h3><p class="small" style="margin:0">Fitxes, targetes i jocs de tots els temes, de 1r d'ESO a 2n de Batxillerat.</p></div>
   <div class="card playcard" id="playx" style="border-left:6px solid #c0392b;margin-top:10px"><h3 style="margin:0 0 4px">📝 Mode examen</h3><p class="small" style="margin:0">10 preguntes barrejades i nota sobre 10${c?` (preguntes de ${esc(curNm(c))})`:""}.</p></div>
   <div class="card playcard" id="playl" style="border-left:6px solid #7f8c8d;margin-top:10px"><h3 style="margin:0 0 4px">📒 Registre de puntuacions</h3><p class="small" style="margin:0">Les notes dels exàmens i jocs fets en aquest aparell.</p></div>
   <h3 style="margin:16px 0 4px">🎒 Centre d'activitats</h3><p class="small" style="margin:0 0 4px">Sóc de… <span class="small" style="opacity:.7">(orientatiu)</span></p>
@@ -4977,6 +4993,530 @@ addEventListener("keydown",e=>{const t=e.target;if(t&&(t.tagName==="INPUT"&&t.ty
   document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute"><filter id="cbf" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0.1628 0.7250 0.1122 0 0  0.4547 -0.6454 1.1907 0 0  0 0 0 1 0"/></filter></svg>`);
   if(store.get("mapa_cb",false))cbToggle(true);
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("proj"))projToggle(false);});})();
+
+// ===== Globus: amaga les ombres del relleu mentre gira (evita «fantasmes») =====
+{const _rd=redraw;redraw=function(fast){if(fast){gRel.style("display","none");relRender.seq=(relRender.seq||0)+1;if(typeof tzDraw==="function")tzDraw();}return _rd.apply(this,arguments);};}
+
+// ===================== ESO 1r-2n: base comuna =====================
+// --- Veu (lectura en veu alta)
+let SAYV=null;function sayVoice(){if(SAYV!==null)return SAYV;try{const vs=speechSynthesis.getVoices();SAYV=vs.find(v=>/^ca/i.test(v.lang))||vs.find(v=>/catal|valenc/i.test(v.name))||false;}catch(_){SAYV=false;}return SAYV;}
+try{speechSynthesis.onvoiceschanged=()=>{SAYV=null;};}catch(_){}
+function say(t){try{if(!("speechSynthesis" in window))return alert("Aquest navegador no pot llegir en veu alta.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g," "));u.lang="ca-ES";const v=sayVoice();if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u);
+  if(!v&&!store.get("mapa_saynote",false)){store.set("mapa_saynote",true);setTimeout(()=>alert("ℹ️ Aquest aparell no té una veu en valencià/català instal·lada, i pot llegir amb una altra pronunciació. Es pot afegir a la configuració de veu del sistema."),300);}}catch(_){}}
+const sayBtn=t=>`<button class="saybtn" data-say="${esc(t)}" title="Escolta-ho">🔊</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".saybtn");if(b){e.stopPropagation();e.preventDefault();say(b.dataset.say);}},true);
+// --- Errors per a repassar (repetició espaiada)
+const ERRK="mapa_err2",DAY=864e5,BOXD=[0,1,3,7,14];
+const qHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return "q"+(h>>>0).toString(36);};
+function errAdd(q,src){try{const E=store.get(ERRK,{});const id=qHash(q.t+"|"+q.a);E[id]={t:q.t,o:q.o,a:q.a,x:q.x||"",src:src||"",b:0,due:Date.now()};store.set(ERRK,E);}catch(_){}}
+function errOk(q){try{const E=store.get(ERRK,{});const id=qHash(q.t+"|"+q.a);const e=E[id];if(!e)return;e.b++;if(e.b>=BOXD.length)delete E[id];else e.due=Date.now()+BOXD[e.b]*DAY;store.set(ERRK,E);}catch(_){}}
+const errAll=()=>Object.values(store.get(ERRK,{})),errDue=()=>errAll().filter(e=>e.due<=Date.now());
+// --- Progrés per tema
+function progSet(th,pct){const P=store.get("mapa_prog",{});if(!P[th]||pct>P[th])P[th]=pct;store.set("mapa_prog",P);}
+function knownAdd(th,term){const K=store.get("mapa_known",{});const a=K[th]||(K[th]=[]);if(!a.includes(term)){a.push(term);store.set("mapa_known",K);}}
+const stars=th=>{const p=(store.get("mapa_prog",{})[th])||0;return p>=95?3:p>=75?2:p>=50?1:0;};
+const starsH=th=>{const n=stars(th);return `<span class="stars" title="${n} de 3 estreles">${"★".repeat(n)}<span style="opacity:.25">${"★".repeat(3-n)}</span></span>`;};
+function knownPct(th){const T=VOC[th];if(!T)return 0;const K=(store.get("mapa_known",{})[th])||[];return Math.round(T.it.filter(x=>K.includes(x[0])).length/T.it.length*100);}
+const progBar=th=>{const p=knownPct(th);return `<div class="small" style="margin-top:4px">Has après el <b>${p} %</b> del tema ${starsH(th)}</div><div class="pbar"><div style="width:${p}%"></div></div>`;};
+// --- Motor de preguntes comú (opcions)
+// q={t,o,a,x,term,th,hot}
+function lqNew(title,th,qs,back){return {title,th,qs,i:0,ok:0,ans:null,back};}
+function lqHtml(Q){if(Q.i>=Q.qs.length){const n=Q.ok/Q.qs.length*10;return `<div class="card" style="text-align:center;margin-top:8px"><div class="small">${esc(Q.title)}</div><div style="font:800 46px system-ui;color:${n>=5?"#1e8449":"#c0392b"}">${n.toFixed(1).replace(".",",")}</div><div>${Q.ok} encerts de ${Q.qs.length}</div>${Q.th?`<div style="margin-top:4px">${starsH(Q.th)}</div>`:""}<div class="row" style="justify-content:center;gap:6px;margin-top:8px"><button class="btn" id="lqagain">🔄 Tornar a jugar</button>${Q.back?`<button class="btn sec" id="lqback">← Tornar</button>`:""}</div>${errDue().length?`<p class="small" style="margin-top:8px">Tens <b>${errDue().length}</b> preguntes per repassar a «🧠 Repassa els errors» (Jocs i test).</p>`:""}</div>`;}
+  const q=Q.qs[Q.i];const hot=q.hot&&!q.o;
+  return `<p class="small" style="margin:8px 0 4px">${esc(Q.title)} · Pregunta ${Q.i+1} de ${Q.qs.length} · Encerts: ${Q.ok}</p><div class="pbar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div>
+  <div class="card hrsit" style="margin-top:6px">${q.t} ${sayBtn(q.t)}</div>
+  ${hot?`<p class="small">👆 Toca la resposta al ${q.mapa?"mapa":"dibuix"}.</p>${Q.ans!=null?`<div class="card" style="border-left:5px solid ${Q.ans===q.a?"#2e9e5b":"#c0392b"}">${Q.ans===q.a?"✅ Molt bé!":"❌ No. Era: <b>"+esc(q.a)+"</b>"}${q.x?`<div class="small">${q.x}</div>`:""}</div>`:""}`
+  :`<div class="hropts">${q.o.map(o=>{const cl=Q.ans==null?"":o===q.a?"ok":o===Q.ans?"bad":"dim";return `<button class="hropt lqopt ${cl}" data-v="${esc(o)}">${esc(o)}</button>`;}).join("")}</div>${Q.ans!=null&&q.x?`<div class="card small" style="margin-top:6px">ℹ️ ${q.x}</div>`:""}`}
+  ${Q.ans!=null?`<button class="btn" id="lqnext" style="margin-top:8px">${Q.i+1<Q.qs.length?"Següent ▶":"Vore la nota"}</button>`:""}`;}
+function lqAnswer(Q,v){const q=Q.qs[Q.i];if(Q.ans!=null)return false;Q.ans=v;if(v===q.a){Q.ok++;errOk(q);if(q.term&&Q.th)knownAdd(Q.th,q.term);}else errAdd(q,Q.title);return true;}
+function lqNext(Q){Q.i++;Q.ans=null;if(Q.i>=Q.qs.length){const pct=Math.round(Q.ok/Q.qs.length*100);if(Q.th)progSet(Q.th,pct);plLog(Q.title,Q.ok,Q.qs.length);}}
+function lqBind(root,Q,rerender,again){root.querySelectorAll(".lqopt").forEach(b=>b.onclick=()=>{if(lqAnswer(Q,b.dataset.v))rerender();});
+  const n=root.querySelector("#lqnext");if(n)n.onclick=()=>{lqNext(Q);rerender();};
+  const a=root.querySelector("#lqagain");if(a)a.onclick=again;const bk=root.querySelector("#lqback");if(bk)bk.onclick=Q.back;}
+// --- Generadors a partir d'un tema de vocabulari
+const shuf=a=>d3.shuffle(a.slice());
+function vqDef(th,n){const T=VOC[th];return shuf(T.it).slice(0,n||10).map(a=>{const o=shuf([a[0],...shuf(T.it.filter(x=>x[0]!==a[0])).slice(0,3).map(x=>x[0])]);return {t:esc(a[1]),o,a:a[0],term:a[0]};});}
+function vqTerm(th,n){const T=VOC[th];return shuf(T.it).slice(0,n||10).map(a=>{const o=shuf([a[1],...shuf(T.it.filter(x=>x[0]!==a[0])).slice(0,3).map(x=>x[1])]);return {t:`Què vol dir <b>${esc(a[0])}</b>?`,o,a:a[1],term:a[0]};});}
+// --- Targetes (flashcards)
+function fcNew(th){return {th,deck:shuf(VOC[th].it.map(x=>x[0])),i:0,flip:false,ok:0,no:[]};}
+function fcHtml(F){const T=VOC[F.th];if(F.i>=F.deck.length)return `<div class="card" style="text-align:center;margin-top:8px"><h3 style="margin:0">Has repassat ${F.deck.length} targetes</h3><p>Les sabies: <b>${F.ok}</b> · No les sabies: <b>${F.no.length}</b></p>${F.no.length?`<p class="small">Les que no sabies s'han afegit a «🧠 Repassa els errors».</p>`:""}<button class="btn" id="fcagain">🔄 Començar de nou</button>${F.no.length?` <button class="btn sec" id="fcno">🔁 Només les que no sabia</button>`:""}</div>`;
+  const it=T.it.find(x=>x[0]===F.deck[F.i]);
+  return `<p class="small" style="margin:8px 0 4px">Targeta ${F.i+1} de ${F.deck.length} · Toca la targeta per girar-la</p><div class="fccard ${F.flip?"flip":""}" id="fccard"><div class="fcin"><div class="fcf"><b>${esc(it[0])}</b><span class="small">Què vol dir?</span></div><div class="fcb">${esc(it[1])}</div></div></div>
+  <div class="row" style="justify-content:center;gap:8px;margin-top:8px">${sayBtn(F.flip?it[1]:it[0])}${F.flip?`<button class="btn sec" id="fcn">😕 No la sabia</button><button class="btn" id="fcy">😊 La sabia</button>`:`<button class="btn" id="fcf">↻ Gira</button>`}</div>`;}
+function fcBind(root,F,rerender){const c=root.querySelector("#fccard");if(c)c.onclick=()=>{F.flip=!F.flip;rerender();};const f=root.querySelector("#fcf");if(f)f.onclick=()=>{F.flip=true;rerender();};
+  const y=root.querySelector("#fcy");if(y)y.onclick=()=>{F.ok++;knownAdd(F.th,F.deck[F.i]);F.i++;F.flip=false;if(F.i>=F.deck.length)progSet(F.th,Math.round(F.ok/F.deck.length*100));rerender();};
+  const n=root.querySelector("#fcn");if(n)n.onclick=()=>{const T=VOC[F.th],it=T.it.find(x=>x[0]===F.deck[F.i]);F.no.push(it[0]);errAdd({t:`Què vol dir <b>${esc(it[0])}</b>?`,o:shuf([it[1],...shuf(T.it.filter(x=>x[0]!==it[0])).slice(0,3).map(x=>x[1])]),a:it[1]},T.t);F.i++;F.flip=false;rerender();};
+  const a=root.querySelector("#fcagain");if(a)a.onclick=()=>{Object.assign(F,fcNew(F.th));rerender();};const o=root.querySelector("#fcno");if(o)o.onclick=()=>{const no=F.no;Object.assign(F,fcNew(F.th));F.deck=shuf(no);rerender();};}
+// --- Fitxa de repàs imprimible
+function printSheet(th,extraSvg){const T=VOC[th];const pa=$("#printarea");if(!pa)return;
+  pa.innerHTML=`<div class="prpage sheet"><div class="prhead"><h1>${T.ic} ${esc(T.t)} · Fitxa de repàs</h1><span>Nom: ______________________________ &nbsp; Data: ____________</span></div>${extraSvg?`<div class="sheetfig">${extraSvg}</div>`:""}<div class="sheetcols">${T.it.map(([w,d])=>`<div class="sheetit"><b>${esc(w)}</b>: ${esc(d)}</div>`).join("")}</div><div class="sheetq"><h2>Comprova què saps</h2><ol>${shuf(T.it).slice(0,6).map(x=>`<li>Explica què és: <b>${esc(x[0])}</b><div class="lines"></div></li>`).join("")}</ol></div></div>`;
+  document.body.classList.add("printing");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("printing"),500);},150);}
+
+// ===================== Temes (lliçons) de 1r i 2n d'ESO =====================
+const LS={},LSV={sub:"learn",Q:null,F:null,hl:null,drawn:null};
+const LS_HS_BASE=[["decol","🌍 Descolonització"],["blocs","🤝 Blocs i aliances"],["rutes","🧭 Rutes"],["tl","🇪🇸 Línies del temps"]];const LS_HS=[];
+function lsReg(L){LS[L.id]=L;VOC[L.id]={ic:L.ic,t:L.t,cur:L.cur,it:L.cards.map(c=>[c[0],c[1]])};
+  if(L.tab==="geo")GG_MODES.push([L.id,L.ic+" "+L.short]);else LS_HS.push([L.id,L.ic+" "+L.short]);
+  ACTS.push([L.ic,L.t,L.cur,()=>lsGo(L.id),L.id]);}
+const lsCur=()=>tab==="geo"&&LS[GGV.mode]?LS[GGV.mode]:tab==="history"&&LS[HSV.mode]?LS[HSV.mode]:null;
+function lsGo(id,sub){const L=LS[id];LSV.sub=sub||"learn";LSV.Q=null;LSV.F=null;setTab(L.tab);setTimeout(()=>{if(L.tab==="geo"){GGV.mode=id;ggPaint();ggSide();}else{HSV.mode=id;hsSide();}lsSync();},80);}
+function lsSync(force){const L=lsCur();let w=$("#lsview");
+  if(!L){if(w)w.style.display="none";LSV.drawn=null;return;}
+  if(!w){w=document.createElement("div");w.id="lsview";$("#mapwrap").appendChild(w);}
+  w.style.display="block";if(force||LSV.drawn!==L.id){LSV.drawn=L.id;LSV.hl=null;w.innerHTML="";L.view(w);lsMark();}}
+function lsMark(){const w=$("#lsview");if(!w)return;w.querySelectorAll("[data-k]").forEach(e=>e.classList.toggle("on",e.dataset.k===LSV.hl));}
+function lsHot(k,val){const L=lsCur();if(!L)return;const Q=LSV.Q;
+  if(LSV.sub==="play"&&Q&&Q.i<Q.qs.length&&Q.qs[Q.i].hot){if(lqAnswer(Q,val!=null?val:k)){LSV.hl=Q.qs[Q.i].a;lsMark();lsMsg(Q.ans===Q.qs[Q.i].a?"✅ Molt bé!":"❌ Era: "+Q.qs[Q.i].a,Q.ans===Q.qs[Q.i].a?"ok":"bad");lsSide(true);}return;}
+  if(L.cards.some(c=>c[0]===k)){LSV.hl=k;LSV.sub="learn";lsMark();lsSide(true);setTimeout(()=>{const c=side.querySelector(`.lscard[data-k="${CSS.escape(k)}"]`);if(c){c.scrollIntoView({block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),900);}},30);}}
+function lsMsg(t,c){const w=$("#lsview");if(!w)return;let m=w.querySelector(".agmsgx");if(!m){m=document.createElement("div");w.appendChild(m);}m.className="agmsgx "+(c||"");m.textContent=t;m.style.display="block";clearTimeout(LSV.mt);LSV.mt=setTimeout(()=>m.style.display="none",1500);}
+function lsGames(L){const g=[["def","🎯 Quin terme és?",()=>vqDef(L.id)],["term","🔎 Què vol dir?",()=>vqTerm(L.id)]];
+  if(L.hots)g.push(["hot",`👆 Troba-ho al ${L.map?"mapa":"dibuix"}`,()=>shuf(L.hots).slice(0,8).map(k=>({t:`Toca: <b>${esc(k)}</b>`,a:k,hot:true,term:k,mapa:L.map})) ]);
+  return g.concat(L.games||[]);}
+function lsSide(keep){const L=lsCur();if(!L)return;const st=keep?side.scrollTop:0;
+  const modes=L.tab==="geo"?GG_MODES:LS_HS_BASE.concat(LS_HS);const mid=L.tab==="geo"?"ggmode":"hsmode";
+  let h=`<h2>${L.tab==="geo"?"🌍 Geografia":"🏛️ Història"}</h2><div class="seg" id="${mid}">${modes.map(([v,t])=>`<button data-v="${v}" class="${v===L.id?"on":""}">${t}</button>`).join("")}</div>
+  <div class="card" style="margin-top:8px;border-left:6px solid ${L.col||"#2e86c1"}"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:6px"><h3 style="margin:0">${L.ic} ${esc(L.t)}</h3><span class="small">${L.cur.map(curNm).join(" · ")}</span></div><p class="small" style="margin:4px 0 0">${L.intro}</p>${progBar(L.id)}</div>
+  <div class="seg" id="lssub" style="margin-top:8px">${[["learn","📚 Aprén"],["play","🎮 Practica"],["cards","🃏 Targetes"],["print","🖨️ Fitxa"]].map(([v,t])=>`<button data-v="${v}" class="${LSV.sub===v?"on":""}">${t}</button>`).join("")}</div>`;
+  if(LSV.sub==="learn"){h+=(L.learnTop||"")+L.cards.map(([w,d,ex])=>`<div class="card lscard ${LSV.hl===w?"on":""}" data-k="${esc(w)}" style="margin:6px 0;padding:8px 10px"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(w)}</b>${sayBtn(w+". "+d)}</div><div class="small" style="margin-top:2px">${esc(d)}</div>${ex?`<div class="small" style="margin-top:3px">📍 ${esc(ex)}</div>`:""}</div>`).join("")+(L.learnBottom||"");}
+  else if(LSV.sub==="play"){if(LSV.Q)h+=lqHtml(LSV.Q);else h+=`<p class="small" style="margin:8px 0 4px">Tria un joc:</p>`+lsGames(L).map(([k,t])=>`<button class="btn sec lsgame" data-g="${k}" style="display:block;width:100%;text-align:left;margin:6px 0">${t}</button>`).join("")+`<p class="small">Les preguntes que falles es guarden a «🧠 Repassa els errors» (pestanya Jocs i test).</p>`;}
+  else if(LSV.sub==="cards"){if(!LSV.F||LSV.F.th!==L.id)LSV.F=fcNew(L.id);h+=fcHtml(LSV.F);}
+  side.innerHTML=h;side.scrollTop=st;
+  side.querySelectorAll(`#${mid} button`).forEach(b=>b.onclick=()=>{const v=b.dataset.v;LSV.Q=null;LSV.F=null;LSV.sub="learn";if(L.tab==="geo"){ggPause();GGV.mode=v;GGV.sel=null;GGV.cq=null;GGV.tzq=null;if(!GGV.cit)GGV.cit="vlc";if(v==="dades"||(v==="mig"&&GGV.msub==="dades"))GGV.yi=ggYears(ggCur()).length-1;ggPaint();ggSide();}else{hsPause();HSV.mode=v;HSV.sel=null;HSV.q=null;HSV.o=null;const r=LS[v]?null:hsYR();if(r&&(HSV.year<r[0]||HSV.year>r[1]))HSV.year=r[0];if(v==="decol"&&HSV.year<1770)HSV.year=1770;lsSync();if(!LS[v]){hsDraw();}hsSide();}});
+  side.querySelectorAll("#lssub button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==="print"){printSheet(L.id,L.sheetSvg?L.sheetSvg():"");return;}LSV.sub=v;LSV.Q=null;if(v!=="play")LSV.hl=null;lsMark();lsSide();});
+  side.querySelectorAll(".lscard").forEach(c=>c.onclick=()=>{LSV.hl=LSV.hl===c.dataset.k?null:c.dataset.k;lsMark();side.querySelectorAll(".lscard").forEach(x=>x.classList.toggle("on",x.dataset.k===LSV.hl));if(L.onCard)L.onCard(LSV.hl);});
+  side.querySelectorAll(".lsgame").forEach(b=>b.onclick=()=>{const g=lsGames(L).find(x=>x[0]===b.dataset.g);const qs=g[2]();LSV.gid=g[0];LSV.Q=lqNew(`${L.t} · ${g[1].replace(/^\S+\s/,"")}`,L.id,qs,()=>{LSV.Q=null;LSV.hl=null;lsMark();if(L.onQ)L.onQ(null);lsSide();});LSV.hl=null;lsMark();if(L.onQ)L.onQ(LSV.Q.qs[0]);lsSide();});
+  if(LSV.Q)lqBind(side,LSV.Q,()=>{LSV.hl=null;lsMark();const Q=LSV.Q;if(L.onQ)L.onQ(Q.i<Q.qs.length?Q.qs[Q.i]:null,Q.ans);lsSide(true);},()=>{const g=lsGames(L).find(x=>x[0]===LSV.gid);LSV.Q=lqNew(LSV.Q.title,L.id,g[2](),LSV.Q.back);LSV.hl=null;lsMark();if(L.onQ)L.onQ(LSV.Q.qs[0]);lsSide();});
+  if(LSV.sub==="cards")fcBind(side,LSV.F,()=>lsSide(true));}
+// Integració amb Geografia i Història
+{const _gp=ggPaint;ggPaint=function(){if(tab==="geo"&&LS[GGV.mode]){acShow(false);["#gglegend","#ggyear"].forEach(s=>{const e=$(s);if(e)e.style.display="none";});lsSync();return;}_gp.apply(this,arguments);lsSync();};}
+{const _gs=ggSide;ggSide=function(){if(tab==="geo"&&LS[GGV.mode])return lsSide(...arguments);return _gs.apply(this,arguments);};}
+{const _gc=ggClose;ggClose=function(){const w=$("#lsview");if(w)w.style.display="none";LSV.drawn=null;return _gc.apply(this,arguments);};}
+{const _hp=hsPaint;hsPaint=function(){if(LS[HSV.mode])return;return _hp.apply(this,arguments);};}
+{const _hd=hsDraw;hsDraw=function(){if(LS[HSV.mode]){lsSync();return;}return _hd.apply(this,arguments);};}
+{const _hs2=hsSide;hsSide=function(keep){if(tab==="history"&&LS[HSV.mode]){lsSync();return lsSide(keep);}const r=_hs2.apply(this,arguments);const m=side.querySelector("#hsmode");
+  if(m&&LS_HS.length&&!m.querySelector("[data-ls]")){m.insertAdjacentHTML("beforeend",LS_HS.map(([v,t])=>`<button data-v="${v}" data-ls="1">${t}</button>`).join(""));m.querySelectorAll("[data-ls]").forEach(b=>b.onclick=()=>{hsPause();HSV.mode=b.dataset.v;LSV.sub="learn";LSV.Q=null;LSV.F=null;hsSide();});}
+  lsSync();return r;};}
+{const _hc=hsClose;hsClose=function(){const w=$("#lsview");if(w)w.style.display="none";LSV.drawn=null;return _hc.apply(this,arguments);};}
+{const _st7=setTab;setTab=function(t){const r=_st7.apply(this,arguments);lsSync();return r;};}
+new MutationObserver(()=>{document.querySelectorAll("#lsview .acsvg").forEach(s=>{if(s._zm)return;let b=s.parentElement;if(!b.classList.contains("zmbox")){b=document.createElement("div");b.className="zmbox";s.parentNode.insertBefore(b,s);b.appendChild(s);}zoomable(b,s);});}).observe(document.body,{childList:true,subtree:true});
+// Dibuix: contenidor amb SVG i punts clicables
+function lsDrawView(w,svg,note){w.innerHTML=`<div class="acwrap">${svg}${note?`<div class="acnote">${note}</div>`:""}</div>`;w.querySelectorAll("[data-k]").forEach(e=>{e.style.cursor="pointer";e.addEventListener("click",ev=>{ev.stopPropagation();lsHot(e.dataset.k);});});}
+const lsPill=(k,x,y,dx,dy,lab)=>{const t=lab||k,wd=Math.max(30,t.length*7.6+18);dx=dx==null?12:dx;dy=dy==null?-12:dy;return `<g class="achs lshs" data-k="${esc(k)}" transform="translate(${x},${y})"><circle r="7" class="acdot"/><g transform="translate(${dx<0?dx-wd:dx},${dy})"><rect x="0" y="-11" width="${wd}" height="22" rx="11" class="acpill"/><text x="${wd/2}" y="5" text-anchor="middle" class="actx">${esc(t)}</text></g></g>`;};
+// Mapa del món per a les lliçons
+function lsMap(w,o){w.innerHTML=`<svg class="lsmap"></svg><div class="citybtns"><button class="lsin">+</button><button class="lsout">−</button><button class="lsfit" title="Vista inicial">⟲</button></div>${o.legend?`<div class="hxlegend lslg">${o.legend}</div>`:""}${o.readout?`<div class="lsread" id="lsread">Mou el ratolí o toca el mapa</div>`:""}`;
+  const W=w.clientWidth||800,H=w.clientHeight||500;const svg=d3.select(w.querySelector("svg"));
+  const pr=(o.proj||d3.geoNaturalEarth1()).fitExtent([[10,10],[W-(o.padR||50),H-10]],o.fit||{type:"Sphere"});
+  if(W<700){pr.fitHeight(H-50,o.fit||{type:"Sphere"});const b=d3.geoPath(pr).bounds(o.fit||{type:"Sphere"});const t=pr.translate();pr.translate([t[0]+W/2-(b[0][0]+b[1][0])/2,t[1]+H/2-(b[0][1]+b[1][1])/2]);}const path=d3.geoPath(pr);const g=svg.append("g");
+  g.append("path").attr("d",path({type:"Sphere"})).attr("fill",o.sea||"#d7e9f5");
+  const land=g.append("g");COUNTRIES.forEach(c=>{const f=featBy[c.id];if(!f||c.id==="ATA"&&!o.ata)return;land.append("path").attr("d",path(f)).attr("fill",o.land||"#ece6d6").attr("stroke","#b9b2a0").attr("stroke-width",.4).attr("vector-effect","non-scaling-stroke");});
+  const top=g.append("g");const M={svg,g,top,pr,path,W,H,k:1};
+  const zoom=d3.zoom().scaleExtent([1,12]).on("zoom",e=>{g.attr("transform",e.transform);M.k=e.transform.k;if(o.onZoom)o.onZoom(M);});svg.call(zoom).on("dblclick.zoom",null);M.zoom=zoom;
+  w.querySelector(".lsin").onclick=()=>svg.transition().call(zoom.scaleBy,1.7);w.querySelector(".lsout").onclick=()=>svg.transition().call(zoom.scaleBy,1/1.7);w.querySelector(".lsfit").onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+  return M;}
+const fixRing=f=>{if(d3.geoArea(f)>2*Math.PI){f.geometry.coordinates=f.geometry.coordinates.map(r=>r.slice().reverse());}return f;};
+const ll2s=(lon,lat)=>`${Math.round(Math.abs(lat))}° ${lat>=0?"N":"S"}, ${Math.round(Math.abs(lon))}° ${lon>=0?"E":"O"}`;
+
+// ---------- Tema: Coordenades geogràfiques ----------
+{const LINES=[["Equador",0,"#c0392b",""],["Tròpic de Càncer",23.44,"#e67e22","6 4"],["Tròpic de Capricorn",-23.44,"#e67e22","6 4"],["Cercle polar àrtic",66.56,"#2e86c1","6 4"],["Cercle polar antàrtic",-66.56,"#2e86c1","6 4"]];
+ let CM=null,CPT=null;
+ const cities=()=>Object.values(GG_C).map(c=>({nm:c[0],lon:c[1],lat:c[2]}));
+ function drawPt(lonlat,cls,lab){if(!CM)return;const p=CM.pr(lonlat);CM.top.append("circle").attr("class",cls).attr("cx",p[0]).attr("cy",p[1]).attr("r",6/CM.k).attr("vector-effect","non-scaling-stroke");if(lab)CM.top.append("text").attr("class","lsptl "+cls).attr("x",p[0]+8/CM.k).attr("y",p[1]-6/CM.k).style("font-size",13/CM.k+"px").text(lab);}
+ lsReg({id:"coo",tab:"geo",ic:"📍",short:"Coordenades",t:"Coordenades geogràfiques",cur:["1e"],col:"#c0392b",map:true,
+  intro:"Els paral·lels i els meridians són línies imaginàries que ens permeten dir exactament on és qualsevol lloc de la Terra. Mou el ratolí (o toca) el mapa per a vore les coordenades.",
+  cards:[["Paral·lel","Cercle imaginari paral·lel a l'Equador. Servix per a mesurar la latitud."],
+   ["Meridià","Semicercle imaginari que va d'un pol a l'altre. Servix per a mesurar la longitud."],
+   ["Equador","Paral·lel 0°, el més gran. Dividix la Terra en hemisferi nord i hemisferi sud."],
+   ["Meridià de Greenwich","Meridià 0°. Passa per Greenwich (Londres) i per Castelló. Dividix la Terra en hemisferi est i hemisferi oest."],
+   ["Latitud","Distància en graus des d'un lloc fins a l'Equador. Va de 0° a 90°, nord (N) o sud (S)."],
+   ["Longitud","Distància en graus des d'un lloc fins al meridià de Greenwich. Va de 0° a 180°, est (E) o oest (O)."],
+   ["Coordenades geogràfiques","La latitud i la longitud d'un lloc. Diuen exactament on és a la Terra.","València: 39° N, 0° O"],
+   ["Hemisferi","Cadascuna de les dues meitats de la Terra: nord i sud (per l'Equador) o est i oest (pel meridià de Greenwich)."],
+   ["Tròpic de Càncer","Paral·lel 23° 27′ N. Al nord d'ell el Sol mai està just damunt del cap."],
+   ["Tròpic de Capricorn","Paral·lel 23° 27′ S, a la mateixa distància de l'Equador que el de Càncer però al sud."],
+   ["Cercle polar àrtic","Paral·lel 66° 33′ N. Al nord d'ell hi ha almenys un dia a l'any sense sol i un sense nit."],
+   ["Cercle polar antàrtic","Paral·lel 66° 33′ S. Envolta l'Antàrtida."],
+   ["Pol Nord","Punt més al nord de la Terra (latitud 90° N). Allí s'ajunten tots els meridians."],
+   ["Pol Sud","Punt més al sud de la Terra (latitud 90° S), a l'Antàrtida."],
+   ["Zones de la Terra","Els tròpics i els cercles polars dividixen la Terra en una zona càlida (entre els tròpics), dues temperades i dues fredes (dins dels cercles polars)."]],
+  hots:["Equador","Meridià de Greenwich","Tròpic de Càncer","Tròpic de Capricorn","Cercle polar àrtic","Cercle polar antàrtic","Pol Nord","Pol Sud"],
+  view(w){const M=lsMap(w,{proj:d3.geoEquirectangular(),padR:56,readout:true,ata:true,onZoom:M=>{M.svg.selectAll(".lsgl text").style("font-size",12/M.k+"px");M.top.selectAll("circle").attr("r",6/M.k);M.top.selectAll("text").style("font-size",13/M.k+"px");}});CM=M;const {g,pr,path}=M;
+    const gl=g.append("g").attr("class","lsgl");gl.append("path").attr("d",path(d3.geoGraticule().step([15,15])())).attr("fill","none").attr("stroke","#7f8c8d").attr("stroke-opacity",.35).attr("stroke-width",.6).attr("vector-effect","non-scaling-stroke");
+    for(let la=-75;la<=75;la+=15){const p=pr([-180,la]);gl.append("text").attr("x",p[0]+3).attr("y",p[1]-2).attr("class","lsax").text(la===0?"0°":Math.abs(la)+"°"+(la>0?"N":"S"));}
+    for(let lo=-150;lo<=180;lo+=30){const p=pr([lo,-90]);gl.append("text").attr("x",p[0]+2).attr("y",p[1]-3).attr("class","lsax").text(lo===0?"0°":Math.abs(lo)+"°"+(lo>0?"E":"O"));}
+    LINES.forEach(([k,la,c,da])=>{const ln={type:"LineString",coordinates:d3.range(-180,181,5).map(x=>[x,la])};const gg=gl.append("g").attr("data-k",k).attr("class","lsline");gg.append("path").attr("d",path(ln)).attr("stroke","transparent").attr("stroke-width",16).attr("fill","none");gg.append("path").attr("d",path(ln)).attr("stroke",c).attr("stroke-width",2.4).attr("stroke-dasharray",da).attr("fill","none").attr("vector-effect","non-scaling-stroke");const p=pr([-178,la]);gg.append("text").attr("x",pr([-60,la])[0]).attr("y",p[1]-4).attr("fill",c).attr("class","lslinelbl").text(k);});
+    {const ln={type:"LineString",coordinates:d3.range(-90,91,5).map(y=>[0,y])};const gg=gl.append("g").attr("data-k","Meridià de Greenwich").attr("class","lsline");gg.append("path").attr("d",path(ln)).attr("stroke","transparent").attr("stroke-width",16).attr("fill","none");gg.append("path").attr("d",path(ln)).attr("stroke","#1e8449").attr("stroke-width",2.4).attr("fill","none").attr("vector-effect","non-scaling-stroke");const p=pr([0,-40]);gg.append("text").attr("x",p[0]+5).attr("y",p[1]).attr("fill","#1e8449").attr("class","lslinelbl").text("Meridià de Greenwich");}
+    [["Pol Nord",[0,89.5],10],["Pol Sud",[0,-89.5],-4]].forEach(([k,ll,dy])=>{const p=pr(ll);const gg=gl.append("g").attr("data-k",k).attr("class","lsline");gg.append("rect").attr("x",p[0]-60).attr("y",p[1]-(dy>0?0:16)).attr("width",120).attr("height",16).attr("fill","transparent");gg.append("text").attr("x",p[0]+6).attr("y",p[1]+dy).attr("class","lslinelbl").attr("fill","#17202a").text("● "+k);});
+    w.querySelectorAll("[data-k]").forEach(e=>e.addEventListener("click",ev=>{ev.stopPropagation();lsHot(e.dataset.k);}));
+    const rd=w.querySelector("#lsread");const ll=ev=>{const [x,y]=d3.pointer(ev,g.node());const v=pr.invert([x,y]);return v&&Math.abs(v[1])<=90&&Math.abs(v[0])<=180?v:null;};
+    M.svg.on("mousemove",ev=>{const v=ll(ev);rd.textContent=v?"📍 "+ll2s(v[0],v[1]):"";});
+    M.svg.on("click",ev=>{const v=ll(ev);if(!v)return;const Q=LSV.Q;
+      if(LSV.sub==="play"&&Q&&Q.i<Q.qs.length&&Q.qs[Q.i].pt&&Q.ans==null){const t=Q.qs[Q.i].pt;const d=Math.hypot(v[0]-t[0],v[1]-t[1]);M.top.selectAll("*").remove();drawPt(v,"lsptu","Tu");drawPt(t,"lspta",ll2s(t[0],t[1]));lqAnswer(Q,d<=12?Q.qs[Q.i].a:"—");lsMsg(d<=12?"✅ Molt bé! T'has quedat a "+Math.round(d)+"°":"❌ Massa lluny ("+Math.round(d)+"°)",d<=12?"ok":"bad");lsSide(true);return;}
+      M.top.selectAll("*").remove();drawPt(v,"lsptu",ll2s(v[0],v[1]));rd.textContent="📍 "+ll2s(v[0],v[1]);});
+    if(CPT)drawPt(CPT[0],"lspta",CPT[1]);},
+  onQ(q,ans){if(!CM)return;CM.top.selectAll("*").remove();CPT=null;if(q&&q.city&&ans!=null){CPT=[[q.city.lon,q.city.lat],q.city.nm];drawPt(CPT[0],"lspta",q.city.nm);}},
+  games:[["pt","📍 Troba el punt al mapa",()=>{const T=[];while(T.length<8){const lat=d3.shuffle([-60,-45,-30,-15,0,15,30,45,60])[0],lon=d3.shuffle([-150,-120,-90,-60,-30,0,30,60,90,120,150])[0];if(!T.some(t=>t[0]===lon&&t[1]===lat))T.push([lon,lat]);}return T.map(t=>({t:`Toca el punt <b>${ll2s(t[0],t[1])}</b>`,pt:t,a:ll2s(t[0],t[1]),hot:true,mapa:true,x:"Recorda: la latitud es compta des de l'Equador (cap amunt N, cap avall S) i la longitud des de Greenwich (dreta E, esquerra O)."}));}],
+   ["city","🏙️ Coordenades de ciutats",()=>shuf(cities()).slice(0,8).map(c=>{const ok=ll2s(c.lon,c.lat);const alt=new Set([ok]);const cands=[ll2s(-c.lon||10,c.lat),ll2s(c.lon,-c.lat||10),ll2s(-c.lon||10,-c.lat||10),...shuf(cities()).slice(0,4).map(x=>ll2s(x.lon,x.lat))];const o=[ok];cands.forEach(x=>{if(!alt.has(x)&&o.length<4){alt.add(x);o.push(x);}});return {t:`Quines coordenades té <b>${esc(c.nm)}</b>?`,o:shuf(o),a:ok,city:c,x:`${esc(c.nm)} està a ${ok}. Mira el punt al mapa.`};})],
+   ["hem","🧭 En quin hemisferi està?",()=>shuf(cities().filter(c=>Math.abs(c.lat)>3&&Math.abs(c.lon)>3)).slice(0,8).map(c=>{const ok=`${c.lat>=0?"Nord":"Sud"} i ${c.lon>=0?"est":"oest"}`;return {t:`En quins hemisferis està <b>${esc(c.nm)}</b>?`,o:["Nord i est","Nord i oest","Sud i est","Sud i oest"],a:ok,city:c,x:`${esc(c.nm)}: ${ll2s(c.lon,c.lat)}.`};})]]});
+}
+
+// ---------- Tema: La Terra i els seus moviments ----------
+{const VF=(t,a,x)=>({t,o:["Veritat","Mentida"],a,x});
+ const earth=(x,y,r,sx,sy,id)=>{const ang=Math.atan2(sy-y,sx-x);const nx=Math.cos(ang+Math.PI),ny=Math.sin(ang+Math.PI);const p1=[x-ny*r,y+nx*r],p2=[x+ny*r,y-nx*r];const sweep=0;
+   const tilt=23.5*Math.PI/180,ax=Math.sin(tilt)*r*1.55,ay=Math.cos(tilt)*r*1.55;
+   return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="url(#tgE${id})"/><path d="M${p1[0]},${p1[1]} A${r},${r} 0 0 ${sweep} ${p2[0]},${p2[1]} Z" fill="#07122b" opacity=".62"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#9cc3e6" stroke-width="1.2"/><line x1="${x-ax}" y1="${y+ay}" x2="${x+ax}" y2="${y-ay}" stroke="#f4d03f" stroke-width="2.4"/><text x="${x+ax+3}" y="${y-ay-3}" class="tgn">N</text><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.18}" transform="rotate(${23.5} ${x} ${y})" fill="none" stroke="#e74c3c" stroke-width="1.2" opacity=".85"/></g>`;};
+ const grad=id=>`<radialGradient id="tgE${id}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7fc8ff"/><stop offset=".6" stop-color="#2e86c1"/><stop offset="1" stop-color="#1b4f72"/></radialGradient>`;
+ const CX=500,CY=300,RX=370,RY=165;let TA=null,TD=172;
+ function tpos(d){const th=Math.PI-2*Math.PI*(d-172)/365.25;return [CX+RX*Math.cos(th),CY+RY*Math.sin(th)];}
+ const MES=["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"];
+ function dayLbl(d){const dt=new Date(2026,0,1);dt.setDate(d);return dt.getDate()+" de "+MES[dt.getMonth()];}
+ function seasonN(d){return d>=79&&d<172?"primavera":d>=172&&d<265?"estiu":d>=265&&d<355?"tardor":"hivern";}
+ const opp={primavera:"tardor",estiu:"hivern",tardor:"primavera",hivern:"estiu"};
+ function tSvg(){const P=[[172,"Solstici d'estiu","21 de juny",-20,-58],[265,"Equinocci de tardor","22 de setembre",-80,58],[355,"Solstici d'hivern","21 de desembre",-150,-58],[79,"Equinocci de primavera","20 de març",-90,-56]];
+   let s=`<svg viewBox="0 0 1000 600" class="acsvg tgsvg"><defs>${[0,1,2,3,4,5].map(grad).join("")}<radialGradient id="tgSun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#f9d71c"/><stop offset="1" stop-color="#f39c12" stop-opacity="0"/></radialGradient><marker id="tgAr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#f8f9f9"/></marker></defs>
+   <rect width="1000" height="600" fill="#0b1d3a"/>${d3.range(70).map(i=>`<circle cx="${(i*137)%1000}" cy="${(i*263)%600}" r="${i%5?0.8:1.4}" fill="#fff" opacity=".6"/>`).join("")}
+   <g data-k="Òrbita"><ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="transparent" stroke-width="18"/><ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#aab7c4" stroke-width="2" stroke-dasharray="7 6"/></g>
+   <g data-k="Translació"><path d="M${CX-RX*Math.cos(.55)},${CY+RY*Math.sin(.55)+2} A${RX},${RY} 0 0 0 ${CX-RX*Math.cos(.95)},${CY+RY*Math.sin(.95)+2}" fill="none" stroke="#f8f9f9" stroke-width="3" marker-end="url(#tgAr)" transform="translate(0,0)"/></g>
+   <g data-k="Sol"><circle cx="${CX}" cy="${CY}" r="95" fill="url(#tgSun)"/><circle cx="${CX}" cy="${CY}" r="46" fill="#f9d71c"/><text x="${CX}" y="${CY+6}" text-anchor="middle" class="tgt" fill="#7e5109">Sol</text></g>`;
+   P.forEach(([d,k,dt,dx,dy],i)=>{const [x,y]=tpos(d);s+=`<g data-k="${k}">${earth(x,y,30,CX,CY,i)}<g transform="translate(${x+dx},${y+dy})"><rect x="-6" y="-17" width="${Math.max(k.length,dt.length)*8.2+12}" height="40" rx="8" fill="rgba(11,29,58,.82)" stroke="#5d6d7e"/><text class="tgt" x="0" y="0">${k}</text><text class="tgs" x="0" y="16">${dt}</text></g></g>`;});
+   const [ex,ey]=tpos(172);s+=`<g data-k="Eix terrestre"><line x1="${ex-Math.sin(.41)*60}" y1="${ey+Math.cos(.41)*60}" x2="${ex+Math.sin(.41)*60}" y2="${ey-Math.cos(.41)*60}" stroke="transparent" stroke-width="14"/><text x="${ex-40}" y="${ey+78}" class="tgs" fill="#f4d03f">Eix inclinat 23,5°</text></g>`;
+   s+=`<g data-k="Rotació" transform="translate(95,95)"><rect x="-80" y="-80" width="190" height="170" rx="12" fill="rgba(255,255,255,.08)" stroke="#5d6d7e"/>${earth(0,0,40,-200,0,5)}<path d="M-46,-26 A52,52 0 0 1 46,-26" fill="none" stroke="#f8f9f9" stroke-width="2.5" marker-end="url(#tgAr)"/><text x="-70" y="58" class="tgs">← llum del Sol</text><text x="-36" y="78" class="tgt">Rotació: 24 h</text><text x="-34" y="6" class="tgs" fill="#fff">dia</text><text x="10" y="6" class="tgs" fill="#aab7c4">nit</text></g>`;
+   const [mx,my]=tpos(TD);s+=`<g id="tgmove"><circle cx="${mx}" cy="${my}" r="13" fill="#2ecc71" stroke="#fff" stroke-width="2.5"/><text x="${mx}" y="${my+32}" text-anchor="middle" class="tgt" id="tglbl">${dayLbl(TD)}</text></g></svg>`;return s;}
+ function tInfo(){const sN=seasonN(TD),sS=opp[sN];return `📅 <b>${dayLbl(TD)}</b> · Hemisferi nord: <b>${sN}</b> · Hemisferi sud: <b>${sS}</b>`;}
+ function tUpd(w){const g=w.querySelector("#tgmove");if(!g)return;const [x,y]=tpos(TD);g.querySelector("circle").setAttribute("cx",x);g.querySelector("circle").setAttribute("cy",y);const t=g.querySelector("text");t.setAttribute("x",x);t.setAttribute("y",y+32);t.textContent=dayLbl(TD);const i=w.querySelector("#tginfo");if(i)i.innerHTML=tInfo();const r=w.querySelector("#tgday");if(r)r.value=TD;}
+ lsReg({id:"ter",tab:"geo",ic:"🌍",short:"La Terra",t:"La Terra i els seus moviments",cur:["1e"],col:"#2e86c1",
+  intro:"La Terra gira sobre si mateixa (rotació) i al voltant del Sol (translació). Mou el control de baix o prem ▶ per a vore com canvien les estacions al llarg de l'any.",
+  cards:[["Sistema solar","El Sol i tots els cossos que giren al seu voltant: huit planetes, els seus satèl·lits, asteroides i cometes."],
+   ["Sol","Estrela del centre del sistema solar. Ens dona la llum i la calor."],
+   ["Planeta","Cos gran que gira al voltant d'una estrela. La Terra és el tercer planeta més prop del Sol."],
+   ["Rotació","Moviment de la Terra girant sobre si mateixa, d'oest a est. Dura 24 hores i produïx el dia i la nit."],
+   ["Translació","Moviment de la Terra al voltant del Sol. Dura 365 dies i unes 6 hores (un any)."],
+   ["Òrbita","Camí, en forma d'el·lipse, que fa la Terra al voltant del Sol."],
+   ["Eix terrestre","Línia imaginària que passa pels pols. La Terra gira al seu voltant. Està inclinat uns 23,5°."],
+   ["Estacions de l'any","Primavera, estiu, tardor i hivern. Es produïxen per la inclinació de l'eix mentre la Terra fa la translació, no per la distància al Sol."],
+   ["Solstici d'estiu","Cap al 21 de juny. A l'hemisferi nord és el dia més llarg de l'any i comença l'estiu."],
+   ["Solstici d'hivern","Cap al 21 de desembre. A l'hemisferi nord és el dia més curt de l'any i comença l'hivern."],
+   ["Equinocci de primavera","Cap al 20 de març. El dia i la nit duren el mateix a tota la Terra. A l'hemisferi nord comença la primavera."],
+   ["Equinocci de tardor","Cap al 22 de setembre. El dia i la nit tornen a durar el mateix. A l'hemisferi nord comença la tardor."],
+   ["Estacions als dos hemisferis","Les estacions van al revés: quan a l'hemisferi nord és estiu, a l'hemisferi sud és hivern.","Quan a València és estiu, a l'Argentina és hivern."],
+   ["Any de traspàs","Any de 366 dies (amb el 29 de febrer). N'hi ha un cada quatre anys per a sumar les 6 hores que sobren cada any."],
+   ["Lluna","Satèl·lit de la Terra. Fa una volta a la Terra en uns 27 dies i la veiem amb fases diferents."]],
+  hots:["Sol","Òrbita","Translació","Rotació","Eix terrestre","Solstici d'estiu","Solstici d'hivern","Equinocci de primavera","Equinocci de tardor"],
+  view(w){lsDrawView(w,tSvg(),"");const wr=w.querySelector(".acwrap");wr.insertAdjacentHTML("beforeend",`<div class="tgctl"><button class="btn" id="tgplay">▶ Reproduir l'any</button><input type="range" id="tgday" min="1" max="365" value="${TD}"><div id="tginfo" class="small">${tInfo()}</div></div>`);
+    const r=w.querySelector("#tgday");r.oninput=()=>{TD=+r.value;tUpd(w);};const pb=w.querySelector("#tgplay");pb.onclick=()=>{if(TA){clearInterval(TA);TA=null;pb.textContent="▶ Reproduir l'any";return;}pb.textContent="⏸ Pausa";TA=setInterval(()=>{if(!document.body.contains(pb)||!lsCur()){clearInterval(TA);TA=null;return;}TD=TD%365+2;tUpd(w);},60);};},
+  games:[["sea","🗓️ Quina estació és?",()=>d3.range(8).map(()=>{let d;do{d=1+Math.floor(Math.random()*365);}while([79,172,265,355].some(b=>Math.abs(d-b)<5));const h=Math.random()<.5?"nord":"sud";const sN=seasonN(d),ans=h==="nord"?sN:opp[sN];return {t:`El <b>${dayLbl(d)}</b>, quina estació és a l'<b>hemisferi ${h}</b>?`,o:["Primavera","Estiu","Tardor","Hivern"],a:ans[0].toUpperCase()+ans.slice(1),x:`A l'hemisferi nord és ${sN} i a l'hemisferi sud és ${opp[sN]}.`};})],
+   ["vf","❓ Veritat o mentida?",()=>shuf([VF("Les estacions es produïxen perquè la Terra està més prop o més lluny del Sol.","Mentida","Es produïxen per la inclinació de l'eix terrestre."),VF("La rotació de la Terra dura 24 hores.","Veritat"),VF("Quan a València és estiu, a l'Argentina és hivern.","Veritat","Les estacions van al revés als dos hemisferis."),VF("La translació produïx el dia i la nit.","Mentida","El dia i la nit els produïx la rotació."),VF("Als equinoccis el dia i la nit duren el mateix.","Veritat"),VF("El solstici d'hivern és el dia més curt de l'any a l'hemisferi nord.","Veritat"),VF("La Terra gira al voltant de la Lluna.","Mentida","És la Lluna la que gira al voltant de la Terra."),VF("Cada quatre anys hi ha un any de 366 dies.","Veritat","És l'any de traspàs."),VF("El Sol gira al voltant de la Terra.","Mentida","La Terra gira al voltant del Sol."),VF("L'eix de la Terra està inclinat uns 23,5°.","Veritat")]).slice(0,8)]]});
+}
+
+// ---------- Tema: Mapes i orientació ----------
+{const CIT=[["Madrid",-3.70,40.42],["Barcelona",2.17,41.39],["València",-0.38,39.47],["Sevilla",-5.98,37.39],["Bilbao",-2.93,43.26],["A Coruña",-8.41,43.36],["Saragossa",-0.88,41.65],["Màlaga",-4.42,36.72],["Múrcia",-1.13,37.98],["Palma",2.65,39.57],["Alacant",-0.48,38.35],["Castelló de la Plana",-0.05,39.99],["Badajoz",-6.97,38.88],["Valladolid",-4.72,41.65],["Oviedo",-5.85,43.36],["Granada",-3.60,37.18],["Gandia",-0.18,38.97],["Girona",2.82,41.98],["Lleida",0.62,41.62],["Cadis",-6.29,36.53]];
+ const DIRS=["est","nord-est","nord","nord-oest","oest","sud-oest","sud","sud-est"];
+ const fmtD=km=>km<1?Math.round(km*1000).toLocaleString("ca-ES")+" m":(Math.round(km*100)/100).toLocaleString("ca-ES")+" km";
+ const svg=()=>{const rose=(cx,cy)=>{let s=`<g data-k="Rosa dels vents" transform="translate(${cx},${cy})"><circle r="78" fill="#fffdf5" stroke="#8a7a6a"/>`;
+     [[0,"N",1],[45,"NE",0],[90,"E",1],[135,"SE",0],[180,"S",1],[225,"SO",0],[270,"O",1],[315,"NO",0]].forEach(([a,l,big])=>{const r=big?66:44,w=big?11:7,t=a*Math.PI/180;const x=Math.sin(t),y=-Math.cos(t),px=Math.cos(t),py=Math.sin(t);
+       s+=`<path d="M0,0 L${px*w},${py*w} L${x*r},${y*r} Z" fill="${big?"#1b4f72":"#5d8aa8"}"/><path d="M0,0 L${-px*w},${-py*w} L${x*r},${y*r} Z" fill="${big?"#5dade2":"#aed6f1"}"/><text x="${x*(r+12)}" y="${y*(r+12)+5}" text-anchor="middle" class="mpr${big?" big":""}">${l}</text>`;});return s+`</g>`;};
+   let s=`<svg viewBox="0 0 1000 640" class="acsvg"><rect width="1000" height="640" fill="#efe6cf"/><rect x="14" y="14" width="972" height="612" fill="#d4e9f7" stroke="#4d4d4d" stroke-width="3"/>
+   <g data-k="Títol"><rect x="300" y="24" width="400" height="44" rx="6" fill="#fffdf5" stroke="#4d4d4d"/><text x="500" y="54" text-anchor="middle" class="mpt">Illa de l'Exemple</text></g>
+   <path d="M170,330 C150,230 260,150 380,160 C470,120 600,140 670,190 C760,220 820,300 790,390 C770,470 660,520 540,510 C430,540 300,520 230,470 C180,440 180,380 170,330 Z" fill="#cfe3a8" stroke="#7a8a5a" stroke-width="2.5"/>
+   <g data-k="Corbes de nivell" fill="none" stroke="#a0522d" stroke-width="1.6"><path d="M560,230 C620,215 690,250 690,310 C690,370 620,400 560,385 C500,372 470,330 485,285 C495,255 525,238 560,230 Z" fill="#e9d8a6"/><path d="M570,255 C615,248 660,272 660,312 C660,352 612,370 572,360 C530,350 512,322 522,292 C530,270 548,259 570,255 Z" fill="#dcc18a"/><path d="M580,280 C606,277 630,292 630,315 C630,338 604,347 582,342 C560,337 550,322 556,305 C561,290 569,282 580,280 Z" fill="#c9a66b"/><path d="M590,302 L597,292 L604,302 Z" fill="#6e2c00" stroke="none"/><text x="604" y="296" class="mps" fill="#6e2c00" stroke="none">Cim (620 m)</text><text x="694" y="330" class="mps" fill="#a0522d" stroke="none">200</text><text x="664" y="320" class="mps" fill="#a0522d" stroke="none">400</text></g>
+   <path d="M560,385 C520,420 470,440 430,470 C400,492 380,505 360,528" fill="none" stroke="#2e86c1" stroke-width="4"/><text x="440" y="470" class="mps" fill="#1b4f72">riu</text>
+   <path d="M260,420 L330,360 L420,330 L480,300 L520,250 L620,200" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="10 5"/>
+   ${[[255,425,"Portet"],[420,330,"Vila"],[720,420,"Cala"]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="9" fill="#17202a"/><text x="${x+12}" y="${y+5}" class="mps">${n}</text>`).join("")}
+   <g data-k="Llegenda"><rect x="34" y="460" width="210" height="150" rx="6" fill="#fffdf5" stroke="#4d4d4d"/><text x="48" y="486" class="mpl">LLEGENDA</text><circle cx="58" cy="510" r="7" fill="#17202a"/><text x="76" y="515" class="mps">Poble</text><line x1="48" y1="538" x2="70" y2="538" stroke="#c0392b" stroke-width="3" stroke-dasharray="7 4"/><text x="76" y="543" class="mps">Carretera</text><line x1="48" y1="566" x2="70" y2="566" stroke="#2e86c1" stroke-width="4"/><text x="76" y="571" class="mps">Riu</text><path d="M50,598 L58,584 L66,598 Z" fill="#6e2c00"/><text x="76" y="597" class="mps">Cim</text></g>
+   <g data-k="Escala gràfica"><rect x="390" y="572" width="250" height="44" rx="6" fill="#fffdf5" stroke="#4d4d4d"/>${[0,1,2,3,4].map(i=>`<rect x="${405+i*44}" y="584" width="44" height="9" fill="${i%2?"#fff":"#17202a"}" stroke="#17202a"/><text x="${405+i*44}" y="608" text-anchor="middle" class="mps">${i}</text>`).join("")}<text x="625" y="608" text-anchor="middle" class="mps">5 km</text></g>
+   ${rose(880,520)}</svg>`;return s;};
+ lsReg({id:"map",tab:"geo",ic:"🧭",short:"Mapes",t:"Mapes i orientació",cur:["1e"],col:"#7d6608",
+  intro:"Un mapa és una representació reduïda i plana de la Terra o d'una part. Per a llegir-lo cal mirar el títol, la llegenda, l'escala i l'orientació.",
+  cards:[["Mapa","Representació reduïda i plana de tota la Terra o d'una part."],["Plànol","Mapa d'un espai menut, com una ciutat o un edifici, amb molt de detall."],["Globus terraqüi","Representació de la Terra en forma d'esfera. És la més fidel, però no es pot vore tota alhora."],
+   ["Títol","Diu quin territori i quin tema mostra el mapa."],["Llegenda","Quadre que explica què vol dir cada símbol i cada color del mapa."],
+   ["Escala","Relació entre una distància al mapa i la distància real. Diu quantes vegades s'ha reduït la realitat."],
+   ["Escala numèrica","Escala escrita amb números. 1:50.000 vol dir que 1 cm al mapa són 50.000 cm (500 m) a la realitat."],
+   ["Escala gràfica","Barra dividida en trams que indica a quina distància real equival cada tram."],
+   ["Rosa dels vents","Dibuix que indica els punts cardinals i col·laterals d'un mapa."],["Punts cardinals","Nord (N), Sud (S), Est (E) i Oest (O)."],["Punts col·laterals","Els punts entre els cardinals: nord-est (NE), sud-est (SE), sud-oest (SO) i nord-oest (NO)."],
+   ["Orientar-se","Saber on són els punts cardinals. El Sol ix per l'est i es pon per l'oest."],["Brúixola","Instrument amb una agulla imantada que sempre assenyala el nord."],
+   ["Corbes de nivell","Línies que unixen punts amb la mateixa altitud. Com més juntes, més costa costeruda."],["Mapa topogràfic","Mapa que mostra el relleu (amb corbes de nivell), els rius, els camins i els pobles."],["Mapa temàtic","Mapa que mostra un sol tema: població, clima, vegetació…"]],
+  hots:["Títol","Llegenda","Escala gràfica","Rosa dels vents","Corbes de nivell"],
+  view(w){lsDrawView(w,svg(),"Mapa inventat per a aprendre les parts d'un mapa.");},
+  sheetSvg:()=>svg(),
+  games:[["esc","📏 Calcula amb l'escala",()=>d3.range(8).map(()=>{const E=d3.shuffle([10000,20000,25000,50000,100000,200000,500000,1000000])[0];const cm=1+Math.floor(Math.random()*9);const km=cm*E/100000;const ok=fmtD(km);const o=[ok];[km*10,km/10,km*2,km/2,km*100].forEach(v=>{const f=fmtD(v);if(!o.includes(f)&&o.length<4)o.push(f);});
+      return {t:`Escala <b>1:${E.toLocaleString("ca-ES")}</b>. Al mapa mesures <b>${cm} cm</b>. Quina és la distància real?`,o:shuf(o),a:ok,x:`${cm} cm × ${E.toLocaleString("ca-ES")} = ${(cm*E).toLocaleString("ca-ES")} cm = ${ok}.`};})],
+   ["dir","🧭 Cap a on està?",()=>{const out=[];let t=0;while(out.length<8&&t++<300){const [a,b]=d3.shuffle(CIT.slice()).slice(0,2);const dx=(a[1]-b[1])*Math.cos(b[2]*Math.PI/180),dy=a[2]-b[2];if(Math.hypot(dx,dy)<1.2)continue;let ang=Math.atan2(dy,dx)*180/Math.PI;ang=(ang+360)%360;const sec=Math.round(ang/45)%8;if(Math.abs(ang-sec*45)>14&&Math.abs(ang-sec*45-360)>14)continue;const ans=DIRS[sec];
+      out.push({t:`<b>${a[0]}</b> està al … de <b>${b[0]}</b>`,o:shuf([ans,...shuf(DIRS.filter(d=>d!==ans)).slice(0,3)]),a:ans,x:`${a[0]} està al ${ans} de ${b[0]}. Pots comprovar-ho al mapa d'Espanya.`});}return out;}]]});
+}
+
+// ---------- Tema: Paisatges del món (biomes) ----------
+{const BIO=[["Selva tropical","🌴","#145a32",["equ","trh"],"Clima equatorial: calor i pluja tot l'any. Vegetació molt densa, amb arbres molt alts i moltíssimes espècies d'animals i plantes.","Amazònia, conca del Congo, Indonèsia"],
+  ["Sabana","🦒","#c9a227",["sav","mon"],"Clima tropical amb una estació seca i una de pluges. Herba alta amb arbres separats, com les acàcies i els baobabs.","Kenya, Tanzània, el Brasil central"],
+  ["Desert","🏜️","#e59866",["trs","des"],"Quasi no plou mai. Hi ha poca vegetació (cactus i matolls) i molta diferència de temperatura entre el dia i la nit.","Sàhara, Atacama, Aràbia"],
+  ["Estepa","🌾","#d7bde2",["step","stepf","can"],"Clima sec, amb poques pluges. Prats d'herba baixa i pocs arbres.","Centre d'Àsia, la Patagònia, interior d'Austràlia"],
+  ["Bosc mediterrani","🫒","#c0392b",["med","medc"],"Estius calorosos i secs i hiverns suaus. Arbres de fulla perenne i dura (alzina, pi, garrofer) i matolls com la màquia i la garriga.","Costes de la Mediterrània, Califòrnia, centre de Xile"],
+  ["Bosc caducifoli","🍂","#27ae60",["oce","sub","cont","contm"],"Clima temperat amb pluja repartida durant l'any. Arbres que perden la fulla a la tardor, com el roure, el faig i el castanyer.","Europa occidental i central, est dels EUA"],
+  ["Taiga","🌲","#1a5276",["suba"],"Clima subàrtic, amb hiverns molt llargs i freds. Grans boscos de coníferes (avets i pins).","Sibèria, Canadà, Escandinàvia"],
+  ["Tundra","🧊","#85c1e9",["subp","pol"],"Clima polar. El sòl està gelat quasi tot l'any (permagel) i només creixen molses, líquens i herbes baixes.","Nord del Canadà, Groenlàndia, nord de Rússia"],
+  ["Alta muntanya","🏔️","#6e2c00",["alt","mun"],"La temperatura baixa quan pugem. La vegetació canvia per pisos: bosc, prats alpins, roques i neus.","Alps, Andes, Himàlaia, Pirineus"]];
+ const bioOf=ct=>BIO.find(b=>b[3].includes(ct));let BM=null;
+ const cityList=()=>Object.entries(GG_C).map(([k,c])=>({k,c,b:bioOf(c[3])})).filter(x=>x.b);
+ function pop(w,x){let p=w.querySelector(".biopop");if(!p){p=document.createElement("div");p.className="biopop card";w.appendChild(p);}
+   p.innerHTML=`<div class="row" style="justify-content:space-between"><b>${x.b[1]} ${esc(x.c[0])}</b><button class="btn sec small" onclick="this.closest('.biopop').remove()">✕</button></div><div class="small">Clima: <b>${esc(GG_CT[x.c[3]][0])}</b> · Paisatge: <b>${esc(x.b[0])}</b></div>${ggClimSvg(x.c)}`;}
+ lsReg({id:"bio",tab:"geo",ic:"🌳",short:"Paisatges",t:"Paisatges del món",cur:["1e"],col:"#1e8449",map:true,
+  intro:"Cada clima té un paisatge propi: vegetació, animals i sòls. Cada punt del mapa és una ciutat amb dades de clima, pintada segons el paisatge natural que hi correspon. Toca un punt per a vore el seu climograma.",
+  cards:BIO.map(b=>[b[0],b[4],b[5]]),hots:BIO.map(b=>b[0]),
+  learnTop:`<div class="card small" style="margin:6px 0">${BIO.map(b=>`<span style="display:inline-block;margin:2px 6px 2px 0"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${b[2]};vertical-align:-1px"></span> ${b[1]} ${b[0]}</span>`).join("")}</div>`,
+  view(w){const M=lsMap(w,{legend:BIO.map(b=>`<div><span style="background:${b[2]};border-radius:50%"></span>${b[1]} ${b[0]}</div>`).join(""),onZoom:M=>M.top.selectAll("circle").attr("r",d=>6/Math.sqrt(M.k)).attr("stroke-width",1.4/M.k)});BM=M;
+    M.top.selectAll("circle").data(cityList()).join("circle").attr("cx",d=>M.pr([d.c[1],d.c[2]])[0]).attr("cy",d=>M.pr([d.c[1],d.c[2]])[1]).attr("r",6).attr("fill",d=>d.b[2]).attr("stroke","#fff").attr("stroke-width",1.4).attr("data-k",d=>d.b[0]).attr("class","biodot")
+     .on("click",(ev,d)=>{ev.stopPropagation();const Q=LSV.Q;if(!(LSV.sub==="play"&&Q&&Q.i<Q.qs.length&&Q.qs[Q.i].hot))pop(w,d);lsHot(d.b[0]);}).append("title").text(d=>d.c[0]);},
+  games:[["clim","🌡️ Quin paisatge correspon a aquest clima?",()=>shuf(cityList()).slice(0,8).map(x=>({t:`Mira el climograma. Quin paisatge natural hi correspon?<div style="max-width:330px;margin:6px auto 0">${ggClimSvg(x.c).replace(/<text[^>]*class="ggctit"[^>]*>.*?<\/text>/,"")}</div>`,o:shuf([x.b[0],...shuf(BIO.filter(b=>b!==x.b)).slice(0,3).map(b=>b[0])]),a:x.b[0],term:x.b[0],x:`És el climograma de ${esc(x.c[0])} (clima ${esc(GG_CT[x.c[3]][0].toLowerCase())}).`}))],
+   ["ani","🐾 Quin paisatge és?",()=>shuf([["Hi viuen lleons, girafes i zebres entre herba alta.","Sabana"],["Arbres altíssims, molta humitat i milers d'espècies d'insectes i ocells.","Selva tropical"],["Camells, cactus i dunes de sorra.","Desert"],["Rens, molses i líquens sobre un sòl gelat.","Tundra"],["Boscos immensos d'avets on viuen ossos i llops.","Taiga"],["Alzines, pins, garrofers i matolls aromàtics com el romer.","Bosc mediterrani"],["Roures i faigs que perden la fulla a la tardor.","Bosc caducifoli"],["Grans prades d'herba baixa on pasturen cavalls i bisons.","Estepa"],["La vegetació canvia per pisos i, dalt de tot, hi ha neus.","Alta muntanya"]]).map(([t,a])=>({t,o:shuf([a,...shuf(BIO.map(b=>b[0]).filter(x=>x!==a)).slice(0,3)]),a,term:a}))]]});
+}
+
+// ---------- Tema: Riscos naturals ----------
+{const VF=(t,a,x)=>({t,o:["Veritat","Mentida"],a,x});
+ const svg=()=>`<svg viewBox="0 0 1000 600" class="acsvg"><defs><linearGradient id="rsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8c99"/><stop offset="1" stop-color="#cdd6dd"/></linearGradient><linearGradient id="rsk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aed6f1"/><stop offset="1" stop-color="#eaf4fb"/></linearGradient></defs>
+ <rect width="1000" height="600" fill="url(#rsk2)"/><rect width="430" height="330" fill="url(#rsk)"/>
+ <path d="M0,300 L90,170 L170,240 L250,140 L340,250 L430,200 L520,280 L520,600 L0,600Z" fill="#8d9b6a"/><path d="M560,330 L650,200 L740,250 L820,190 L900,260 L1000,230 L1000,600 L560,600Z" fill="#9aa86f"/>
+ <path d="M0,420 C200,380 350,400 500,430 C650,460 800,430 1000,440 L1000,600 L0,600Z" fill="#c8b98a"/>
+ <g data-k="DANA (gota freda)"><g fill="#4d5656">${[[60,60,60],[130,50,70],[210,65,60],[290,55,65],[360,70,55]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>${d3.range(28).map(i=>`<line x1="${20+i*14}" y1="${110+(i%3)*8}" x2="${8+i*14}" y2="${150+(i%3)*8}" stroke="#2e86c1" stroke-width="2.4"/>`).join("")}<path d="M240,110 L222,150 L238,150 L222,190" fill="none" stroke="#f9e79f" stroke-width="4"/></g>
+ <g data-k="Embassament"><path d="M150,252 L250,252 L262,300 L140,300Z" fill="#2e86c1"/><rect x="250" y="236" width="16" height="70" fill="#95a5a6" stroke="#566573"/></g>
+ <g data-k="Barranc"><path d="M330,250 C350,300 330,350 360,410" fill="none" stroke="#2e86c1" stroke-width="5"/></g>
+ <path d="M266,300 C320,340 380,400 450,430 C540,468 640,470 760,470 C860,470 940,470 1000,468" fill="none" stroke="#2874a6" stroke-width="12"/>
+ <g data-k="Zona inundable"><path d="M360,410 C420,440 520,486 640,492 C760,498 880,492 1000,490 L1000,452 C880,446 760,446 640,446 C540,446 460,420 400,392Z" fill="#5dade2" opacity=".45"/>${[[470,440],[520,455],[600,458]].map(([x,y])=>`<g transform="translate(${x},${y})"><rect x="-12" y="-14" width="24" height="16" fill="#fdfefe" stroke="#7b7d7d"/><path d="M-15,-14 L0,-26 L15,-14Z" fill="#c0392b"/></g>`).join("")}</g>
+ <g data-k="Incendi forestal">${[[640,250],[680,225],[720,245],[760,215],[700,270]].map(([x,y])=>`<path d="M${x},${y} l-12,30 h24z" fill="#1e8449"/>`).join("")}${[[660,240],[700,215],[745,232],[720,262]].map(([x,y])=>`<path d="M${x},${y+20} C${x-14},${y} ${x-4},${y-12} ${x},${y-30} C${x+6},${y-12} ${x+16},${y} ${x},${y+20}Z" fill="#e67e22"/><path d="M${x},${y+16} C${x-7},${y+2} ${x-2},${y-6} ${x},${y-16} C${x+3},${y-6} ${x+8},${y+2} ${x},${y+16}Z" fill="#f4d03f"/>`).join("")}<path d="M690,190 C660,150 720,120 690,80 C670,50 720,30 700,0" fill="none" stroke="#7b7d7d" stroke-width="22" opacity=".45" stroke-linecap="round"/></g>
+ <g data-k="Sequera"><circle cx="920" cy="70" r="40" fill="#f5b041"/>${d3.range(8).map(i=>{const a=i*Math.PI/4;return `<line x1="${920+Math.cos(a)*50}" y1="${70+Math.sin(a)*50}" x2="${920+Math.cos(a)*66}" y2="${70+Math.sin(a)*66}" stroke="#f5b041" stroke-width="4"/>`;}).join("")}<path d="M800,520 h190 v70 h-190z" fill="#d6b77a"/><path d="M810,535 l30,12 l-8,18 l40,8 M870,530 l-10,26 l35,14 M920,528 l14,22 l30,-6 M850,575 l40,-8 l20,10" stroke="#7e5109" stroke-width="2" fill="none"/></g>
+ <g data-k="Onada de calor"><rect x="30" y="500" width="150" height="56" rx="10" fill="#fdebd0" stroke="#c0392b"/><text x="46" y="538" class="rsk">🌡️ 44 °C</text></g>
+ ${lsPill("DANA (gota freda)",210,90,14,-30)}${lsPill("Embassament",205,276,-14,26)}${lsPill("Barranc",345,330,14,0)}${lsPill("Zona inundable",560,470,14,34)}${lsPill("Incendi forestal",705,240,14,-50)}${lsPill("Sequera",890,550,-14,-36)}${lsPill("Onada de calor",180,528,14,0)}</svg>`;
+ lsReg({id:"ris",tab:"geo",ic:"⚠️",short:"Riscos",t:"Riscos naturals",cur:["1e","3e"],col:"#c0392b",
+  intro:"Un risc natural és la possibilitat que un fenomen de la natura cause danys a les persones i als seus béns. A la Comunitat Valenciana els més importants són les inundacions, la sequera i els incendis.",
+  cards:[["Risc natural","Possibilitat que un fenomen natural (pluja forta, terratrèmol, sequera…) cause danys a les persones o als béns."],
+   ["DANA (gota freda)","Massa d'aire molt fred en les capes altes de l'atmosfera. Sobre la mar calenta de la tardor pot provocar pluges torrencials.","29 d'octubre de 2024: la DANA de l'Horta Sud (València) va causar més de 220 víctimes mortals."],
+   ["Pluja torrencial","Molta pluja en molt poc de temps. L'aigua no pot filtrar-se i corre amb molta força."],
+   ["Inundació","Quan l'aigua ocupa zones que normalment estan seques, per pluges fortes o per la crescuda d'un riu.","Riuada de València (1957), pantanada de Tous (1982)."],
+   ["Zona inundable","Terreny pròxim a un riu o barranc que l'aigua pot cobrir quan hi ha una crescuda. No s'hi hauria de construir."],
+   ["Barranc","Llit d'un curs d'aigua que normalment va sec però que, amb pluges fortes, pot portar molta aigua de colp."],
+   ["Embassament","Llac artificial fet amb una presa. Guarda aigua i pot ajudar a controlar les crescudes."],
+   ["Pla Sud","Desviament del riu Túria fora de la ciutat de València, fet després de la riuada de 1957 per a evitar noves inundacions."],
+   ["Sequera","Període llarg amb molt poca pluja. Falta aigua per a beure, per al camp i per a la natura."],
+   ["Incendi forestal","Foc que crema boscos i matolls. Els afavorixen la calor, la sequera i el vent. Moltes vegades el causen les persones.","Incendis de la Vall d'Ebo i de Bejís (2022)."],
+   ["Onada de calor","Diversos dies seguits amb temperatures molt més altes del normal. És perillosa per a la salut."],
+   ["Avisos meteorològics","Avisos per colors: groc (risc), taronja (risc important) i roig (risc extraordinari). Cal seguir les indicacions de Protecció Civil."],
+   ["Prevenció","Accions per a reduir els danys: no construir en zones inundables, netejar els boscos, plans d'emergència…"],
+   ["112","Telèfon d'emergències de tota la Unió Europea. És gratuït."]],
+  hots:["DANA (gota freda)","Embassament","Barranc","Zona inundable","Incendi forestal","Sequera","Onada de calor"],
+  view(w){lsDrawView(w,svg(),"Dibuix esquemàtic: toca un nom per a llegir què és.");},sheetSvg:()=>svg(),
+  games:[["sos","🆘 Què has de fer?",()=>shuf([
+    {t:"Hi ha avís roig per pluges i el carrer comença a inundar-se. Què fas?",o:["Pujar a un pis alt i no eixir de casa","Baixar al garatge a traure el cotxe","Anar a vore com baixa el barranc","Creuar el carrer per l'aigua"],a:"Pujar a un pis alt i no eixir de casa",x:"Mai baixes a garatges ni soterranis i no camines ni conduïsques per l'aigua: la corrent arrossega persones i cotxes."},
+    {t:"Veus fum d'un incendi forestal prop d'on estàs. Què fas?",o:["Avisar al 112 i allunyar-te en direcció contrària al foc i al vent","Acostar-te per a fer fotos","Amagar-te en una cova del bosc","Pujar a dalt de la muntanya"],a:"Avisar al 112 i allunyar-te en direcció contrària al foc i al vent"},
+    {t:"Quin és el telèfon d'emergències a tota la Unió Europea?",o:["112","091","061","010"],a:"112"},
+    {t:"Hi ha una onada de calor. Què és el més adequat?",o:["Beure aigua sovint i evitar el sol de les hores centrals","Fer esport a migdia","Beure begudes amb molt de sucre","Quedar-te dins d'un cotxe al sol"],a:"Beure aigua sovint i evitar el sol de les hores centrals"},
+    {t:"Estàs dins d'un edifici i hi ha un terratrèmol. Què fas?",o:["Posar-te davall d'una taula forta, lluny de finestres","Eixir corrent per l'escala","Agafar l'ascensor","Posar-te al costat d'una finestra"],a:"Posar-te davall d'una taula forta, lluny de finestres"},
+    {t:"Què vol dir un avís taronja?",o:["Risc important: cal anar amb compte i seguir les indicacions","Que no passarà res","Que és festa","Que ja ha passat el perill"],a:"Risc important: cal anar amb compte i seguir les indicacions"},
+    {t:"Quina acció ajuda a prevenir els incendis forestals?",o:["No fer foc al bosc i netejar el sotabosc","Llançar burilles des del cotxe","Cremar rostolls amb vent","Deixar fem al bosc"],a:"No fer foc al bosc i netejar el sotabosc"},
+    {t:"Per què es va desviar el riu Túria a València (Pla Sud)?",o:["Per a evitar inundacions com la riuada de 1957","Per a fer una platja","Per a portar aigua a Madrid","Per a fer un port"],a:"Per a evitar inundacions com la riuada de 1957"},
+    {t:"Què es pot fer per a estalviar aigua en una sequera?",o:["Dutxar-se en lloc de banyar-se i tancar l'aixeta","Regar el jardí a migdia","Rentar el cotxe cada dia","Deixar l'aixeta oberta"],a:"Dutxar-se en lloc de banyar-se i tancar l'aixeta"}]).slice(0,8)],
+   ["vf","❓ Veritat o mentida?",()=>shuf([VF("Les DANA són més freqüents a la tardor, quan la mar Mediterrània està calenta.","Veritat"),VF("És segur construir cases dins d'un barranc si normalment va sec.","Mentida","Els barrancs poden portar molta aigua de colp."),VF("La majoria d'incendis forestals els provoquen les persones.","Veritat","Per descuits o de manera intencionada."),VF("Una sequera dura un sol dia.","Mentida","És un període llarg sense pluja."),VF("Els embassaments poden ajudar a controlar les crescudes dels rius.","Veritat"),VF("En una inundació has de baixar al soterrani per protegir-te.","Mentida","Has de pujar a llocs alts."),VF("L'avís roig és el més perillós.","Veritat")]).slice(0,7)]]});
+}
+
+// ---------- Tema: Població i ciutat ----------
+{const svg=()=>{let s=`<svg viewBox="0 0 1000 640" class="acsvg"><rect width="1000" height="640" fill="#e8efd8"/>`;
+  // municipis de l'àrea metropolitana
+  [[110,110,"Poble A"],[880,120,"Poble B"],[120,540,"Poble C"],[890,530,"Poble D"]].forEach(([x,y,n])=>{s+=`<g data-k="Àrea metropolitana"><ellipse cx="${x}" cy="${y}" rx="70" ry="48" fill="#f2d7b6" stroke="#b9770e" stroke-dasharray="4 3"/>${d3.range(9).map(i=>`<rect x="${x-40+(i%3)*26}" y="${y-26+Math.floor(i/3)*18}" width="18" height="12" fill="#cd6155"/>`).join("")}<text x="${x}" y="${y+64}" text-anchor="middle" class="pcs">${n}</text></g>`;});
+  s+=`<path d="M175,125 C300,200 380,250 430,280 M820,135 C700,200 620,250 570,280 M190,520 C300,450 380,400 430,370 M820,515 C700,450 620,400 570,370" stroke="#7f8c8d" stroke-width="6" fill="none"/>`;
+  s+=`<g data-k="Perifèria"><ellipse cx="500" cy="325" rx="330" ry="235" fill="#f5e1c8" stroke="#ca6f1e" stroke-width="2"/>${d3.range(26).map(i=>{const a=i/26*Math.PI*2,r=280+(i%3)*14;return `<rect x="${500+Math.cos(a)*r*1.05-14}" y="${325+Math.sin(a)*r*.72-20}" width="28" height="40" fill="#a6acaf" stroke="#626567"/>`;}).join("")}</g>`;
+  s+=`<g data-k="Zona industrial"><rect x="700" y="420" width="150" height="90" fill="#d5d8dc" stroke="#566573"/>${[0,1,2].map(i=>`<rect x="${712+i*46}" y="440" width="36" height="50" fill="#85929e"/><rect x="${724+i*46}" y="420" width="8" height="24" fill="#566573"/>`).join("")}</g>`;
+  s+=`<g data-k="Zona verda"><ellipse cx="300" cy="460" rx="70" ry="40" fill="#82c26e"/>${[[280,450],[310,470],[330,450],[270,475]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#1e8449"/>`).join("")}</g>`;
+  s+=`<g data-k="Eixample"><ellipse cx="500" cy="325" rx="210" ry="150" fill="#fbeee6" stroke="#c0392b" stroke-width="2"/>`;for(let x=320;x<=670;x+=34)for(let y=195;y<=445;y+=34){const dx=(x-500)/210,dy=(y-325)/150;if(dx*dx+dy*dy<.9&&(dx*dx+dy*dy>.33))s+=`<rect x="${x}" y="${y}" width="26" height="26" rx="5" fill="#e6b0aa" stroke="#a93226" stroke-width=".8"/>`;}s+=`</g>`;
+  s+=`<g data-k="Nucli antic"><ellipse cx="500" cy="325" rx="105" ry="75" fill="#f9e79f" stroke="#7d6608" stroke-width="2"/><path d="M430,300 C460,310 470,290 500,300 C530,310 540,330 570,320 M440,345 C470,335 490,360 520,350 C540,345 555,355 565,345 M480,265 C490,300 470,330 485,380 M530,262 C520,300 545,340 520,385" stroke="#b7950b" stroke-width="3" fill="none"/><path d="M490,320 h20 v-18 l-10,-12 l-10,12z" fill="#7b241c"/><text x="500" y="350" text-anchor="middle" class="pcs">⛪</text></g>`;
+  s+=`<path d="M0,600 C200,560 300,600 500,575 C700,550 800,600 1000,570" stroke="#2e86c1" stroke-width="14" fill="none"/>`;
+  s+=lsPill("Nucli antic",500,325,14,-46)+lsPill("Eixample",640,280,14,-14)+lsPill("Perifèria",800,250,14,-14)+lsPill("Zona industrial",775,465,14,30)+lsPill("Zona verda",300,460,-14,34)+lsPill("Àrea metropolitana",880,120,-14,-56)+`</svg>`;return s;};
+ lsReg({id:"pob",tab:"geo",ic:"🏙️",short:"Població i ciutat",t:"Població i ciutat",cur:["2e","3e"],col:"#a04000",
+  intro:"La població és el conjunt de persones que viuen en un lloc. Hui més de la meitat de la població del món viu en ciutats. Al dibuix veuràs les parts típiques d'una ciutat europea.",
+  cards:[["Població","Conjunt de persones que viuen en un lloc en un moment determinat."],["Cens","Recompte oficial de tota la població d'un país, que es fa cada cert temps."],
+   ["Densitat de població","Nombre d'habitants per quilòmetre quadrat (hab/km²). Es calcula dividint la població entre la superfície."],
+   ["Natalitat","Nombre de naixements en un any per cada 1.000 habitants (‰)."],["Mortalitat","Nombre de defuncions en un any per cada 1.000 habitants (‰)."],
+   ["Creixement natural","Diferència entre la natalitat i la mortalitat. Si naixen més persones de les que moren, la població creix."],
+   ["Esperança de vida","Nombre mitjà d'anys que s'espera que visca una persona quan naix."],
+   ["Migració","Desplaçament de persones d'un lloc a un altre per a viure-hi."],["Emigrant","Persona que se'n va del seu lloc d'origen a viure a un altre."],["Immigrant","Persona que arriba a un lloc per a viure-hi."],
+   ["Piràmide de població","Gràfic que mostra la població d'un lloc per edats i sexes."],["Població urbana","Persones que viuen en ciutats."],["Població rural","Persones que viuen en pobles i al camp."],["Èxode rural","Emigració massiva del camp a les ciutats."],
+   ["Ciutat","Nucli de població gran, on la majoria treballa en la indústria i els serveis."],
+   ["Nucli antic","Part més antiga de la ciutat, amb carrers estrets i irregulars i monuments històrics."],
+   ["Eixample","Barris construïts als segles XIX i XX fora de les muralles, amb carrers amples i rectes en quadrícula."],
+   ["Perifèria","Zona exterior de la ciutat, amb blocs de pisos, urbanitzacions, polígons industrials i centres comercials."],
+   ["Zona industrial","Àrea on es concentren les fàbriques i els magatzems (polígon industrial)."],["Zona verda","Parcs i jardins de la ciutat."],
+   ["Àrea metropolitana","Gran ciutat i els pobles del voltant, units per la feina, el transport i els serveis.","Àrea metropolitana de València"],
+   ["Funcions urbanes","Activitats que fa una ciutat: comercial, administrativa, industrial, turística, cultural…"]],
+  hots:["Nucli antic","Eixample","Perifèria","Zona industrial","Zona verda","Àrea metropolitana"],
+  view(w){lsDrawView(w,svg(),"Dibuix esquemàtic d'una ciutat (vista des de dalt).");},sheetSvg:()=>svg(),
+  games:[["calc","🧮 Calcula",()=>d3.range(8).map(i=>{if(i%2===0){const sup=d3.shuffle([10,20,25,40,50,80,100,200])[0],den=d3.shuffle([20,50,80,100,150,200,300,400,500])[0],pop=sup*den;const ok=den+" hab/km²";return {t:`Un municipi té <b>${pop.toLocaleString("ca-ES")} habitants</b> i <b>${sup} km²</b>. Quina és la seua densitat de població?`,o:shuf([ok,den*10+" hab/km²",Math.max(1,Math.round(den/10))+" hab/km²",(pop+sup).toLocaleString("ca-ES")+" hab/km²"]),a:ok,x:`Densitat = població ÷ superfície = ${pop.toLocaleString("ca-ES")} ÷ ${sup} = ${den} hab/km².`};}
+      const n=6+Math.floor(Math.random()*12),m=6+Math.floor(Math.random()*12);if(n===m)return {t:`Natalitat <b>${n} ‰</b> i mortalitat <b>${m} ‰</b>. Què li passa a la població?`,o:["Ni creix ni disminuïx","Creix","Disminuïx","No es pot saber"],a:"Ni creix ni disminuïx",x:"Creixement natural = 0 ‰."};const c=n-m;const ok=(c>0?"+":"")+c+" ‰";return {t:`Natalitat <b>${n} ‰</b> i mortalitat <b>${m} ‰</b>. Quin és el creixement natural?`,o:shuf([ok,(c>0?"−":"+")+Math.abs(c)+" ‰",(n+m)+" ‰",(c>0?"+":"")+(c*10)+" ‰"]),a:ok,x:`Creixement natural = natalitat − mortalitat = ${n} − ${m} = ${ok}. ${c>0?"La població creix.":"La població disminuïx."}`};})]]});
+}
+
+// ---------- Línies del temps noves (món) ----------
+HS_TL.antw={ic:"🏺",t:"Antiguitat al món",it:[[-3500,"Primeres ciutats a Mesopotàmia","Naixen ciutats com Uruk, entre els rius Tigris i Eufrates."],[-3200,"Invenció de l'escriptura","A Mesopotàmia s'inventa l'escriptura cuneïforme. Acaba la Prehistòria i comença la Història."],[-3100,"Unificació d'Egipte","L'Alt i el Baix Egipte s'unixen sota un sol faraó."],[-2560,"La Gran Piràmide de Gizeh","Es construïx la tomba del faraó Kheops, una de les set meravelles del món antic."],[-1750,"Codi d'Hammurabi","El rei de Babilònia fa escriure un dels primers reculls de lleis."],[-1050,"L'alfabet fenici","Els fenicis creen un alfabet de pocs signes, origen de l'alfabet grec i del llatí."],[-776,"Primers Jocs Olímpics","Se celebren a Olímpia, en honor de Zeus."],[-753,"Fundació de Roma","Segons la llegenda, Ròmul funda Roma."],[-509,"Naix la República romana","Els romans expulsen l'últim rei i es governen amb cònsols i el Senat."],[-490,"Batalla de Marató","Els grecs vencen els perses."],[-447,"Comença el Partenó","Atenes construïx el temple d'Atena a l'Acròpolis, en l'època de Pèricles."],[-336,"Alexandre el Gran","Esdevé rei de Macedònia i crea un gran imperi fins a l'Índia."],[-221,"Unificació de la Xina","Qin Shi Huang unifica la Xina i comença a unir les muralles que formaran la Gran Muralla."],[-27,"August, primer emperador","Comença l'Imperi romà."],[79,"Erupció del Vesuvi","La lava i la cendra cobrixen Pompeia."],[117,"Màxima extensió de l'Imperi romà","Amb Trajà, l'Imperi arriba a la seua extensió més gran."],[313,"Edicte de Milà","L'emperador Constantí permet als cristians practicar la seua religió."],[395,"Divisió de l'Imperi","L'Imperi romà es dividix en Imperi d'Occident i Imperi d'Orient."],[476,"Fi de l'Imperi romà d'Occident","Cau l'últim emperador d'Occident. Acaba l'Edat Antiga."]]};
+HS_TL.mede={ic:"⚔️",t:"Edat Mitjana a Europa",it:[[476,"Fi de l'Imperi d'Occident","Comença l'Edat Mitjana. Els regnes germànics ocupen l'antic Imperi."],[527,"Justinià, emperador bizantí","L'Imperi romà d'Orient (Bizanci) viu el seu moment de més esplendor."],[622,"L'Hègira","Mahoma fuig de la Meca a Medina. Comença el calendari musulmà."],[732,"Batalla de Poitiers","Els francs aturen l'avanç musulmà a la Gàl·lia."],[800,"Carlemany, emperador","Carlemany és coronat emperador pel papa i unix bona part d'Europa occidental."],[962,"Sacre Imperi Romanogermànic","Otó I és coronat emperador."],[1054,"Cisma d'Orient","Els cristians es dividixen en catòlics (Roma) i ortodoxos (Constantinoble)."],[1066,"Batalla de Hastings","Els normands conquereixen Anglaterra."],[1096,"Primera Croada","Els cristians d'Europa marxen per conquerir Jerusalem."],[1163,"Comença Notre-Dame de París","Una de les grans catedrals gòtiques."],[1215,"Carta Magna","El rei d'Anglaterra accepta límits al seu poder."],[1271,"El viatge de Marco Polo","El comerciant venecià viatja fins a la Xina."],[1337,"Guerra dels Cent Anys","Conflicte entre França i Anglaterra (1337–1453)."],[1348,"La pesta negra","Mor una gran part de la població d'Europa."],[1450,"La impremta de Gutenberg","Cap al 1450 s'inventa la impremta moderna: els llibres es fan més ràpid i més barats."],[1453,"Caiguda de Constantinoble","Els turcs otomans conquereixen Constantinoble. Final de l'Edat Mitjana per a molts historiadors."]]};
+ACTS.push(["🏺","Línia del temps: Antiguitat al món",["1e"],()=>plGo("history",["#hsmode [data-v=tl]",".hstl[data-k=antw]"]),"tl:antw"],["⚔️","Línia del temps: Edat Mitjana a Europa",["2e"],()=>plGo("history",["#hsmode [data-v=tl]",".hstl[data-k=mede]"]),"tl:mede"]);
+
+// ---------- Tema: Civilitzacions antigues ----------
+{const CIV=[["Mesopotàmia","#b9770e",[[[38.5,37.6],[42,37.4],[44.8,36.2],[46.5,34],[48.5,30.8],[47.8,29.6],[46.2,30.4],[44,31.8],[42.2,33.2],[40,34.6],[38.4,36.2]]],"3500–539 aC"],
+  ["Egipte","#d4ac0d",[[[29.6,31.6],[32.6,31.5],[32.6,30],[33,27.5],[33.6,25],[33,23.3],[31.3,21.8],[31.2,24],[30.9,27],[30.5,29.4],[29.8,30.4]]],"3100–30 aC"],
+  ["Grècia","#2e86c1",[[[19.5,41.8],[22,42],[24.2,41.3],[26.5,40.9],[27.6,39],[28.2,37],[26.6,35.4],[23.6,35],[21.6,36.6],[20.8,38.4],[19.4,39.8]]],"800–146 aC"],
+  ["Fenicis","#8e44ad",[[[35,36.6],[36.4,36.2],[36.3,33.6],[35.3,32.9],[34.9,34.4]]],"1200–146 aC"],
+  ["Imperi romà","#c0392b",[[[-9.4,43.2],[-1.5,43.4],[-1.4,46.4],[-4.6,48.5],[1.6,50.9],[4.2,51.5],[6.6,51.8],[7,50.2],[8.6,49.8],[8.9,48.5],[12.6,48.5],[16.6,48.2],[19.2,47.8],[21,46.5],[22.6,48],[25,48.2],[28,46],[29.6,45.2],[28.7,44.4],[28.6,43],[29,41.2],[31.6,41.2],[34,42],[38,41],[41.5,41.5],[44,40.6],[44,38.2],[42.4,37.2],[44.6,36.4],[47.6,31.4],[47.8,30],[46,30.6],[43,31.2],[40,32.2],[37,30],[35,29.4],[34.8,28],[34,27.5],[33.6,25],[33,23.6],[31,22.2],[29.6,25.6],[29.5,29],[27,31],[24,32],[20,30.5],[19,30.3],[15.5,31.6],[12,33],[11.4,32],[10.2,33],[9,33.6],[8,34.1],[5,34.6],[1,34.8],[-2,34.7],[-5,34.1],[-6.7,34.3],[-6,35.8],[-5.3,35.9],[-6.4,36.6],[-7.5,37.1],[-9,37],[-9.6,39],[-8.9,42]],[[-5.7,50],[1.4,51],[1.8,52.8],[0.2,53.5],[-1.6,55.1],[-3,55.7],[-5,55],[-3.2,54.2],[-3,53.3],[-4.7,53.2],[-4.4,52.2],[-5.3,51.8],[-3,51.4]]],"Any 117 dC (Trajà)"],
+  ["Xina antiga","#16a085",[[[100,40],[105,41.6],[112,41],[118,41.6],[122,40],[121,37],[119,35],[121,31],[121.6,28],[119,25],[116,22.6],[110,21],[106,22],[103,23.6],[100,26],[98,29],[100,33],[97,36]]],"Dinastia Han (cap al 100 dC)"]];
+ const COL=[["Cartago",10.3,36.85],["Gadir",-6.29,36.53],["Malaka",-4.42,36.72],["Ebusus",1.43,38.91],["Empòrion",3.12,42.13],["Massalia",5.37,43.3]];
+ const civF=c=>c[2].map(r=>fixRing({type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[r.concat([r[0]])]}}));
+ const svgOf=()=>"";
+ lsReg({id:"civ",tab:"history",ic:"🏺",short:"Civilitzacions antigues",t:"Civilitzacions antigues",cur:["1e"],col:"#b9770e",map:true,
+  intro:"Les primeres civilitzacions van nàixer prop de grans rius, on l'aigua permetia l'agricultura. Allí van aparéixer les ciutats, l'escriptura i els primers estats. Els límits del mapa són aproximats.",
+  cards:[["Mesopotàmia","Regió entre els rius Tigris i Eufrates (l'actual Iraq) on van nàixer les primeres ciutats i l'escriptura.","Ciutats: Uruk, Ur, Babilònia"],
+   ["Escriptura cuneïforme","Primera escriptura coneguda, amb signes en forma de falca fets sobre tauletes de fang (cap al 3200 aC)."],
+   ["Zigurat","Temple en forma de torre escalonada de Mesopotàmia."],["Codi d'Hammurabi","Un dels primers reculls de lleis escrites, del rei Hammurabi de Babilònia (cap al 1750 aC)."],
+   ["Egipte","Civilització que va nàixer a la vora del riu Nil. Les crescudes del riu deixaven llim i feien fèrtils les terres."],
+   ["Faraó","Rei d'Egipte. Tenia tot el poder i els egipcis el consideraven un déu."],["Piràmide","Tomba monumental dels faraons. Les més conegudes són les de Gizeh."],
+   ["Jeroglífic","Escriptura egípcia feta amb dibuixos i símbols."],["Mòmia","Cos conservat amb l'embalsamament, perquè els egipcis creien en la vida després de la mort."],
+   ["Grècia","Civilització formada per moltes ciutats independents (polis) al voltant de la mar Egea."],["Polis","Ciutat estat grega, independent, amb el seu govern i les seues lleis.","Atenes, Esparta"],
+   ["Democràcia","Govern en què decidixen els ciutadans. Va nàixer a Atenes al segle V aC, però no hi podien votar les dones, els esclaus ni els estrangers."],
+   ["Jocs Olímpics","Competicions esportives en honor de Zeus, a Olímpia, des del 776 aC."],
+   ["Fenicis","Poble de comerciants i navegants de la costa de l'actual Líban. Van fundar colònies per la Mediterrània i van difondre l'alfabet.","Colònies: Cartago, Gadir (Cadis), Malaka (Màlaga), Ebusus (Eivissa)"],
+   ["Imperi romà","Estat governat per un emperador des del 27 aC. Va arribar a dominar tota la Mediterrània, que anomenaven Mare Nostrum."],
+   ["República romana","Forma de govern de Roma (509–27 aC), amb magistrats triats, com els cònsols, i el Senat."],
+   ["Calçada romana","Camí empedrat que unia les ciutats de l'Imperi.","Via Augusta, que passava per València (Valentia)"],
+   ["Romanització","Procés pel qual els pobles conquerits adopten la llengua (llatí), les lleis i els costums de Roma."],
+   ["Xina antiga","Civilització nascuda a la vora del riu Groc. Es va unificar el 221 aC i va construir la Gran Muralla. Inventà el paper i la seda."],
+   ["Politeisme","Creença en molts déus. Era la religió de Mesopotàmia, Egipte, Grècia i Roma."]],
+  hots:CIV.map(c=>c[0]),
+  view(w){const M=lsMap(w,{fit:{type:"MultiPoint",coordinates:[[-12,58],[125,58],[-12,15],[125,15]]},legend:CIV.map(c=>`<div><span style="background:${c[1]}"></span>${c[0]} <i style="opacity:.7;font-size:11px">(${c[3]})</i></div>`).join("")+`<div class="small" style="margin-top:3px">● Colònies fenícies i gregues</div>`,onZoom:M=>{M.top.selectAll("text").style("font-size",d=>13/M.k+"px");M.top.selectAll("circle").attr("r",4/M.k);}});
+    LSV.cm=M;const order=["Imperi romà","Xina antiga","Mesopotàmia","Egipte","Grècia","Fenicis"];
+    order.forEach(n=>{const c=CIV.find(x=>x[0]===n);const g=M.top.append("g").attr("data-k",n).attr("class","civg").on("click",ev=>{ev.stopPropagation();lsHot(n);});civF(c).forEach(f=>g.append("path").attr("d",M.path(f)).attr("fill",c[1]).attr("fill-opacity",n==="Imperi romà"?.28:.6).attr("stroke",c[1]).attr("stroke-width",1.5).attr("vector-effect","non-scaling-stroke"));
+      const ct=d3.geoCentroid(civF(c)[0]);const p=M.pr(n==="Imperi romà"?[16,46.6]:n==="Fenicis"?[34.4,33.2]:n==="Mesopotàmia"?[45,32.6]:ct);g.append("text").attr("x",p[0]).attr("y",p[1]).attr("text-anchor",n==="Fenicis"?"end":"middle").attr("class","civl").text(n);});
+    COL.forEach(([n,lo,la])=>{const p=M.pr([lo,la]);M.top.append("circle").attr("cx",p[0]).attr("cy",p[1]).attr("r",4).attr("fill",n==="Empòrion"||n==="Massalia"?"#2e86c1":"#8e44ad").attr("stroke","#fff");M.top.append("text").attr("x",p[0]+5).attr("y",p[1]-4).attr("class","civc").text(n);});
+    [["Nil",[31.6,25]],["Tigris i Eufrates",[40.5,38.6]],["Riu Groc",[112,35.5]]].forEach(([n,ll])=>{const p=M.pr(ll);M.top.append("text").attr("x",p[0]).attr("y",p[1]).attr("class","civr").text(n);});},
+  onCard(k){const c=CIV.find(x=>x[0]===k);if(!c||!LSV.cm)return;const M=LSV.cm;const b=M.path.bounds({type:"FeatureCollection",features:civF(c)});const dx=b[1][0]-b[0][0],dy=b[1][1]-b[0][1],k2=Math.min(6,.6/Math.max(dx/M.W,dy/M.H)),cx=(b[0][0]+b[1][0])/2,cy=(b[0][1]+b[1][1])/2;M.svg.transition().duration(700).call(M.zoom.transform,d3.zoomIdentity.translate(M.W/2-k2*cx,M.H/2-k2*cy).scale(k2));},
+  games:[["qui","🏺 De quina civilització és?",()=>shuf([["Les piràmides de Gizeh","Egipte"],["Els zigurats","Mesopotàmia"],["La democràcia d'Atenes","Grècia"],["Les calçades com la Via Augusta","Imperi romà"],["L'alfabet que van difondre per la Mediterrània","Fenicis"],["La Gran Muralla","Xina antiga"],["Els jeroglífics","Egipte"],["L'escriptura cuneïforme","Mesopotàmia"],["Els Jocs Olímpics","Grècia"],["El Senat i els cònsols","Imperi romà"],["El Partenó","Grècia"],["El Coliseu","Imperi romà"],["El faraó","Egipte"],["El Codi d'Hammurabi","Mesopotàmia"],["La seda i el paper","Xina antiga"],["La colònia de Gadir (Cadis)","Fenicis"]]).slice(0,10).map(([t,a])=>({t:`${t}: de quina civilització és?`,o:shuf([a,...shuf(CIV.map(c=>c[0]).filter(x=>x!==a)).slice(0,3)]),a}))]]});
+}
+
+// ---------- Tema: L'Edat Mitjana a Europa ----------
+{let MV="art";
+ const art=()=>{let s=`<svg viewBox="0 0 1000 620" class="acsvg"><rect width="1000" height="620" fill="#eaf2f8"/><rect y="560" width="1000" height="60" fill="#c8b98a"/>
+  <text x="240" y="40" text-anchor="middle" class="mdt">ROMÀNIC (segles XI–XII)</text><text x="760" y="40" text-anchor="middle" class="mdt">GÒTIC (segles XIII–XV)</text><line x1="500" y1="20" x2="500" y2="600" stroke="#aab7b8" stroke-dasharray="6 6"/>`;
+  // romànic
+  s+=`<g data-k="Mur gruixut"><rect x="70" y="300" width="300" height="260" fill="#d5c4a1" stroke="#7e6a4a" stroke-width="3"/>${d3.range(9).map(r=>d3.range(7).map(c=>`<rect x="${70+c*43+(r%2?21:0)}" y="${300+r*29}" width="43" height="29" fill="none" stroke="#b39b72" stroke-width=".8"/>`).join("")).join("")}</g>
+  <path d="M70,300 L220,220 L370,300 Z" fill="#a04000" stroke="#6e2c00" stroke-width="3"/>
+  <g data-k="Campanar"><rect x="370" y="170" width="90" height="390" fill="#cdb891" stroke="#7e6a4a" stroke-width="3"/><path d="M362,170 L415,110 L468,170Z" fill="#a04000" stroke="#6e2c00" stroke-width="3"/>${[230,330].map(y=>`<path d="M392,${y+40} v-26 a23,23 0 0 1 46,0 v26z" fill="#2c3e50"/>`).join("")}</g>
+  <g data-k="Arc de mig punt"><path d="M170,560 v-110 a50,50 0 0 1 100,0 v110z" fill="#5d4037"/><path d="M155,450 a65,65 0 0 1 130,0" fill="none" stroke="#7e6a4a" stroke-width="7"/><path d="M142,450 a78,78 0 0 1 156,0" fill="none" stroke="#9c8462" stroke-width="5"/></g>
+  <g data-k="Finestra petita">${[110,310].map(x=>`<path d="M${x},400 v-30 a10,10 0 0 1 20,0 v30z" fill="#2c3e50"/>`).join("")}</g>
+  <circle cx="220" cy="265" r="16" fill="#2c3e50"/>`;
+  // gòtic
+  s+=`<g data-k="Arcbotant">${[560,960].map((x,i)=>`<rect x="${x-14}" y="250" width="28" height="310" fill="#c9cfd4" stroke="#7b8a8b" stroke-width="2"/><path d="M${i?x-14:x+14},300 Q${i?x-50:x+50},230 ${i?x-80:x+80},215" fill="none" stroke="#95a5a6" stroke-width="12"/><path d="M${i?x-14:x+14},400 Q${i?x-50:x+50},330 ${i?x-80:x+80},315" fill="none" stroke="#95a5a6" stroke-width="12"/>`).join("")}</g>
+  <rect x="640" y="140" width="240" height="420" fill="#dfe4e8" stroke="#7b8a8b" stroke-width="3"/><path d="M640,140 L760,60 L880,140Z" fill="#b2babb" stroke="#7b8a8b" stroke-width="3"/>
+  <g data-k="Pinacle">${[640,880,546,974].map(x=>`<path d="M${x-10},${x>900||x<600?250:140} L${x},${x>900||x<600?195:80} L${x+10},${x>900||x<600?250:140}Z" fill="#aab7b8" stroke="#7b8a8b" stroke-width="2"/>`).join("")}</g>
+  <g data-k="Rosassa"><circle cx="760" cy="240" r="58" fill="#5b2c6f" stroke="#7b8a8b" stroke-width="5"/>${d3.range(12).map(i=>{const a=i*Math.PI/6;return `<line x1="760" y1="240" x2="${760+Math.cos(a)*58}" y2="${240+Math.sin(a)*58}" stroke="#d4ac0d" stroke-width="2.5"/><circle cx="${760+Math.cos(a)*36}" cy="${240+Math.sin(a)*36}" r="9" fill="${["#c0392b","#2e86c1","#f1c40f","#27ae60"][i%4]}"/>`;}).join("")}<circle cx="760" cy="240" r="14" fill="#f1c40f"/></g>
+  <g data-k="Vitrall">${[668,828].map(x=>`<path d="M${x},${390} v-70 l12,-26 l12,26 v70z" fill="url(#mdglass)" stroke="#566573" stroke-width="2"/>`).join("")}</g>
+  <g data-k="Arc apuntat"><path d="M715,560 v-100 Q715,410 760,385 Q805,410 805,460 v100z" fill="#4a3c31"/><path d="M700,560 v-102 Q700,398 760,366 Q820,398 820,458 v102" fill="none" stroke="#95a5a6" stroke-width="7"/></g>
+  <defs><linearGradient id="mdglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0392b"/><stop offset=".33" stop-color="#2e86c1"/><stop offset=".66" stop-color="#f1c40f"/><stop offset="1" stop-color="#27ae60"/></linearGradient></defs>`;
+  s+=lsPill("Mur gruixut",120,350,-14,-14)+lsPill("Campanar",415,150,14,-14)+lsPill("Arc de mig punt",220,470,14,0)+lsPill("Finestra petita",320,385,14,40)+lsPill("Rosassa",760,240,30,-70)+lsPill("Vitrall",840,360,14,-14)+lsPill("Arc apuntat",760,470,14,40)+lsPill("Arcbotant",585,300,-14,-60)+lsPill("Pinacle",880,110,-14,-14)+`</svg>`;return s;};
+ const pyr=()=>{const L=[["Rei","#f1c40f","Té el poder més alt, però depén dels nobles."],["Noblesa","#e67e22","Defenen el territori (bellatores: els que lluiten). Privilegiats."],["Clergat","#8e44ad","Resen per tots (oratores: els que resen). Privilegiats."],["Camperols","#27ae60","Treballen la terra i paguen impostos (laboratores). No privilegiats; molts són serfs."]];
+  let s=`<svg viewBox="0 0 1000 620" class="acsvg"><rect width="1000" height="620" fill="#fbf4e4"/><text x="500" y="46" text-anchor="middle" class="mdt">LA SOCIETAT FEUDAL (ESTAMENTS)</text>`;
+  const top=80,H=120;L.forEach(([n,c,d],i)=>{const y=top+i*H,w0=80+i*190,w1=80+(i+1)*190;s+=`<g data-k="${n}"><path d="M${500-w0/2},${y} L${500+w0/2},${y} L${500+w1/2},${y+H-6} L${500-w1/2},${y+H-6}Z" fill="${c}" stroke="#7b6a4a" stroke-width="2.5"/><text x="500" y="${y+H/2+4}" text-anchor="middle" class="mdp">${n}</text></g><text x="${500+w1/2+16}" y="${y+H/2}" class="mds">${d.length>48?d.slice(0,d.indexOf(" ",40))+"…":d}</text>`;});
+  s+=`<path d="M70,${top+H} L70,${top+4*H-20}" stroke="#7b6a4a" stroke-width="3" marker-end="url(#mdar)"/><defs><marker id="mdar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#7b6a4a"/></marker></defs><text x="82" y="${top+H+20}" class="mds">privilegiats</text><text x="82" y="${top+4*H-30}" class="mds">no privilegiats</text></svg>`;return s;};
+ lsReg({id:"med",tab:"history",ic:"🏰",short:"Edat Mitjana a Europa",t:"L'Edat Mitjana a Europa",cur:["2e"],col:"#6e2c00",
+  intro:"L'Edat Mitjana va des de la caiguda de Roma (476) fins al 1453 o el 1492. A Europa es va organitzar amb el feudalisme; a partir del segle XI van créixer les ciutats i es van construir esglésies romàniques i catedrals gòtiques.",
+  cards:[["Feudalisme","Sistema polític, econòmic i social de l'Edat Mitjana basat en pactes de fidelitat entre senyors i vassalls."],["Feu","Terra que un senyor donava a un vassall a canvi de fidelitat i ajuda militar."],["Vassallatge","Pacte entre un senyor i un vassall: el vassall promet fidelitat i el senyor li dona protecció i un feu."],
+   ["Estaments","Grups socials tancats en què es dividia la societat: noblesa, clergat i camperols. Es naixia en un estament i era molt difícil canviar."],
+   ["Rei","Al cim de la societat feudal. Tenia poc poder real perquè depenia dels nobles."],["Noblesa","Estament privilegiat que lluitava i defenia el territori. Vivien en castells."],["Clergat","Estament privilegiat format per bisbes, sacerdots, monjos i monges. Resaven i guardaven la cultura."],["Camperols","Estament no privilegiat. Treballaven la terra i pagaven impostos al senyor i a l'Església. Molts eren serfs."],
+   ["Castell","Fortalesa on vivia el senyor feudal. Servia per a defendre's i controlar el territori."],["Monestir","Lloc on vivien monjos o monges. Eren centres de cultura on es copiaven llibres a mà."],
+   ["Islam","Religió fundada per Mahoma a l'Aràbia al segle VII. El seu llibre sagrat és l'Alcorà."],["Croades","Expedicions militars dels cristians d'Europa per conquerir Jerusalem (1096–1291)."],
+   ["Burgesia","Grup social nou format per comerciants i artesans que vivien a les ciutats (els burgs)."],["Gremi","Associació d'artesans d'un mateix ofici en una ciutat (ferrers, teixidors…)."],
+   ["Romànic","Estil artístic dels segles XI i XII: arcs de mig punt, murs gruixuts, finestres menudes i interiors foscos.","Sant Climent de Taüll"],
+   ["Gòtic","Estil artístic dels segles XIII al XV: arcs apuntats, voltes de creueria, arcbotants i grans vitralls. Interiors alts i lluminosos.","Notre-Dame de París, la Llotja de València"],
+   ["Arc de mig punt","Arc en forma de semicercle. És típic del romànic."],["Arc apuntat","Arc format per dos arcs que es troben en punta. És típic del gòtic."],["Mur gruixut","Paret molt ampla que aguanta el pes del sostre en el romànic. Per això les finestres són menudes."],["Finestra petita","En el romànic, les finestres eren menudes per no debilitar els murs. L'interior era fosc."],["Campanar","Torre de l'església on hi ha les campanes."],
+   ["Rosassa","Gran finestra rodona amb vitralls, sobre la porta principal de les esglésies gòtiques."],["Vitrall","Finestra feta amb vidres de colors que formen imatges. Deixa passar la llum."],["Arcbotant","Arc exterior que transmet el pes de la volta a un contrafort. Permet murs més prims i finestres grans."],["Pinacle","Remat en forma de piràmide estreta, típic del gòtic."],
+   ["Pesta negra","Epidèmia de pesta del 1348 que va matar una gran part de la població d'Europa."]],
+  hots:["Arc de mig punt","Mur gruixut","Campanar","Finestra petita","Arc apuntat","Rosassa","Vitrall","Arcbotant","Pinacle","Rei","Noblesa","Clergat","Camperols"],
+  view(w){lsDrawView(w,MV==="art"?art():pyr(),"Dibuix esquemàtic: toca un nom per a llegir què és.");const wr=w.querySelector(".acwrap");wr.insertAdjacentHTML("afterbegin",`<div class="seg acvsw"><button data-v="art" class="${MV==="art"?"on":""}">⛪ Romànic i gòtic</button><button data-v="pyr" class="${MV==="pyr"?"on":""}">👑 Piràmide feudal</button></div>`);wr.querySelectorAll(".acvsw button").forEach(b=>b.onclick=()=>{MV=b.dataset.v;lsSync(true);});},
+  onCard(k){const want=["Rei","Noblesa","Clergat","Camperols"].includes(k)?"pyr":["Arc de mig punt","Mur gruixut","Campanar","Finestra petita","Arc apuntat","Rosassa","Vitrall","Arcbotant","Pinacle"].includes(k)?"art":null;if(want&&want!==MV){MV=want;lsSync(true);LSV.hl=k;lsMark();}},
+  onQ(q){if(q&&q.hot){const want=["Rei","Noblesa","Clergat","Camperols"].includes(q.a)?"pyr":"art";if(want!==MV){MV=want;lsSync(true);}}},
+  sheetSvg:()=>art(),
+  games:[["rg","⛪ Romànic o gòtic?",()=>shuf([["Arc de mig punt","Romànic"],["Arc apuntat","Gòtic"],["Volta de canó","Romànic"],["Volta de creueria","Gòtic"],["Murs gruixuts i finestres menudes","Romànic"],["Grans vitralls de colors","Gòtic"],["Arcbotants","Gòtic"],["Interior fosc i recollit","Romànic"],["Interior alt i lluminós","Gòtic"],["Segles XI i XII","Romànic"],["Segles XIII al XV","Gòtic"],["Esglésies menudes en pobles i monestirs","Romànic"],["Grans catedrals a les ciutats","Gòtic"],["Sant Climent de Taüll","Romànic"],["Notre-Dame de París","Gòtic"],["La Llotja de València","Gòtic"]]).slice(0,10).map(([t,a])=>({t:`<b>${t}</b>: romànic o gòtic?`,o:["Romànic","Gòtic"],a}))],
+   ["pf","👑 Qui és qui a la societat feudal?",()=>shuf([["Treballaven la terra i pagaven impostos","Camperols"],["Resaven i guardaven la cultura als monestirs","Clergat"],["Lluitaven i defenien el territori","Noblesa"],["Estava al cim de la piràmide","Rei"],["Vivien en castells i tenien feus","Noblesa"],["Molts eren serfs i no podien abandonar la terra","Camperols"],["Copiaven llibres a mà","Clergat"],["Necessitava l'ajuda dels nobles per a governar","Rei"]]).map(([t,a])=>({t,o:["Rei","Noblesa","Clergat","Camperols"],a,term:a}))]]});
+}
+
+// ---------- Vocabulari nou per a 1r d'ESO ----------
+VOC.gfis={ic:"🌍",t:"Geografia física (1r ESO)",cur:["1e"],it:[
+["Continent","Gran extensió de terra envoltada d'oceans, com Àfrica o Amèrica."],["Oceà","Gran extensió d'aigua salada que separa els continents: Pacífic, Atlàntic, Índic, Àrtic i Antàrtic."],["Mar","Part de l'oceà més menuda, prop de la costa o envoltada de terra, com la Mediterrània."],
+["Relleu","Formes de la superfície terrestre: muntanyes, planes, valls…"],["Altitud","Altura d'un punt sobre el nivell de la mar."],["Riu","Corrent d'aigua continu que desemboca en un altre riu, en un llac o en la mar."],
+["Naixement","Lloc on comença un riu."],["Desembocadura","Lloc on un riu arriba a la mar, a un llac o a un altre riu."],["Afluent","Riu que desemboca en un altre riu més gran."],["Cabal","Quantitat d'aigua que porta un riu en un moment."],
+["Llac","Gran massa d'aigua envoltada de terra."],["Aigües subterrànies","Aigua que hi ha davall del terra i que forma els aqüífers."],
+["Temps atmosfèric","Estat de l'atmosfera en un lloc i un moment concrets: hui fa sol, demà plourà."],["Clima","Temps atmosfèric habitual d'un lloc durant molts anys (almenys 30)."],
+["Temperatura","Calor de l'aire. Es mesura en graus centígrads (°C) amb el termòmetre."],["Precipitació","Aigua que cau de l'atmosfera: pluja, neu o calamarsa. Es mesura en mil·límetres (mm) amb el pluviòmetre."],
+["Pressió atmosfèrica","Pes de l'aire sobre la superfície. Es mesura amb el baròmetre."],["Vent","Aire en moviment, que va de les zones d'altes pressions a les de baixes pressions."],
+["Anticicló","Zona d'altes pressions. Porta temps estable i sense pluja."],["Borrasca","Zona de baixes pressions. Porta núvols i pluja."],
+["Climograma","Gràfic que mostra la temperatura (línia) i la precipitació (barres) de cada mes d'un lloc."],
+["Atmosfera","Capa de gasos que envolta la Terra."],["Hidrosfera","Tota l'aigua de la Terra: oceans, rius, llacs, gel i aigües subterrànies."],["Litosfera","Capa sòlida i rocosa més externa de la Terra."],
+["Erosió","Desgast del relleu per l'acció de l'aigua, el vent o el gel."]]};
+VOC.pre={ic:"🦴",t:"Prehistòria (1r ESO)",cur:["1e"],it:[
+["Prehistòria","Etapa des de l'aparició dels primers humans fins a la invenció de l'escriptura (cap al 3200 aC)."],["Hominització","Procés d'evolució que va donar lloc a l'ésser humà actual."],["Homínid","Primat de la família dels humans que camina dret sobre dos peus."],["Bipedisme","Capacitat de caminar dret sobre dues cames."],
+["Paleolític","Primera i més llarga etapa de la Prehistòria. Els humans eren nòmades, caçadors i recol·lectors i feien eines de pedra tallada."],["Nòmada","Que no viu sempre al mateix lloc i es desplaça per a buscar aliment."],["Caçador-recol·lector","Persona que obté l'aliment caçant, pescant i arreplegant fruits i plantes."],
+["Neolític","Etapa en què apareixen l'agricultura i la ramaderia i els humans es fan sedentaris. Va començar al Pròxim Orient cap al 9000 aC."],["Sedentari","Que viu sempre al mateix lloc."],["Agricultura","Cultiu de la terra per a obtindre aliments."],["Ramaderia","Cria d'animals domèstics."],
+["Pedra polida","Tècnica del Neolític per a fer eines de pedra llises i tallants."],["Ceràmica","Recipients de fang cuit per a guardar i cuinar aliments."],["Edat dels Metalls","Última etapa de la Prehistòria: es comencen a treballar el coure, el bronze i el ferro."],
+["Megalit","Construcció feta amb pedres molt grans, com els dòlmens i els menhirs."],["Dolmen","Tomba col·lectiva feta amb grans pedres verticals i una de plana a dalt."],["Menhir","Gran pedra clavada verticalment a terra."],
+["Art rupestre","Pintures i gravats fets en coves i abrics de roca.","Altamira, la Valltorta"],["Venus paleolítica","Estatueta femenina del Paleolític, relacionada amb la fertilitat."],["Foc","Dominar el foc va permetre calfar-se, cuinar i defendre's dels animals."]]};
+ACTS.push(["📖","Vocabulari: Geografia física",["1e"],()=>{PLV.view="voc";PLV.th="gfis";PLV.vm="learn";renderPlay();},"gfis"],["📖","Vocabulari: Prehistòria",["1e"],()=>{PLV.view="voc";PLV.th="pre";PLV.vm="learn";renderPlay();},"pre"]);
+if(typeof AC!=="undefined"){VOC.acc={ic:"⛰️",t:"Accidents geogràfics",cur:["1e"],it:AC.filter(a=>a[1]&&a[3]).map(a=>[a[1],a[3]])};}
+// Mode nou al Test: continents
+M({id:"cont",g:"🌍 Món",nm:"🌐 Continents",ds:"Quin país és d'aquest continent? (ideal per a 1r)",scene:"world",filters:true,pool:worldPool,get:id=>byId[id],
+  mk:c=>{const oth=shuffle(worldPool().filter(x=>x.co!==c.co)).slice(0,3);const pre=/^[AÀÁEÈÉIÍOÒÓUÚ]/.test(c.co)?"d'":"de ";return {kind:"opt",text:`Quin d'aquests països és ${pre}<b>${c.co}</b>?`,opts:shuffle([c.nm,...oth.map(x=>x.nm)]),ans:c.nm,tgt:{L:"cty",id:c.id},info:`${esc(c.nm)} és ${pre}${c.co}. ${oth.map(x=>esc(x.nm)+": "+x.co).join(" · ")}`};}});
+{const m=MODES[MODES.length-1];m.key=m.key||(x=>x.id);MODE.cont=m;}
+
+// La data d'actualització no es mostra dins dels temes
+{const _u=UPD.geo;Object.defineProperty(UPD,"geo",{get:()=>lsCur()?undefined:_u});Object.defineProperty(UPD,"history",{get:()=>undefined});}
+
+// ===================== Jocs i test: vocabulari nou, errors, repte del dia, estreles =====================
+{const _pl=plLog;plLog=function(a,s,n){_pl.apply(this,arguments);try{const pct=Math.round(s/n*100);const m=a.match(/^(?:Quina va ser abans\?|Ordena-les) · (.+)$/);if(m){const k=Object.keys(HS_TL).find(k=>HS_TL[k].t===m[1]);if(k)progSet("tl:"+k,pct);}
+  const v=a.match(/^(?:Vocabulari|Relaciona) · (.+)$/);if(v){const k=Object.keys(VOC).find(k=>VOC[k].t===v[1]);if(k)progSet(k,pct);}}catch(_){}};}
+const VKEY={"Vocabulari: Economia":"eco","Vocabulari: Unió Europea":"ue","Vocabulari: Geografia d'Espanya (PAU)":"pau","Línia del temps: Prehistòria i Antiguitat":"tl:pre","Línia del temps: Edat Mitjana":"tl:med","Línia del temps: Edat Moderna":"tl:mod","Línia del temps: segles XIX i XX d'Espanya":"tl:s19","Accidents geogràfics (relleu i costes)":"acc"};
+ACTS.forEach(a=>{if(!a[4]&&VKEY[a[1]])a[4]=VKEY[a[1]];});
+// --- Vocabulari (nova versió)
+renderVoc=function(){const th=PLV.th,T=VOC[th],m=PLV.vm,c=PLV.cur;const ths=Object.entries(VOC).filter(([k,v])=>!c||v.cur.includes(c));
+  let h=`<button class="btn" id="plback">← Tornar</button><h2 style="margin:8px 0 4px">📖 Vocabulari</h2>${c?`<p class="small" style="margin:0">Temes de ${esc(curNm(c))} · <a href="#" id="plallc">vore tots</a></p>`:""}
+  <div style="margin:4px 0">${ths.map(([k,v])=>`<span class="chip go plth ${k===th?"on":""}" data-k="${k}">${v.ic} ${esc(v.t)} ${stars(k)?`<span class="stars">${"★".repeat(stars(k))}</span>`:""}</span>`).join("")}</div>
+  <div class="card" style="padding:8px 10px"><b>${T.ic} ${esc(T.t)}</b>${progBar(th)}</div>
+  <div class="seg" id="plvm" style="margin:6px 0">${[["learn","📚 Aprén"],["cards","🃏 Targetes"],["def","🎯 Quin terme és?"],["term","🔎 Què vol dir?"],["rel","🔗 Relaciona"],["print","🖨️ Fitxa"]].map(([v,t])=>`<button data-v="${v}" class="${m===v?"on":""}">${t}</button>`).join("")}</div><div id="plbody"></div>`;
+  side.innerHTML=h;const body=$("#plbody");
+  const re=()=>renderVoc();
+  if(m==="learn")body.innerHTML=T.it.map(([w,d])=>`<div class="card" style="margin:5px 0;padding:7px 9px"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(w)}</b>${sayBtn(w+". "+d)}</div><div class="small" style="margin-top:2px">${esc(d)}</div></div>`).join("");
+  else if(m==="cards"){if(!PLV.F||PLV.F.th!==th)PLV.F=fcNew(th);body.innerHTML=fcHtml(PLV.F);fcBind(body,PLV.F,re);}
+  else if(m==="def"||m==="term"){if(!PLV.Q||PLV.Q.th!==th||PLV.Q.m!==m){PLV.Q=lqNew(`${m==="def"?"Quin terme és?":"Què vol dir?"} · ${T.t}`,th,m==="def"?vqDef(th):vqTerm(th));PLV.Q.m=m;}body.innerHTML=lqHtml(PLV.Q);lqBind(body,PLV.Q,re,()=>{PLV.Q=null;re();});}
+  else if(m==="rel"){const old=side.innerHTML;if(!PLV.vg||PLV.vgTh!==th+"rel"){vocNew();PLV.vgTh=th+"rel";}_rvRel(body);}
+  $("#plback").onclick=()=>{PLV.view="menu";PLV.Q=null;PLV.F=null;renderPlay();};const al=$("#plallc");if(al)al.onclick=e=>{e.preventDefault();PLV.cur="";store.set("mapa_curs","");re();};
+  side.querySelectorAll(".plth").forEach(b=>b.onclick=()=>{PLV.th=b.dataset.k;PLV.Q=null;PLV.F=null;PLV.vgTh=null;re();});
+  side.querySelectorAll("#plvm button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="print"){printSheet(th);return;}PLV.vm=b.dataset.v;PLV.Q=null;PLV.vgTh=null;re();});};
+function _rvRel(body){const T=VOC[PLV.th],G=PLV.vg;const done=G.ok.length===G.it.length;
+  body.innerHTML=`<p class="small">Toca un terme i després la definició que li correspon.</p><div class="acrel"><div>${G.it.map((x,i)=>`<button class="acrb plrt ${G.ok.includes(i)?"ok":""} ${G.sel===i?"sel":""}" data-i="${i}">${esc(x[0])}</button>`).join("")}</div><div>${G.defs.map(i=>`<button class="acrb plrd ${G.ok.includes(i)?"ok":""} ${G.bad===i?"bad":""}" data-i="${i}"><span class="acrd">${esc(G.it[i][1])}</span></button>`).join("")}</div></div>${done?`<div class="card" style="margin-top:8px">👏 Fet! Errors: <b>${G.err}</b>.<br><button class="btn" id="plagain" style="margin-top:6px">🔄 Altres termes</button></div>`:""}`;
+  const ag=body.querySelector("#plagain");if(ag)ag.onclick=()=>{vocNew();renderVoc();};
+  body.querySelectorAll(".plrt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(G.ok.includes(i))return;G.sel=i;G.bad=null;renderVoc();});
+  body.querySelectorAll(".plrd").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(G.sel==null||G.ok.includes(i))return;if(i===G.sel){G.ok.push(i);knownAdd(PLV.th,G.it[i][0]);G.sel=null;G.bad=null;if(G.ok.length===G.it.length)plLog(`Relaciona · ${T.t}`,G.it.length,G.it.length+G.err);}else{G.bad=i;G.err++;}renderVoc();});}
+// --- Repte del dia
+const dToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+function seeded(seed){let a=seed>>>0;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function dailyQs(){const r=Math.random;let h=0;const k=dToday()+"|"+PLV.cur;for(const ch of k)h=(h*31+ch.charCodeAt(0))|0;Math.random=seeded(h);try{return exQ(PLV.cur).slice(0,5);}finally{Math.random=r;}}
+function dailyInfo(){const D=store.get("mapa_daily",{});const y=new Date(Date.now()-DAY);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");const streak=D.last===dToday()||D.last===ys?(D.streak||0):0;return {done:D.last===dToday(),ok:D.ok,streak,ys};}
+function renderDaily(){const Q=PLV.Q;side.innerHTML=`<button class="btn" id="plback">← Tornar</button><h2 style="margin:8px 0 4px">📅 Repte del dia</h2><p class="small" style="margin:0">5 preguntes noves cada dia${PLV.cur?" de "+esc(curNm(PLV.cur)):""}. Fes-lo cada dia per mantindre la ratxa 🔥.</p><div id="plbody"></div>`;
+  const body=$("#plbody");body.innerHTML=lqHtml(Q);lqBind(body,Q,()=>{if(Q.i>=Q.qs.length&&!Q._sv){Q._sv=1;const I=dailyInfo();const D=store.get("mapa_daily",{});if(D.last!==dToday()){D.streak=(D.last===I.ys?(D.streak||0):0)+1;D.last=dToday();D.ok=Q.ok;store.set("mapa_daily",D);}}renderDaily();if(Q.i>=Q.qs.length){const I=dailyInfo();body.insertAdjacentHTML("afterbegin",`<div class="card" style="text-align:center;margin-top:8px">🔥 Ratxa: <b>${I.streak} ${I.streak===1?"dia":"dies"}</b> seguits</div>`);const a=body.querySelector("#lqagain");if(a)a.style.display="none";}},()=>{});
+  $("#plback").onclick=()=>{PLV.view="menu";PLV.Q=null;renderPlay();};}
+// --- Repassa els errors
+function renderErr(){const Q=PLV.Q;side.innerHTML=`<button class="btn" id="plback">← Tornar</button><h2 style="margin:8px 0 4px">🧠 Repassa els errors</h2><p class="small" style="margin:0">Les preguntes que falles tornen d'ací a uns dies. Si les encertes diverses vegades seguides, desapareixen.</p><div id="plbody"></div>`;
+  const body=$("#plbody");if(!Q){body.innerHTML=`<div class="card" style="margin-top:8px">${errAll().length?`🎉 Hui no tens res per repassar. Tens ${errAll().length} preguntes guardades per als pròxims dies.`:"🎉 No tens cap error guardat. Fes jocs i exàmens i, si falles alguna pregunta, apareixerà ací."}</div>`;}
+  else{body.innerHTML=lqHtml(Q);lqBind(body,Q,renderErr,()=>{const d=errDue();PLV.Q=d.length?lqNew("Repàs d'errors",null,shuf(d).slice(0,10).map(e=>({t:e.t,o:shuf(e.o),a:e.a,x:e.x}))):null;renderErr();});}
+  $("#plback").onclick=()=>{PLV.view="menu";PLV.Q=null;renderPlay();};}
+{const _rp2=renderPlay;renderPlay=function(){
+  if(PLV.view==="daily")return renderDaily();if(PLV.view==="err")return renderErr();
+  const r=_rp2.apply(this,arguments);if(PLV.view!=="menu")return r;
+  const I=dailyInfo(),nd=errDue().length;
+  const v=$("#playv");if(v)v.insertAdjacentHTML("beforebegin",`<div class="card playcard" id="playd" style="border-left:6px solid #e67e22;margin-top:10px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0 0 4px">📅 Repte del dia</h3><span class="small">🔥 ${I.streak} ${I.streak===1?"dia":"dies"}</span></div><p class="small" style="margin:0">${I.done?`✅ Fet hui (${I.ok}/5). Torna demà!`:"5 preguntes diàries per a no perdre la pràctica."}</p></div>
+   <div class="card playcard" id="playe" style="border-left:6px solid #16a085;margin-top:10px"><h3 style="margin:0 0 4px">🧠 Repassa els errors ${nd?`<span class="pill" style="background:#e74c3c;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px">${nd}</span>`:""}</h3><p class="small" style="margin:0">${nd?`Tens ${nd} preguntes per repassar hui.`:"Les preguntes que falles tornaran ací uns dies després."}</p></div>`);
+  const d=$("#playd");if(d)d.onclick=()=>{if(dailyInfo().done){alert("Ja has fet el repte de hui. Torna demà!");return;}PLV.view="daily";PLV.Q=lqNew("Repte del dia",null,dailyQs());renderPlay();};
+  const e=$("#playe");if(e)e.onclick=()=>{const d=errDue();PLV.view="err";PLV.Q=d.length?lqNew("Repàs d'errors",null,shuf(d).slice(0,10).map(x=>({t:x.t,o:shuf(x.o),a:x.a,x:x.x}))):null;renderPlay();};
+  {const cc=$("#plcur");const h2=side.querySelector("h2");if(cc&&h2){const box=document.createElement("div");box.className="card";box.style.cssText="padding:8px 10px;margin-top:6px";box.innerHTML=`<b>🎒 Sóc de…</b> <span class="small" style="opacity:.7">(tria el teu curs i veuràs les activitats que et toquen)</span>`;box.appendChild(cc);h2.after(box);}}
+  side.querySelectorAll(".plact").forEach(b=>{const a=ACTS[+b.dataset.i];if(a&&a[4]){const s=b.querySelector(".hrbl b");if(s)s.insertAdjacentHTML("afterend"," "+starsH(a[4]));}});
+  return r;};}
 
 // ================= init =================
 wrap.classList.toggle("globe",isGlobe());makeProj();renderLayersBar();renderConts();bindInteraction();layout();recolor();renderLegend();renderWelcome();
