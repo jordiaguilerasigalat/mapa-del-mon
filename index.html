@@ -311,6 +311,8 @@ body.dark #lsview,body.dark #lsview .lsmap{background:#16202b}body.dark #lsview 
 .mdt{font:800 18px Georgia,serif;fill:#4a3c31}.mdp{font:800 22px system-ui;fill:#17202a}.mds{font:600 14px system-ui;fill:#4a3c31}
 #plcur .chip.on,.plth.on,.chip.go.on{background:#1f5f8b!important;color:#fff!important;border-color:#1f5f8b!important;box-shadow:0 0 0 2px rgba(31,95,139,.25)}#plcur .chip.on:before{content:"✓ "}body.dark #plcur .chip.on,body.dark .plth.on{background:#f4d03f!important;color:#17202a!important;border-color:#f4d03f!important}
 #updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:10001;background:#173a5e;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.35);font-weight:700;display:flex;gap:10px;align-items:center;max-width:92vw}#updbar .btn{background:#f4d03f;color:#17202a}@media (min-width:821px){#updbar{bottom:20px}}
+#fbar{position:absolute;left:6px;right:64px;bottom:6px;z-index:40;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:6px 6px 4px}#fbar .fbarh{font:600 12px system-ui;color:#566573;margin:0 4px 4px}#fbar #fchips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;-webkit-overflow-scrolling:touch;max-height:none!important}#fbar .fchip{flex:0 0 auto;white-space:nowrap;margin:0}body.dark #fbar{background:rgba(22,32,43,.97)}body.dark #fbar .fbarh{color:#aab7b8}
+#mstrip{position:absolute;left:6px;right:64px;bottom:6px;z-index:40;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:6px 6px 4px}#mstrip .fbarh{font:600 12px system-ui;color:#566573;margin:0 4px 4px}#mstrip .mschips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;padding-bottom:4px;max-height:none!important;margin:0}#mstrip .mschips>*{flex:0 0 auto;white-space:nowrap}#mstrip .mschips h3,#mstrip .mschips .small{display:none}body.dark #mstrip{background:rgba(22,32,43,.97)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -4749,7 +4751,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropi
   if(reg.waiting||reg.installing)watch(reg.installing||reg.waiting);reg.addEventListener("updatefound",()=>watch(reg.installing));
   const chk=()=>{reg.update().catch(()=>{});};setTimeout(chk,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});setInterval(chk,30*60*1000);
 }).catch(()=>{});});}
-const APP_VER="8 de des. del 2026, 08:33";
+const APP_VER="8 de des. del 2026, 17:29";
 
 // ===== Zoom universal (dibuixos i gràfics, també al mòbil) =====
 function zoomable(box,el){if(el._zm)return;const S={k:1,x:0,y:0};el._zm=S;el.style.transformOrigin="0 0";el.style.touchAction="none";box.style.overflow="hidden";box.style.position=box.style.position||"relative";
@@ -5526,6 +5528,26 @@ function renderErr(){const Q=PLV.Q;side.innerHTML=`<button class="btn" id="plbac
   side.querySelectorAll(".plact").forEach(b=>{const a=ACTS[+b.dataset.i];if(a&&a[4]){const s=b.querySelector(".hrbl b");if(s)s.insertAdjacentHTML("afterend"," "+starsH(a[4]));}});
   return r;};}
 UPD.explore="Versió de l'aplicació: "+APP_VER;
+
+// ===== Omple el mapa al mòbil: noms en una tira damunt del mapa =====
+function fillBarSync(){const old=$("#fbar");const inSide=side.querySelector("#fchips");const mob=innerWidth<=820;
+  if(!mob||!inSide||!game||game.done||game.sol||game.mode!=="drag"){if(old&&(!inSide||!mob))old.remove();if(inSide)inSide.style.display="";return;}
+  let bar=old;if(!bar){bar=document.createElement("div");bar.id="fbar";bar.innerHTML=`<div class="fbarh">👆 Arrossega o toca un nom i després el seu requadre</div>`;$("#mapwrap").appendChild(bar);}
+  const cur=bar.querySelector("#fchips");if(cur&&cur!==inSide)cur.remove();bar.appendChild(inSide);inSide.style.maxHeight="";renderFillChips();}
+{const _rf=renderFill;renderFill=function(){const r=_rf.apply(this,arguments);fillBarSync();return r;};}
+{const _fc=fillCleanup;fillCleanup=function(){const b=$("#fbar");if(b)b.remove();return _fc.apply(this,arguments);};}
+{const _gm=renderGamesMenu;renderGamesMenu=function(){const b=$("#fbar");if(b)b.remove();return _gm.apply(this,arguments);};}
+{const _st8=setTab;setTab=function(){const b=$("#fbar");if(b)b.remove();return _st8.apply(this,arguments);};}
+addEventListener("resize",()=>{if($("#fbar")||side.querySelector("#fchips"))fillBarSync();});
+// La mateixa tira per als jocs de col·locar noms (accidents d'Espanya i conflictes)
+function mstrip(sel){const mob=innerWidth<=820;const first=side.querySelector(sel);let st=$("#mstrip");
+  if(!mob||!first){if(st)st.remove();return;}
+  if(!st){st=document.createElement("div");st.id="mstrip";st.className="fbarlike";st.innerHTML=`<div class="fbarh">👆 Arrossega o toca un nom i després el seu lloc al mapa</div>`;$("#mapwrap").appendChild(st);}
+  const box=first.parentElement;const old=st.querySelector(".mschips");if(old&&old!==box)old.remove();box.classList.add("mschips");st.appendChild(box);}
+{const _as=agSide;agSide=function(){const r=_as.apply(this,arguments);mstrip(".agdrag");return r;};}
+{const _cs=cfSide;cfSide=function(){const r=_cs.apply(this,arguments);mstrip(".cfdrag");return r;};}
+{const _st9=setTab;setTab=function(){const b=$("#mstrip");if(b)b.remove();return _st9.apply(this,arguments);};}
+{const _gm2=renderGamesMenu;renderGamesMenu=function(){const b=$("#mstrip");if(b)b.remove();return _gm2.apply(this,arguments);};}
 
 // ================= init =================
 wrap.classList.toggle("globe",isGlobe());makeProj();renderLayersBar();renderConts();bindInteraction();layout();recolor();renderLegend();renderWelcome();
