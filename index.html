@@ -310,6 +310,7 @@ body.dark #lsview,body.dark #lsview .lsmap{background:#16202b}body.dark #lsview 
 .hxlegend span{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:2px}
 .mdt{font:800 18px Georgia,serif;fill:#4a3c31}.mdp{font:800 22px system-ui;fill:#17202a}.mds{font:600 14px system-ui;fill:#4a3c31}
 #plcur .chip.on,.plth.on,.chip.go.on{background:#1f5f8b!important;color:#fff!important;border-color:#1f5f8b!important;box-shadow:0 0 0 2px rgba(31,95,139,.25)}#plcur .chip.on:before{content:"✓ "}body.dark #plcur .chip.on,body.dark .plth.on{background:#f4d03f!important;color:#17202a!important;border-color:#f4d03f!important}
+#updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:10001;background:#173a5e;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.35);font-weight:700;display:flex;gap:10px;align-items:center;max-width:92vw}#updbar .btn{background:#f4d03f;color:#17202a}@media (min-width:821px){#updbar{bottom:20px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -4742,7 +4743,13 @@ const MON=[["spain","🇪🇸","Espanya"],["conflicts","⚔️","Conflictes"],["
 {const _a=hrClose;hrClose=function(){_a.apply(this,arguments);const w=$("#hrview");if(w)w.innerHTML="";HRV.cp=null;};}
 {const _b=hsClose;hsClose=function(){_b.apply(this,arguments);const w=$("#hsview");if(w)w.innerHTML="";HSV.cp=null;};}
 {const _c=ggClose;ggClose=function(){_c.apply(this,arguments);const w=$("#ggview");if(w)w.innerHTML="";GGV.cp=null;};}
-if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname)){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname)){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+  const show=()=>{if($("#updbar"))return;const b=document.createElement("div");b.id="updbar";b.innerHTML='🔄 Hi ha una versió nova de l\'aplicació. <button class="btn">Actualitza ara</button>';document.body.appendChild(b);b.querySelector("button").onclick=()=>location.reload();};
+  const watch=w=>{if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="activated"&&hadCtl)show();});};const hadCtl=!!navigator.serviceWorker.controller;
+  if(reg.waiting||reg.installing)watch(reg.installing||reg.waiting);reg.addEventListener("updatefound",()=>watch(reg.installing));
+  const chk=()=>{reg.update().catch(()=>{});};setTimeout(chk,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});setInterval(chk,30*60*1000);
+}).catch(()=>{});});}
+const APP_VER="8 de des. del 2026, 08:33";
 
 // ===== Zoom universal (dibuixos i gràfics, també al mòbil) =====
 function zoomable(box,el){if(el._zm)return;const S={k:1,x:0,y:0};el._zm=S;el.style.transformOrigin="0 0";el.style.touchAction="none";box.style.overflow="hidden";box.style.position=box.style.position||"relative";
@@ -5518,6 +5525,7 @@ function renderErr(){const Q=PLV.Q;side.innerHTML=`<button class="btn" id="plbac
   {const cc=$("#plcur");const h2=side.querySelector("h2");if(cc&&h2){const box=document.createElement("div");box.className="card";box.style.cssText="padding:8px 10px;margin-top:6px";box.innerHTML=`<b>🎒 Sóc de…</b> <span class="small" style="opacity:.7">(tria el teu curs i veuràs les activitats que et toquen)</span>`;box.appendChild(cc);if(PLV.cur)box.insertAdjacentHTML("beforeend",`<div class="small" style="margin-top:6px">✅ Curs triat: <b>${esc(curNm(PLV.cur))}</b>. El repte del dia, l'examen i el vocabulari seran d'aquest curs. <a href="#" id="plgoacts">Vore les activitats ↓</a></div>`);h2.after(box);const ga=$("#plgoacts");if(ga)ga.onclick=e=>{e.preventDefault();const t=[...side.querySelectorAll("h3")].find(h=>/Centre d'activitats/.test(h.textContent));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});};}}
   side.querySelectorAll(".plact").forEach(b=>{const a=ACTS[+b.dataset.i];if(a&&a[4]){const s=b.querySelector(".hrbl b");if(s)s.insertAdjacentHTML("afterend"," "+starsH(a[4]));}});
   return r;};}
+UPD.explore="Versió de l'aplicació: "+APP_VER;
 
 // ================= init =================
 wrap.classList.toggle("globe",isGlobe());makeProj();renderLayersBar();renderConts();bindInteraction();layout();recolor();renderLegend();renderWelcome();
