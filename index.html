@@ -313,6 +313,7 @@ body.dark #lsview,body.dark #lsview .lsmap{background:#16202b}body.dark #lsview 
 #updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:10001;background:#173a5e;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.35);font-weight:700;display:flex;gap:10px;align-items:center;max-width:92vw}#updbar .btn{background:#f4d03f;color:#17202a}@media (min-width:821px){#updbar{bottom:20px}}
 #fbar{position:absolute;left:6px;right:64px;bottom:6px;z-index:40;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:6px 6px 4px}#fbar .fbarh{font:600 12px system-ui;color:#566573;margin:0 4px 4px}#fbar #fchips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;-webkit-overflow-scrolling:touch;max-height:none!important}#fbar .fchip{flex:0 0 auto;white-space:nowrap;margin:0}body.dark #fbar{background:rgba(22,32,43,.97)}body.dark #fbar .fbarh{color:#aab7b8}
 #mstrip{position:absolute;left:6px;right:64px;bottom:6px;z-index:40;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:6px 6px 4px}#mstrip .fbarh{font:600 12px system-ui;color:#566573;margin:0 4px 4px}#mstrip .mschips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;padding-bottom:4px;max-height:none!important;margin:0}#mstrip .mschips>*{flex:0 0 auto;white-space:nowrap}#mstrip .mschips h3,#mstrip .mschips .small{display:none}body.dark #mstrip{background:rgba(22,32,43,.97)}
+#fbar #fchips,#mstrip .mschips{touch-action:pan-x;overscroll-behavior-x:contain}#fbar .fchip,#mstrip .mschips>*{touch-action:pan-x!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -1848,7 +1849,7 @@ function fillDragStart(e,ch){e.preventDefault();const id=ch.dataset.cid;const x0
   const up=ev=>{window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);if(ghost)ghost.remove();ch.style.opacity="";if(over)over.classList.remove("over");
     if(!moved){game.selChip=game.selChip===id?null:id;renderFillChips();return;}
     if(over)fillTryDrop(id,over);};
-  window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);}
+  window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",()=>{window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);if(ghost)ghost.remove();ch.style.opacity="";if(over)over.classList.remove("over");},{once:true});}
 function renderFill(){const g=game;const n=g.items.length,k=Object.keys(g.ok).length;
   const where=g.world?(g.scope==="Tot"?"Tot el món":g.scope):g.lv==="mun"?SPAIN.com[g.scope].nm:(fillScopes(g.lv).find(x=>x[0]===g.scope)||[0,""])[1];
   side.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn sec small" id="gb">← Jocs</button><span class="small">${g.mode==="drag"?"😊 Fàcil":"🔥 Difícil"}</span></div>
@@ -2842,7 +2843,7 @@ function agDragBind(el){const i=+el.dataset.i;let ghost=null,sx=0,sy=0,moved=fal
       if(ghost){ghost.remove();ghost=null;el.style.opacity="";}try{getSelection().removeAllRanges();}catch(_){}
       if(moved){const t=agTarget(ev.clientX,ev.clientY);AGV.hl=null;if(t!=null)agTry(i,t);else agRefresh();}
       else{AGV.sel=AGV.sel===i?null:i;if(AGV.sel!=null&&AGV.hl!=null&&!AGV.done[AGV.hl]){const t=AGV.hl;agTry(i,t);return;}agSide(true);if(AGV.sel!=null)agMsg("Ara toca el número on va «"+AG[i].n+"»");}};
-    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);});}
+    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);if(ghost){ghost.remove();ghost=null;}el.style.opacity="";},{once:true});});}
 function agTarget(x,y){if(!AGV.badges)return null;let best=null,bd=30*30;AGV.badges.each(function(d){if(AGV.done[d.i])return;const c=this.querySelector(".agbc");if(!c)return;const r=c.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const dd=(cx-x)**2+(cy-y)**2;if(dd<bd){bd=dd;best=d.i;}});return best;}
 // tancar en canviar de pestanya
 {const _st=setTab;setTab=function(t){if(AGV.on&&t!==AGV.tab)agClose(true);else if(AGV.on&&t===AGV.tab){agClose(true);}return _st.apply(this,arguments);};}
@@ -3248,7 +3249,7 @@ function cfDragBind(el){const i=+el.dataset.i;let ghost=null,sx=0,sy=0,moved=fal
       if(ghost){ghost.remove();ghost=null;el.style.opacity="";}try{getSelection().removeAllRanges();}catch(_){}
       if(moved){const t=cfTarget(ev.clientX,ev.clientY);CFV.hl=null;if(t!=null)cfTry(i,t);else cfRefresh();}
       else{CFV.sel=CFV.sel===i?null:i;if(CFV.sel!=null&&CFV.hl!=null&&!CFV.done[CFV.hl]){cfTry(i,CFV.hl);return;}cfSide(true);if(CFV.sel!=null)cfMsg("Ara toca el número on va «"+cfData()[i].n+"»");}};
-    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);});}
+    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);if(ghost){ghost.remove();ghost=null;}el.style.opacity="";},{once:true});});}
 function cfTarget(x,y){if(!CFV.badges)return null;let best=null,bd=26*26;CFV.badges.each(function(d){if(CFV.done[d.i0])return;const r=this.querySelector(".agbc").getBoundingClientRect();const dd=(r.left+r.width/2-x)**2+(r.top+r.height/2-y)**2;if(dd<bd){bd=dd;best=d.i0;}});return best;}
 {const _st2=setTab;setTab=function(t){if(CFV.on&&t!=="conflicts")cfClose();const r=_st2.apply(this,arguments);if(t==="conflicts")cfOpen();return r;};}
 
@@ -4751,7 +4752,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropi
   if(reg.waiting||reg.installing)watch(reg.installing||reg.waiting);reg.addEventListener("updatefound",()=>watch(reg.installing));
   const chk=()=>{reg.update().catch(()=>{});};setTimeout(chk,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});setInterval(chk,30*60*1000);
 }).catch(()=>{});});}
-const APP_VER="8 de des. del 2026, 17:29";
+const APP_VER="8 de des. del 2026, 17:37";
 
 // ===== Zoom universal (dibuixos i gràfics, també al mòbil) =====
 function zoomable(box,el){if(el._zm)return;const S={k:1,x:0,y:0};el._zm=S;el.style.transformOrigin="0 0";el.style.touchAction="none";box.style.overflow="hidden";box.style.position=box.style.position||"relative";
@@ -5548,6 +5549,7 @@ function mstrip(sel){const mob=innerWidth<=820;const first=side.querySelector(se
 {const _cs=cfSide;cfSide=function(){const r=_cs.apply(this,arguments);mstrip(".cfdrag");return r;};}
 {const _st9=setTab;setTab=function(){const b=$("#mstrip");if(b)b.remove();return _st9.apply(this,arguments);};}
 {const _gm2=renderGamesMenu;renderGamesMenu=function(){const b=$("#mstrip");if(b)b.remove();return _gm2.apply(this,arguments);};}
+addEventListener("pointercancel",()=>{document.querySelectorAll(".fghost,.agghost,.cfghost").forEach(g=>g.remove());document.querySelectorAll("#fbar .fchip,#mstrip .mschips>*").forEach(c=>c.style.opacity="");},true);
 
 // ================= init =================
 wrap.classList.toggle("globe",isGlobe());makeProj();renderLayersBar();renderConts();bindInteraction();layout();recolor();renderLegend();renderWelcome();
