@@ -1048,6 +1048,7 @@ function doPick(x){sugg.style.display="none";q.value="";q.blur();if(quiz&&quiz.r
 // ================= tabs =================
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function setTab(t,silent){
+  if(!silent&&t!==tab)comptaVisita("mapa/"+t);
   $("#q").placeholder=t==="spain"?"🔎 Busca un poble, comarca, comunitat, riu…":"🔎 Busca un país, ciutat, poble, riu…";
   if(quiz&&quiz.running&&t!=="quiz"){stopQuiz();}
   if(t!=="quiz")quiz=null;
@@ -1495,6 +1496,7 @@ function prepareScene(md){
 }
 function startQuiz(){
   store.set("mapa_setup",setup);
+  comptaVisita("mapa/test/"+(setup.multi&&mixModes().length>1?"barreja":setup.mode));
   if(setup.multi&&mixModes().length>1){let p=mixItems();if(!p.length){toast("No hi ha elements per a aquesta combinació");return;}if(setup.fmt==="normal"&&setup.n)p=p.slice(0,setup.n);
     quiz={md:null,mixed:true,curMid:null,items:p,qs:[],i:0,ok:0,errors:[],t0:Date.now(),running:true,colors:{},crono:setup.fmt==="crono",players:setup.players,names:setup.names.slice(0,setup.players),scores:Array(setup.players).fill(0),turn:0};
     if(quiz.crono){quiz.ctime=setup.ctime||60;quiz.end=Date.now()+quiz.ctime*1000;quiz.tick=setInterval(()=>{const left=Math.max(0,quiz.end-Date.now());const t=$("#tmr");if(t)t.style.width=(left/(quiz.ctime*10))+"%";const s=$("#tsec");if(s)s.textContent=Math.ceil(left/1000)+" s";if(left<=0){clearInterval(quiz.tick);endQuiz();}},250);}
@@ -1507,8 +1509,11 @@ function startQuiz(){
   if(quiz.crono){quiz.ctime=setup.ctime||60;quiz.end=Date.now()+quiz.ctime*1000;quiz.tick=setInterval(()=>{const left=Math.max(0,quiz.end-Date.now());const t=$("#tmr");if(t)t.style.width=(left/(quiz.ctime*10))+"%";const s=$("#tsec");if(s)s.textContent=Math.ceil(left/1000)+" s";if(left<=0){clearInterval(quiz.tick);endQuiz();}},250);}
   nextQ(true);
 }
+/* comptador de visites privat (visites.js): només el nom de la secció */
+let visUlt="";function comptaVisita(n){if(n===visUlt)return;visUlt=n;try{if(window.visita)visita(n)}catch(e){}}
 function md0zoom(){return "focussel";}
 function startReview(keys){
+  comptaVisita("mapa/test/repas-errades");
   quizBarOpen=false;setTimeout(()=>{if(esReady)renderEsBar();},50);
   const items=shuffle(keys).slice(0,20);
   quiz={md:null,review:true,items,qs:[],i:0,ok:0,errors:[],t0:Date.now(),running:true,colors:{},players:1,names:[""],scores:[0],turn:0};
@@ -1683,7 +1688,7 @@ function bindGameInput(onPick){const i=$("#gq"),s=$("#gs");let res=[],ix=0;
   i.oninput=()=>{const v=norm(i.value.trim());if(!v){s.style.display="none";return;}res=ALLC.filter(c=>norm(c.nm).includes(v)).sort((a,b)=>(norm(a.nm).startsWith(v)?0:1)-(norm(b.nm).startsWith(v)?0:1)).slice(0,8);ix=0;s.innerHTML=res.map((c,k)=>`<div data-k="${k}" class="${k===0?"sel":""}">${c.f} ${esc(c.nm)}</div>`).join("")||`<div class="small">Cap país</div>`;s.style.display="block";};
   i.onkeydown=e=>{if(e.key==="Enter"&&res[ix]){s.style.display="none";i.value="";onPick(res[ix].id);}else if(e.key==="ArrowDown"){ix=Math.min(ix+1,res.length-1);[...s.children].forEach((d,k)=>d.classList.toggle("sel",k===ix));}else if(e.key==="ArrowUp"){ix=Math.max(ix-1,0);[...s.children].forEach((d,k)=>d.classList.toggle("sel",k===ix));}};
   s.onclick=e=>{const d=e.target.closest("[data-k]");if(d){s.style.display="none";i.value="";onPick(res[+d.dataset.k].id);}};setTimeout(()=>i.focus(),50);}
-function startGloble(daily,rep){
+function startGloble(daily,rep){comptaVisita("mapa/joc/pais-misterios");
   const pool=GPOOL();const t=today();let saved=daily&&!rep?store.get("mapa_daily_globle",{}):{};
   const target=daily?pool[hashStr(t+"globle")%pool.length].id:pick(pool).id;
   game={kind:"globle",daily:daily&&!rep,rep:!!rep,target,guesses:[],cols:{},done:false,won:false,max:gMax};
@@ -1712,7 +1717,7 @@ function renderGloble(){
 function cent(id){const f=featBy[id];return f?d3.geoCentroid(f):byId[id].capC;}
 function bearing(a,b){const r=Math.PI/180;const y=Math.sin((b[0]-a[0])*r)*Math.cos(b[1]*r);const x=Math.cos(a[1]*r)*Math.sin(b[1]*r)-Math.sin(a[1]*r)*Math.cos(b[1]*r)*Math.cos((b[0]-a[0])*r);return (Math.atan2(y,x)/r+360)%360;}
 const ARROWS=["⬆️","↗️","➡️","↘️","⬇️","↙️","⬅️","↖️"];
-function startSil(daily,rep){
+function startSil(daily,rep){comptaVisita("mapa/joc/silueta");
   const pool=WPOOL();const t=today();const saved=daily&&!rep?store.get("mapa_daily_silueta",{}):{};
   const target=daily?pool[hashStr(t+"silueta")%pool.length].id:pick(pool).id;
   game={kind:"sil",daily:daily&&!rep,rep:!!rep,target,guesses:[],cols:{},done:false,won:false};
@@ -2109,7 +2114,7 @@ function rngOf(seed){let a=seed>>>0;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math
 function nbDist(src){const d={[src]:0};const q=[src];while(q.length){const x=q.shift();for(const y of byId[x].nb){if(byId[y]&&d[y]==null){d[y]=d[x]+1;q.push(y);}}}return d;}
 const TPOOL=()=>COUNTRIES.filter(c=>c.nb.length&&featBy[c.id]&&c.pop>=0.5).sort((a,b)=>a.id.localeCompare(b.id));
 function travlePair(rng){const P=TPOOL();for(let t=0;t<800;t++){const a=P[Math.floor(rng()*P.length)];const d=nbDist(a.id);const cs=Object.keys(d).filter(k=>d[k]>=3&&d[k]<=6&&featBy[k]&&byId[k].pop>=0.5).sort();if(cs.length)return [a.id,cs[Math.floor(rng()*cs.length)]];}return ["FRA","POL"];}
-function startTravle(daily,rep){const t=today();const [a,b]=travlePair(daily?rngOf(hashStr(t+"travle")):Math.random);const dA_=nbDist(a),dB_=nbDist(b);const D=dA_[b];
+function startTravle(daily,rep){comptaVisita("mapa/joc/cami");const t=today();const [a,b]=travlePair(daily?rngOf(hashStr(t+"travle")):Math.random);const dA_=nbDist(a),dB_=nbDist(b);const D=dA_[b];
   game={kind:"travle",daily:daily&&!rep,rep:!!rep,a,b,D,dA:dA_,dB:dB_,guesses:[],cols:{},done:false,won:false,max:D-1+4,hints:0};
   if(daily&&!rep){const s=store.get("mapa_daily_travle",{});if(s.date===t&&s.a===a){game.guesses=s.guesses||[];game.done=!!s.done;game.won=!!s.won;game.hints=s.hints||0;}}
   travleCols();recolor();
@@ -2145,7 +2150,7 @@ const HLCATS={
  ccaa:{nm:"🇪🇸 Població de les comunitats",q:"té més o menys habitants que",items:()=>Object.entries(SPAIN.ccaa).filter(([k,c])=>c.pop).map(([k,c])=>({id:"c"+k,nm:c.nm,f:"🇪🇸",v:c.pop})),fmt:v=>fmtPop(v)}};
 let hlCat=store.get("mapa_hl_cat","pop");
 function hlNext(){const g=game;let b,t=0;do{b=pick(g.pool);t++;}while(t<200&&(b.id===g.A.id||g.used.has(b.id)||Math.abs(b.v-g.A.v)/Math.max(b.v,g.A.v)<.06));g.used.add(b.id);g.B=b;g.shown=false;}
-function startHL(cat){hlCat=cat||hlCat;store.set("mapa_hl_cat",hlCat);const C=HLCATS[hlCat];const pool=C.items();game={kind:"hl",cat:hlCat,pool,A:pick(pool),score:0,done:false,cols:{},used:new Set()};game.used.add(game.A.id);hlNext();hlCols();renderHL();}
+function startHL(cat){comptaVisita("mapa/joc/mes-o-menys");hlCat=cat||hlCat;store.set("mapa_hl_cat",hlCat);const C=HLCATS[hlCat];const pool=C.items();game={kind:"hl",cat:hlCat,pool,A:pick(pool),score:0,done:false,cols:{},used:new Set()};game.used.add(game.A.id);hlNext();hlCols();renderHL();}
 function hlCols(){const g=game;g.cols={};if(g.A.cty)g.cols[g.A.id]="#3b6fb6";if(g.B&&g.B.cty)g.cols[g.B.id]=g.shown?(g.lastOk?"#2e9e5b":"#d64541"):"#f0a830";recolor();}
 function hlAnswer(more){const g=game;if(g.shown||g.done)return;const ok=more?g.B.v>g.A.v:g.B.v<g.A.v;g.shown=true;g.lastOk=ok;hlCols();
   if(ok){g.score++;if(g.score>=10)award("moremenys");const rec=store.get("mapa_hl_rec",{});if(!rec[g.cat]||g.score>rec[g.cat]){rec[g.cat]=g.score;store.set("mapa_hl_rec",rec);}renderHL();setTimeout(()=>{if(game===g){g.A=g.B;hlNext();hlCols();renderHL();}},1300);}
@@ -2343,7 +2348,7 @@ function tripSteps(o,c){const S=[];const others=COUNTRIES.filter(x=>x!==c);const
   const nb=c.nb.filter(x=>byId[x]);if(nb.length){const r=byId[pick(nb)];S.push({ic:"🚗",k:"Escapada",q:`Ens sobra un dia. A quin d'aquests països podem anar <b>per terra</b>?`,ans:r.nm,opts:shuffle([r.nm].concat(shuffle(COUNTRIES.filter(x=>x!==c&&!c.nb.includes(x.id)&&x.co===c.co).concat(shuffle(COUNTRIES).slice(0,5)).filter(x=>x!==c&&!c.nb.includes(x.id))).map(x=>x.nm).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3))),info:`Fa frontera amb: ${nb.map(x=>byId[x].nm).join(", ")}.`});}
   S.forEach(s=>{if(!s.opts.includes(s.ans))s.opts[s.opts.length-1]=s.ans;s.opts=s.k==="Durada del viatge"||s.k==="Vacunes"||s.k==="Temps"?s.opts:shuffle(s.opts);});
   return {S,km};}
-function startTrip(from,to){const o=byId[from],c=byId[to];const {S,km}=tripSteps(o,c);
+function startTrip(from,to){comptaVisita("mapa/joc/viatge");const o=byId[from],c=byId[to];const {S,km}=tripSteps(o,c);
   game={kind:"trip",o,c,S,km,i:0,ok:0,ans:[],cols:{[o.id]:"#3b6fb6",[c.id]:"#f0a830"},done:false};recolor();
   d3.selectAll(".flightln").remove();if(!isGlobe()){root.insert("path",()=>gPhys.node()).attr("class","flightln").attr("d",path({type:"LineString",coordinates:[o.capC,c.capC]})).attr("fill","none").attr("stroke","#173a5e").attr("stroke-width",2.5).attr("stroke-dasharray","6 5").attr("vector-effect","non-scaling-stroke").style("pointer-events","none");
     zoomToBounds(path.bounds({type:"FeatureCollection",features:[featBy[o.id],featBy[c.id]].filter(Boolean)}),6);}else zoomToCountry(c.id);
@@ -4752,7 +4757,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropi
   if(reg.waiting||reg.installing)watch(reg.installing||reg.waiting);reg.addEventListener("updatefound",()=>watch(reg.installing));
   const chk=()=>{reg.update().catch(()=>{});};setTimeout(chk,3000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});setInterval(chk,30*60*1000);
 }).catch(()=>{});});}
-const APP_VER="8 de des. del 2026, 17:37";
+const APP_VER="10 de des. del 2026, 11:00";
 
 // ===== Zoom universal (dibuixos i gràfics, també al mòbil) =====
 function zoomable(box,el){if(el._zm)return;const S={k:1,x:0,y:0};el._zm=S;el.style.transformOrigin="0 0";el.style.touchAction="none";box.style.overflow="hidden";box.style.position=box.style.position||"relative";
@@ -5559,5 +5564,6 @@ if(window.speechSynthesis){try{speechSynthesis.getVoices();}catch(e){}}
 })();
 </script>
 <div id="printarea"></div>
+<script defer src="visites.js"></script>
 </body>
 </html>
