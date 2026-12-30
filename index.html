@@ -886,11 +886,11 @@ function locScale(){const k=esK,z=esK/12;const qOn=quiz&&quiz.running&&["loc","l
 }
 const ES_NM_DEF={ccaa:{ccaa:1},prov:{prov:1},com:{com:1},mun:{}};
 let esNames=Object.assign({},ES_NM_DEF,store.get("mapa_esnoms",{}));
-const esNm=k=>!!(esNames[esLevel]||{})[k];
+let esNm=k=>!!(esNames[esLevel]||{})[k];
 function esLabelsData(){
   const L=[];
   if(esNm("ccaa"))Object.entries(SPAIN.ccaa).forEach(([id,c])=>c.c&&L.push({p:c.c,t:c.nm,reg:"ccaa"}));
-  if(esNm("prov"))Object.entries(SPAIN.prov).forEach(([id,c])=>c.c&&L.push({p:c.c,t:c.nm,reg:"prov"}));
+  if(esNm("prov")){Object.entries(SPAIN.prov).forEach(([id,c])=>c.c&&L.push({p:c.c,t:c.nm,reg:"prov"}));for(let i=L.length-1;i>=0;i--){const a=L[i];if(a.reg!=="ccaa")continue;if(L.some(b=>b.reg==="prov"&&(Math.abs(b.p[0]-a.p[0])<.35&&Math.abs(b.p[1]-a.p[1])<.35||b.t===a.t)))L.splice(i,1);}}
   if(esNm("cap")){if(esLevel==="ccaa")Object.entries(SPAIN.ccaa).forEach(([id,c])=>c.cp&&L.push({p:c.cp,t:c.cap.split(" (")[0].split(" i ")[0],cap:true}));
     else Object.entries(SPAIN.prov).forEach(([id,c])=>c.cp&&L.push({p:c.cp,t:c.cap,cap:true,big:1}));}
   if(esNm("com"))esCom.forEach(f=>{const c=SPAIN.com[f.id];L.push({p:d3.geoCentroid(f),t:c.nm.replace(/^(l'|la |el |els |les )/,""),com:true});});
@@ -5651,6 +5651,41 @@ function agSet(s){if(AGSET==="es")AG_ES.cats=AGV.cats;else AG_EUS.cats=AGV.cats;
  const _ew2=renderEsWelcome;renderEsWelcome=function(){const r=_ew2.apply(this,arguments);try{bind();}catch(e){}return r;};}
 {const _ao=agOpen;agOpen=function(mode){const r=_ao.apply(this,arguments);return r;};}
 ACTS.push(["🌍","Accidents geogràfics d'Europa",["1e","2e"],()=>{setTab("games");setTimeout(()=>{agSet("eu");agOpen("vore");},120);}]);
+
+// ===== Nivells d'Espanya i capes del món: anar directe i oferir jocs =====
+// Els noms del mapa d'Espanya són comuns a tots els nivells (canviar de nivell no desmarca res)
+if(!esNames.g){esNames.g={};["cap","mun"].forEach(k=>{if((esNames[esLevel]||{})[k])esNames.g[k]=1;});if(esLevel!=="mun"){esNames.g[esLevel]=1;esNames.auto=esLevel;}}
+const esNmG=k=>!!esNames.g[k];
+esNm=k=>esNmG(k);
+$("#esbar2").onclick=(o=>function(e){const b=e.target.closest("button");if(b&&b.dataset.nm){esNames.g[b.dataset.nm]=!esNames.g[b.dataset.nm];if(esNames.auto===b.dataset.nm)esNames.auto=null;store.set("mapa_esnoms",esNames);renderEsBar();esDrawLabels();esScale();return;}return o.call(this,e);})($("#esbar2").onclick);
+const ES_LVN={ccaa:["🗺️","Comunitats autònomes","les comunitats"],prov:["🗺️","Províncies","les províncies"],com:["🗺️","Comarques","les comarques"],mun:["🏘️","Pobles","els pobles"]};
+function esPlayQuiz(mode,diff){setup.mode=mode;setup.diff=diff;setup.multi=false;setup.useCustom=false;store.set("mapa_setup",setup);setTab("quiz");setTimeout(()=>{try{startQuiz();}catch(e){}},80);}
+function esPlayFill(lv,scope,mode){fillCfg.lv=lv;fillCfg.mode=mode;if(lv==="mun")fillCfg.scopeMun=scope;else fillCfg.scope=scope;store.set("mapa_omple",fillCfg);setTab("games");setTimeout(()=>fillStart(lv,scope,mode),120);}
+function esLevelCard(){const l=esLevel;const N=ES_LVN[l];if(!N)return "";
+  const tests={ccaa:[["es_ccaa_where","📍 On és cada comunitat?"],["es_ccaa_cap","🏛️ Capitals de les comunitats"]],prov:[["es_prov_where","📍 On és cada província?"],["es_prov_cap","🏛️ Capitals de província"]],com:[["es_com_cv","🟩 Comarques valencianes"],["es_com_cat","🟦 Comarques catalanes"],["es_com_all","🗺️ Comarques d'Espanya"],["es_comcap","🏛️ Capitals de comarca"]],mun:[["es_mun_where","🎯 On és aquest poble?"],["es_mun_cv","🏘️ Pobles valencians"],["es_mun_cat","🏘️ Pobles catalans"]]}[l];
+  const sc=fillScopes(l);const curSc=l==="mun"?fillCfg.scopeMun:fillCfg.scope;const def=sc.some(x=>x[0]===curSc)?curSc:(l==="com"?"10":sc[0][0]);
+  return `<div class="card" id="eslvcard" style="border:2px solid var(--accent);margin:8px 0">
+   <h3 style="margin:0 0 4px">🎮 Juga amb ${N[2]}</h3>
+   <div class="small"><b>📝 Test</b> — tria el test i la dificultat:</div>
+   ${tests.map(([m,t])=>`<div class="row" style="align-items:center;gap:6px;margin:5px 0;flex-wrap:wrap"><span style="flex:1;min-width:150px">${t}</span><button class="btn small" data-eq="${m}" data-d="facil">😊 Fàcil</button><button class="btn small" data-eq="${m}" data-d="dificil" style="background:#c0392b">🔥 Difícil</button></div>`).join("")}
+   <div class="small" style="margin-top:8px"><b>🧩 Omple el mapa</b> — posa el nom a cada ${l==="ccaa"?"comunitat":l==="prov"?"província":l==="com"?"comarca":"poble"}:</div>
+   ${sc.length>1?`<select id="esfsc" style="width:100%;margin:5px 0;padding:6px;border-radius:8px">${sc.map(([k,t])=>`<option value="${esc(k)}" ${k===def?"selected":""}>${esc(t)}</option>`).join("")}</select>`:""}
+   <div class="row" style="gap:6px;margin-top:4px"><button class="btn small" data-ef="drag">😊 Fàcil (arrossegar)</button><button class="btn small" data-ef="type" style="background:#c0392b">🔥 Difícil (escriure)</button></div></div>`;}
+function esBindLevelCard(){const c=$("#eslvcard");if(!c)return;c.querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>esPlayQuiz(b.dataset.eq,b.dataset.d));
+  c.querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>{const s=$("#esfsc");const sc=fillScopes(esLevel);esPlayFill(esLevel,s?s.value:sc[0][0],b.dataset.ef);});}
+{const _ew3=renderEsWelcome;renderEsWelcome=function(){const r=_ew3.apply(this,arguments);try{const old=$("#eslvcard");if(old)old.remove();const s=side.querySelector(".search");if(s){s.insertAdjacentHTML("afterend",esLevelCard());esBindLevelCard();}}catch(e){console.warn(e);}return r;};}
+{const _sl=setEsLevel;setEsLevel=function(l){const was=esLevel;if(esNames.auto&&esNames.auto!==l){esNames.g[esNames.auto]=0;esNames.auto=null;}if(!esNames.g[l]&&l!=="mun"){esNames.g[l]=1;esNames.auto=l;}if(l==="mun")esLayers.mn=true;store.set("mapa_esnoms",esNames);const r=_sl.apply(this,arguments);
+  if(!(quiz&&quiz.running)&&!(game&&game.kind==="fill")&&tab==="spain"){if(l!=="mun"||!focusSel.length){esSel=null;try{esColor();}catch(_){}const b=pathES.bounds({type:"FeatureCollection",features:esCcaa});esZoomBox(b,1);}renderEsWelcome();setTimeout(()=>{const c=$("#eslvcard");if(c&&innerWidth<=820)c.scrollIntoView({block:"start"});},60);}
+  esDrawLabels();esScale();return r;};}
+// Capes del món: en activar-ne una, el panel dret oferix els jocs relacionats
+const LY_PLAY={cn:["🏷️ Països",[["where","📍 On és?"],["which","🗺️ Quin país és?"],["flag","🚩 Banderes"],["nb","🤝 Veïns"],["cont","🌐 Continents"]]],cap:["⭐ Capitals",[["cap","🏛️ Capitals"],["capr","🔁 De quin país és la capital?"]]],phys:["🏔️ Relleu i aigües",[["phys_which","🔎 Què és això?"],["phys_peak","🔺 Muntanyes i altituds"],["phys_big","📏 Rius i llacs"],["phys_sea","🌊 Mars i oceans"]],[["ageu","🌍 Accidents geogràfics d'Europa"]]],coord:["🧭 Latituds",[["coords","🧭 Latituds i hemisferis"]],[["coo","📍 Tema: Coordenades geogràfiques"]]],lang:["🗣️ Llengües",[["lang","🗣️ Llengües"]]],night:["🌗 Dia i nit",[],[["tz","🕐 Usos horaris"]]]};
+function lyCard(k){const P=LY_PLAY[k];if(!P)return "";return `<div class="card" id="lyplay" style="border:2px solid var(--accent);margin:0 0 10px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">🎮 Juga: ${P[0]}</h3><button class="btn sec small" id="lyx" title="Tanca">✕</button></div>
+  ${P[1].map(([m,t])=>`<div class="row" style="align-items:center;gap:6px;margin:5px 0;flex-wrap:wrap"><span style="flex:1;min-width:150px">📝 ${t}</span><button class="btn small" data-wq="${m}" data-d="facil">😊 Fàcil</button><button class="btn small" data-wq="${m}" data-d="dificil" style="background:#c0392b">🔥 Difícil</button></div>`).join("")}
+  ${(P[2]||[]).map(([x,t])=>`<button class="btn sec" data-wx="${x}" style="margin-top:6px;display:block;width:100%;text-align:left">${t} ▶</button>`).join("")}</div>`;}
+function lyShow(k){const o=$("#lyplay");if(o)o.remove();if(tab!=="explore"||!LY_PLAY[k])return;side.insertAdjacentHTML("afterbegin",lyCard(k));side.scrollTop=0;
+  const c=$("#lyplay");c.querySelector("#lyx").onclick=()=>c.remove();c.querySelectorAll("[data-wq]").forEach(b=>b.onclick=()=>esPlayQuiz(b.dataset.wq,b.dataset.d));
+  c.querySelectorAll("[data-wx]").forEach(b=>b.onclick=()=>{const x=b.dataset.wx;if(x==="agEU"||x==="ageu"){setTab("games");setTimeout(()=>{agSet("eu");agOpen("vore");},120);}else if(x==="tz")plGo("geo",["#ggmode [data-v=tz]"]);else if(LS[x])lsGo(x);});}
+$("#layers").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.l)return;const k=b.dataset.l;setTimeout(()=>{if(layersOn[k])lyShow(k);else{const o=$("#lyplay");if(o)o.remove();}},30);},true);
 store.set=(o=>function(k,v){if(k==="mapa_ag_cats"&&AGSET==="eu")k="mapa_ageu_cats";return o.call(this,k,v);})(store.set);
 
 // ================= init =================
