@@ -315,6 +315,7 @@ body.dark #lsview,body.dark #lsview .lsmap{background:#16202b}body.dark #lsview 
 #mstrip{position:absolute;left:6px;right:64px;bottom:6px;z-index:40;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:6px 6px 4px}#mstrip .fbarh{font:600 12px system-ui;color:#566573;margin:0 4px 4px}#mstrip .mschips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;padding-bottom:4px;max-height:none!important;margin:0}#mstrip .mschips>*{flex:0 0 auto;white-space:nowrap}#mstrip .mschips h3,#mstrip .mschips .small{display:none}body.dark #mstrip{background:rgba(22,32,43,.97)}
 #fbar #fchips,#mstrip .mschips{touch-action:pan-x;overscroll-behavior-x:contain}#fbar .fchip,#mstrip .mschips>*{touch-action:pan-x!important}
 #agsvg.eusmall .agb .agnm{display:none}#agsvg.eusmall .agb.hl .agnm,#agsvg.eusmall .agb:hover .agnm{display:block}
+.reg-illa{font-style:italic;font-weight:600!important;fill:#1b4f72!important;font-size:10px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#173a5e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 </head>
@@ -784,11 +785,17 @@ const esProv=topojson.feature(ST,ST.objects.prov).features;
 const esRw=f=>{if(f&&f.geometry&&d3.geoArea(f)>2*Math.PI){const g=f.geometry;const rv=p=>p.map(r=>r.slice().reverse());g.coordinates=g.type==="Polygon"?rv(g.coordinates):g.coordinates.map(rv);if(d3.geoArea(f)>2*Math.PI){const m=SPAIN.mun[f.id];if(m){const [x,y]=m.c,r=.012;f.geometry={type:"Polygon",coordinates:[[[x-r,y-r],[x-r,y+r],[x+r,y+r],[x+r,y-r],[x-r,y-r]]]};}else f.geometry={type:"Polygon",coordinates:[]};}}return f;};
 const HI=SPAIN.hi;const HIG={};if(HI)HI.objects.muni.geometries.forEach(g=>HIG[g.id]=g);
 const esMun=topojson.feature(ST,ST.objects.muni).features.map(f=>HIG[f.id]?{type:"Feature",id:f.id,properties:f.properties,geometry:topojson.feature(HI,HIG[f.id]).geometry}:f).map(esRw);
+
+// Illa de Cabrera (a les dades simplificades havia quedat reduïda a un punt)
+{const CAB=[[2.9854,39.1662],[2.9823,39.1392],[2.9622,39.1161],[2.9309,39.1182],[2.9136,39.152],[2.9404,39.1719],[2.9806,39.1856],[2.9854,39.1662]];
+ const ring=()=>{let r=CAB.map(q=>q.slice());if(d3.geoArea({type:"Polygon",coordinates:[r]})>2*Math.PI)r=r.reverse();return r;};
+ const addCab=f=>{if(!f||!f.geometry)return;const g=f.geometry;if(g.type==="Polygon")f.geometry={type:"MultiPolygon",coordinates:[g.coordinates,[ring()]]};else if(g.type==="MultiPolygon")g.coordinates.push([ring()]);};
+ addCab(esCcaa.find(f=>String(f.id)==="04"));addCab(esProv.find(f=>String(f.id)==="07"));addCab(esMun.find(f=>String(f.id)==="07040"));}
 const esRiv=topojson.feature(ST,ST.objects.rivers).features;
 const munGeoms=ST.objects.muni.geometries;
 const comKeys=Object.keys(SPAIN.com);
 const COMGEO=lazyJ("j-comgeo");
-const esCom=comKeys.filter(k=>k in COMGEO).map(k=>esRw({type:"Feature",id:k,properties:{},geometry:COMGEO[k]}));
+const esCom=comKeys.filter(k=>k in COMGEO).map(k=>esRw({type:"Feature",id:k,properties:{},geometry:COMGEO[k]}));{const f=esCom.find(f=>f.id==="es:o2174951");const CAB=[[2.9854,39.1662],[2.9823,39.1392],[2.9622,39.1161],[2.9309,39.1182],[2.9136,39.152],[2.9404,39.1719],[2.9806,39.1856],[2.9854,39.1662]];if(f){let r=CAB.slice();if(d3.geoArea({type:"Polygon",coordinates:[r]})>2*Math.PI)r=r.reverse();const g=f.geometry;f.geometry=g.type==="Polygon"?{type:"MultiPolygon",coordinates:[g.coordinates,[r]]}:{type:"MultiPolygon",coordinates:g.coordinates.concat([[r]])};}}
 function hiClean(m){const ok=r=>{let a=d3.geoArea({type:"Polygon",coordinates:[r]});if(a>2*Math.PI)a=4*Math.PI-a;return a>2.5e-9;};m.coordinates=m.coordinates.map(p=>[p[0]].concat(p.slice(1).filter(ok))).filter(p=>ok(p[0]));return m;}
 const comMuns={};Object.entries(SPAIN.mun).forEach(([id,m])=>{(comMuns[m.com]=comMuns[m.com]||[]).push(id);});
 const esRivM={};SPAIN.rivers.forEach(r=>esRivM[r.id]=r);
@@ -890,6 +897,7 @@ let esNm=k=>!!(esNames[esLevel]||{})[k];
 function esLabelsData(){
   const L=[];
   if(esNm("ccaa"))Object.entries(SPAIN.ccaa).forEach(([id,c])=>c.c&&L.push({p:c.c,t:c.nm,reg:"ccaa"}));
+  if(esNm("prov")||esNm("ccaa")){[[[2.62,39.82],"Mallorca"],[[4.1,39.95],"Menorca"],[[1.42,38.98],"Eivissa"],[[1.47,38.69],"Formentera"],[[2.95,39.15],"Cabrera"]].forEach(([p,t])=>L.push({p,t,reg:"illa"}));}
   if(esNm("prov")){Object.entries(SPAIN.prov).forEach(([id,c])=>c.c&&L.push({p:c.c,t:c.nm,reg:"prov"}));for(let i=L.length-1;i>=0;i--){const a=L[i];if(a.reg!=="ccaa")continue;if(L.some(b=>b.reg==="prov"&&(Math.abs(b.p[0]-a.p[0])<.35&&Math.abs(b.p[1]-a.p[1])<.35||b.t===a.t)))L.splice(i,1);}}
   if(esNm("cap")){if(esLevel==="ccaa")Object.entries(SPAIN.ccaa).forEach(([id,c])=>c.cp&&L.push({p:c.cp,t:c.cap.split(" (")[0].split(" i ")[0],cap:true}));
     else Object.entries(SPAIN.prov).forEach(([id,c])=>c.cp&&L.push({p:c.cp,t:c.cap,cap:true,big:1}));}
@@ -5670,9 +5678,12 @@ function esLevelCard(){const l=esLevel;const N=ES_LVN[l];if(!N)return "";
    ${tests.map(([m,t])=>`<div class="row" style="align-items:center;gap:6px;margin:5px 0;flex-wrap:wrap"><span style="flex:1;min-width:150px">${t}</span><button class="btn small" data-eq="${m}" data-d="facil">😊 Fàcil</button><button class="btn small" data-eq="${m}" data-d="dificil" style="background:#c0392b">🔥 Difícil</button></div>`).join("")}
    <div class="small" style="margin-top:8px"><b>🧩 Omple el mapa</b> — posa el nom a cada ${l==="ccaa"?"comunitat":l==="prov"?"província":l==="com"?"comarca":"poble"}:</div>
    ${sc.length>1?`<select id="esfsc" style="width:100%;margin:5px 0;padding:6px;border-radius:8px">${sc.map(([k,t])=>`<option value="${esc(k)}" ${k===def?"selected":""}>${esc(t)}</option>`).join("")}</select>`:""}
-   <div class="row" style="gap:6px;margin-top:4px"><button class="btn small" data-ef="drag">😊 Fàcil (arrossegar)</button><button class="btn small" data-ef="type" style="background:#c0392b">🔥 Difícil (escriure)</button></div></div>`;}
+   <div class="row" style="gap:6px;margin-top:4px"><button class="btn small" data-ef="drag">😊 Fàcil (arrossegar)</button><button class="btn small" data-ef="type" style="background:#c0392b">🔥 Difícil (escriure)</button></div>
+   ${l==="prov"?`<div style="margin-top:12px;border-top:1px dashed var(--cardline);padding-top:8px"><b>🧩 Les províncies d'una comunitat</b><div class="small">Tria una comunitat i col·loca-hi les seues províncies.</div>
+     <div class="seg" id="esccmd" style="margin:6px 0"><button data-v="drag" class="${(fillCfg.ccMode||"drag")==="drag"?"on":""}">😊 Fàcil (arrossegar)</button><button data-v="type" class="${fillCfg.ccMode==="type"?"on":""}">🔥 Difícil (escriure)</button></div>
+     <div>${sc.filter(x=>x[0]!=="all").map(([k,t])=>`<span class="chip go" data-ecc="${k}">${esc(t)} <span class="small" style="opacity:.7">(${Object.values(SPAIN.prov).filter(p=>p.cc===k).length})</span></span>`).join("")}</div></div>`:""}</div>`;}
 function esBindLevelCard(){const c=$("#eslvcard");if(!c)return;c.querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>esPlayQuiz(b.dataset.eq,b.dataset.d));
-  c.querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>{const s=$("#esfsc");const sc=fillScopes(esLevel);esPlayFill(esLevel,s?s.value:sc[0][0],b.dataset.ef);});}
+  c.querySelectorAll("[data-ef]").forEach(b=>b.onclick=()=>{const s=$("#esfsc");const sc=fillScopes(esLevel);esPlayFill(esLevel,s?s.value:sc[0][0],b.dataset.ef);});c.querySelectorAll("#esccmd button").forEach(b=>b.onclick=()=>{fillCfg.ccMode=b.dataset.v;store.set("mapa_omple",fillCfg);c.querySelectorAll("#esccmd button").forEach(x=>x.classList.toggle("on",x===b));});c.querySelectorAll("[data-ecc]").forEach(b=>b.onclick=()=>esPlayFill("prov",b.dataset.ecc,fillCfg.ccMode||"drag"));}
 {const _ew3=renderEsWelcome;renderEsWelcome=function(){const r=_ew3.apply(this,arguments);try{const old=$("#eslvcard");if(old)old.remove();const s=side.querySelector(".search");if(s){s.insertAdjacentHTML("afterend",esLevelCard());esBindLevelCard();}}catch(e){console.warn(e);}return r;};}
 {const _sl=setEsLevel;setEsLevel=function(l){const was=esLevel;if(esNames.auto&&esNames.auto!==l){esNames.g[esNames.auto]=0;esNames.auto=null;}if(!esNames.g[l]&&l!=="mun"){esNames.g[l]=1;esNames.auto=l;}if(l==="mun")esLayers.mn=true;store.set("mapa_esnoms",esNames);const r=_sl.apply(this,arguments);
   if(!(quiz&&quiz.running)&&!(game&&game.kind==="fill")&&tab==="spain"){if(l!=="mun"||!focusSel.length){esSel=null;try{esColor();}catch(_){}const b=pathES.bounds({type:"FeatureCollection",features:esCcaa});esZoomBox(b,1);}renderEsWelcome();setTimeout(()=>{const c=$("#eslvcard");if(c&&innerWidth<=820)c.scrollIntoView({block:"start"});},60);}
